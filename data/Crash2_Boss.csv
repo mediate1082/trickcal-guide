@@ -1,3 +1,4 @@
-﻿sec_key,season,boss_name,personality,portrait
-crash2_shady,베타 시즌 9,흑화 영춘,광기,보스_흑화영춘광기_아이콘
-crash,,릴1리,광기,
+﻿sec_key,season,boss_key,boss_name,personality,portrait,icon,shards
+crash2_shady_s10,베타 시즌 10,nt00,냥만 타워,냉정,보스_냥만타워냉정,boss/CommonIcon_MonsterWorldBoss_NT00,"신입 운동 XX이?,X망 찾X 삼X리,X늘을 X을듯한 X세"
+crash2_shady,베타 시즌 9,yc00,흑화 영춘,광기,보스_흑화영춘광기_아이콘,boss/CommonIcon_MonsterWorldBoss_YC00_Mad,"신입 운동 XX이?,X기 있X면 X돼,되XX 수 X어"
+crash,,,릴1리,광기,,,

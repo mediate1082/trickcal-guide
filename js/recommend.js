@@ -256,8 +256,10 @@ function gradeMarkHTML(info) {
     const seal = (info.seal || '').trim();
     const tip = seal ? `고학년 봉인 — ${esc(seal)}` : '고학년 스킬을 사용합니다';
     return `<span class="rc-dtile-grade${seal ? ' is-off' : ''}" data-tooltip="${tip}">
-        <img src="./assets/icons/common_icons/Graduate_Skill_Icon.webp" class="g-cap" alt="고학년">
-        ${seal ? '<img src="./assets/icons/common_icons/Deck_AutoForbiddenIcon.webp" class="g-no" alt="봉인">' : ''}
+        ${seal
+            /* 봉인 — 트릭컬 노트(공식)의 고학년 X 아이콘 한 장 (2026-11-30). 학사모 위에 큰 X 가 이미 그려져 있다 */
+            ? '<img src="./assets/icons/common_icons/ult-off.webp" class="g-cap" alt="고학년 봉인">'
+            : '<img src="./assets/icons/common_icons/Graduate_Skill_Icon.webp" class="g-cap" alt="고학년">'}
     </span>`;
 }
 
@@ -948,7 +950,7 @@ function buildDeck(deck, dbMap, missing, flat, swapRows, memberRows) {
 }
 
 /* ══ 대충돌 2.0 · 보스 전용 상태 (`Crash2_Boss_Skills.csv` 의 `kind=state` 행) ══
-     sec_key, kind, order, name, icon, icon2, desc
+     boss_key, kind, order, label, name, icon, icon2, desc   — 맵은 boss_key → (name → 상태)
 
    ⚠⚠ **`buff_desc_DB`/`debuff_desc_DB` 에 섞지 않는다.** 모양은 같지만 그 둘은
      *사도가 거는* 상태의 마스터이고, 부가 효과 필터가 그 목록을 그대로 선택지로 낸다 —
@@ -987,7 +989,8 @@ const DECK_SPELLS = new Map();   // deck_key → [{ name, count, note }]
    ⚠⚠ CSS 는 `CSS_ORDER` 순서로 끼운다. 늦게 붙어도 캐스케이드가 예전(한 파일 안 순서)과 같아야 한다
    ⚠ 새 시즌 콘텐츠를 만들면 — `MODS` 에 더하고, `secMods` 에 조건을, `css/style.css` 에 @import 를 */
 const MODS = {
-    crash2:   { js: 'crash2.js',   css: ['crash2'] },
+    /* 주요 패턴 카드가 프론티어 패턴 카드(`.fp-card`, frontier.css)를 그대로 쓴다 (2026-11-30) */
+    crash2:   { js: 'crash2.js',   css: ['crash2', 'frontier'] },
     /* 코스트 배지가 교주의 권능 배지(`.fa-cost`, frontier.css)를 그대로 쓴다 */
     spell:    { js: 'spell.js',    css: ['spell', 'frontier'] },
     frontier: { js: 'frontier.js', css: ['frontier'] },
@@ -1016,7 +1019,9 @@ function loadCss(name) {
     return modCss[name];
 }
 const MOD_SETUP = {
-    crash2: () => ({ esc, iconUrl, bossStates: BOSS_STATES, shardArt: SHARD_ART }),
+    /* `stateInfo` — 사이트 상태 마스터(buff/debuff_desc_DB) 이름 찾기. 글 속 ((효과)) 말풍선이 쓴다 */
+    crash2: () => ({ esc, iconUrl, bossStates: BOSS_STATES, shardArt: SHARD_ART, ccPicker: openEffectPicker,
+                     stateInfo: n => FR_EFFECT.states.find(d => (d.state_name || '').trim() === n) }),
     spell: () => ({ esc, spells: SPELLS }),
 };
 function loadMod(name) {
@@ -1053,7 +1058,9 @@ function secMods(sec) {
     return k;
 }
 
-/* ══ 프론티어 대처 → 「이 효과를 가진 사도」 창 ═════════════════════
+/* ══ 프론티어 대처 · 대충돌 2.0 기믹 수행 → 「이 효과를 가진 사도」 창 ═══════
+   ⚠ 창의 스타일(`.fp-ccm*`)은 `recommend.css` 맨 끝에 있다 — 두 모듈이 같이 쓰므로 한쪽 CSS 에 두면
+     다른 쪽에서 맨 글자로 뜬다 (대충돌만 있는 분류는 `frontier.css` 를 안 싣는다).
    대처 글의 ((침묵)) 같은 효과마다 그 효과를 거는 사도를 덱 타일로 묶는다.
    고르는 기준은 스킬 가이드 **부가 효과 필터와 같다** (`main.js` 의 `checkTagMatch` 1~4차 —
    조건 글 검사와 제어 면역(5차)은 여기서 쓸 일이 없어 뺐다).
@@ -1085,8 +1092,27 @@ function apostlesWith(kw) {
     return [...hit].map(n => FR_EFFECT.db.get(n)).filter(Boolean)
         .sort((a, b) => (parseInt(a.release, 10) || 1e9) - (parseInt(b.release, 10) || 1e9));
 }
+/* 효과 이름 → 그 태그(또는 태그 묶음 `tag_group`)를 가진 아티팩트 이름. 등급 높은 순.
+   `상태이상` 처럼 **묶음 이름**을 주면 그 묶음의 태그(기절·감전·화상 …)를 단 것을 다 모은다 */
+const ART_GRADE_RANK = { '전설': 0, '희귀': 1, '고급': 2, '일반': 3 };
+function artifactsWith(kw) {
+    const keys = new Set([kw]);
+    ART_TAGS.forEach((t, k) => { if (t.group === kw) keys.add(k); });
+    return [...ARTIFACTS].filter(([, a]) => (a.tags || []).some(t => keys.has(t)))
+        .sort((x, y) => (ART_GRADE_RANK[x[1].grade] ?? 9) - (ART_GRADE_RANK[y[1].grade] ?? 9))
+        .map(([n]) => n);
+}
+function artTile(n) {
+    const a = ARTIFACTS.get(n);
+    return `<button type="button" class="fp-ccm-art" data-art="${esc(n)}">
+        <span class="fp-ccm-art-ic"><img src="${GRADE_FRAME[a.grade] || GRADE_FRAME['']}" alt="">
+            <img src="./assets/icons/artifacts/ArtifactIcon_${esc(a.icon_no)}.webp" alt="" onerror="this.remove()"></span>
+        <b>${esc(n)}</b></button>`;
+}
 let frModal = null, frOpener = null;
-function openEffectPicker(terms, focus, opener) {
+/* `opt.arts` — 켜면 효과마다 그 태그의 아티팩트도 같이 묶는다 (대충돌 2.0 기믹 수행).
+   사도가 0명이고 아티팩트만 있는 효과(`상태이상`)는 「아티팩트」 묶음만 나온다 */
+function openEffectPicker(terms, focus, opener, opt = {}) {
     if (!frModal) {
         frModal = document.createElement('div');
         frModal.className = 'fp-ccm'; frModal.hidden = true;
@@ -1099,12 +1125,19 @@ function openEffectPicker(terms, focus, opener) {
             frModal.hidden = true; document.documentElement.classList.remove('fp-ccm-open');
             frOpener?.focus();
         };
-        frModal.addEventListener('click', e => { if (e.target === frModal || e.target.closest('.fp-ccm-close')) close(); });
-        document.addEventListener('keydown', e => {
-            /* 상세 모달이 위에 떠 있으면 그쪽 Esc 다 */
-            if (frModal.hidden || e.key !== 'Escape' || document.querySelector('#modal-detail:not(.hidden)')) return;
-            close();
+        frModal.addEventListener('click', e => {
+            const a = e.target.closest('.fp-ccm-art');
+            if (a) { window.openArtifactModal?.(a.dataset.art); return; }
+            if (e.target === frModal || e.target.closest('.fp-ccm-close')) close();
         });
+        /* ⚠ 캡처 단계(window)에서 듣는다 — 아티팩트 모달의 Esc 가 먼저 그 창을 닫아 버리면
+             이쪽은 "위에 아무것도 없다" 로 보고 같이 닫힌다 */
+        window.addEventListener('keydown', e => {
+            /* 상세 모달 · 아티팩트 모달이 위에 떠 있으면 그쪽 Esc 다 */
+            if (frModal.hidden || e.key !== 'Escape' || document.querySelector('#modal-detail:not(.hidden)')
+                || document.getElementById('ar-dim')?.hidden === false) return;
+            close();
+        }, true);
     }
     frOpener = opener;
     frModal.setAttribute('aria-label', terms.join(' · ') + ' 사도');
@@ -1112,16 +1145,22 @@ function openEffectPicker(terms, focus, opener) {
     body.textContent = '';
     terms.forEach(t => {
         const list = apostlesWith(t);
+        const arts = opt.arts ? artifactsWith(t) : [];
         const st = FR_EFFECT.states.find(d => (d.state_name || '').trim() === t);
         const sec = document.createElement('section');
         sec.className = 'fp-ccm-sec' + (t === focus ? ' is-focus' : '');
+        const artOnly = !list.length && arts.length;
         sec.innerHTML = `<h4>${st && st.icon_file ? `<img src="assets/icons/state/${esc(st.icon_file)}" alt="" onerror="this.remove()">` : ''}${
-            esc(t)}<small>${list.length}명</small></h4>`;
+            esc(t)}${artOnly ? ' 아티팩트' : ''}<small>${artOnly ? arts.length + '개' : list.length + '명'}</small></h4>`;
         if (list.length) {
             const g = document.createElement('div'); g.className = 'fp-ccm-tiles';
             list.forEach(ch => g.appendChild(buildDeckTile(ch, {}, true)));
             sec.appendChild(g);
-        } else sec.insertAdjacentHTML('beforeend', '<p class="fp-ccm-none">이 효과를 가진 사도가 아직 표에 없습니다.</p>');
+        } else if (!arts.length) sec.insertAdjacentHTML('beforeend', '<p class="fp-ccm-none">이 효과를 가진 사도가 아직 표에 없습니다.</p>');
+        if (arts.length) {
+            sec.insertAdjacentHTML('beforeend', `${artOnly ? '' : `<h5>아티팩트<small>${arts.length}개</small></h5>`}
+                <div class="fp-ccm-arts">${arts.map(artTile).join('')}</div>`);
+        }
         body.appendChild(sec);
     });
     frModal.hidden = false;
@@ -1445,13 +1484,16 @@ function renderEps(panel) {
     if (!slot || slot.secs.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     box.setAttribute('aria-label', slot.past ? '종료 콘텐츠' : slot.label + ' 시즌');
-    box.innerHTML = `<span class="rc-eps-label">${slot.past ? '콘텐츠' : '시즌'}</span>`
+    /* ⚠ 시즌 줄에는 머리 라벨(`시즌`)을 달지 않는다 (2026-11-29 사용자) — 단추 글자가 이미 `시즌 10` 이다.
+         대신 **지금 시즌은 강조(`is-now`), 지난 시즌은 옅게(`is-old`)** — 고른 것(`on`)과는 따로 간다 */
+    box.innerHTML = (slot.past ? `<span class="rc-eps-label">콘텐츠</span>` : '')
         + slot.secs.map((sec, j) => {
             const i = slot.idx[j], on = i === panel._slide;
             const img = slot.past && sec.icon
                 ? `<img src="${iconUrl(sec.icon, 'content')}" alt="" onerror="this.remove()">` : '';
-            return `<button type="button" class="rc-ep${on ? ' on' : ''}" role="tab" aria-selected="${on}" data-i="${i}">${img}${
-                esc(slot.names[j])}${!slot.past && !sec.stale && sec.ep ? '<em>지금</em>' : ''}</button>`;
+            const tone = slot.past ? '' : sec.stale ? ' is-old' : ' is-now';
+            return `<button type="button" class="rc-ep${on ? ' on' : ''}${tone}" role="tab" aria-selected="${on}" data-i="${i}">${img}${
+                esc(slot.names[j])}</button>`;
         }).join('');
     box.querySelectorAll('.rc-ep').forEach(b => { b.onclick = () => showSlide(panel, +b.dataset.i, true); });
     const on = box.querySelector('.rc-ep.on');
@@ -1808,7 +1850,7 @@ function render(secDefs, recs, dbMap, chipDefs, deckDefs, swapRows, memberRows,
                       /* `sec_series` · `sec_ep` — 같은 콘텐츠의 회차 묶기 (위 「칸」 절) */
                       series: (d.sec_series || '').trim(), ep: (d.sec_ep || '').trim(),
                       rows: [], decks: [],
-                      boss: null, bossSkills: [], rules: [], shards: [], notes: [] };
+                      boss: null, bossSkills: [], bossPatterns: [], bossCrew: [], rules: [], shards: [], notes: [] };
         /* 프론티어 보스 패턴 — 이 분류 키로 된 패턴 행이 있으면 붙는다 (없으면 null) */
         if (frontierRows && frontierFrom) sec.frontier = frontierFrom(sk, frontierRows.p, frontierRows.g, frontierRows.s, frontierRows.all);
         /* 덱의 `authority` 열이 이름으로 찾는다 (분류를 가리지 않는다 — 권능 이름은 시즌 안에서 겹치지 않는다) */
@@ -1824,18 +1866,40 @@ function render(secDefs, recs, dbMap, chipDefs, deckDefs, swapRows, memberRows,
         const sec = secByKey.get((r.sec_key || '').trim());
         if (sec && !sec.boss && (r.boss_name || '').trim()) sec.boss = r;
     });
-    (bossSkillRows || []).forEach(r => {
-        const sec = secByKey.get((r.sec_key || '').trim());
-        if (sec && (r.name || '').trim()) sec.bossSkills.push(r);
+    /* 보스 정의(`Crash2_Boss_Skills`)는 **분류가 아니라 보스 키(`boss_key`)로** 묶여 있다 (2026-11-29).
+       시즌 행(`Crash2_Boss`)이 고른 보스의 기믹 카드와 서술을 분류로 끌어온다 —
+       같은 보스가 다른 성격으로 다시 나오면 시즌 행 한 줄만 바꾸면 된다.
+       ⚠ 보스 서술(`kind=note`, 기믹 수행 등)은 분류 서술과 **섞어서 `order` 로** 세운다 —
+         소개(분류 1) → 기믹 수행(보스 2) → 메타(분류 3) 순서를 잡으려고 */
+    secByKey.forEach(sec => {
+        const bk = sec.boss && (sec.boss.boss_key || '').trim();
+        if (!bk) return;
+        (bossSkillRows || []).forEach(r => {
+            if ((r.boss_key || '').trim() !== bk) return;
+            const k = (r.kind || '').trim();
+            if (k === 'note') { if ((r.desc || '').trim()) sec.notes.push({ ...r, text: r.desc }); }
+            /* 기믹 수행 사도 — `name` 이 효과 이름 쉼표 목록이다. 보스 기믹 행의 「사도 보기」 버튼이 연다 (2026-11-29) */
+            else if (k === 'crew') {
+                sec.bossCrew = (r.name || '').split(',').map(s => s.trim()).filter(Boolean);
+                sec.bossCrewLabel = (r.label || '').trim();   // 버튼 글자. 비면 `효과 · 효과 사도 보기`
+            }
+            /* 주요 패턴 — 영상 카드 (`icon` 이 `assets/video/crash2/` 기준 영상 경로, 2026-11-30) */
+            else if (k === 'pattern') { if ((r.name || '').trim()) sec.bossPatterns.push(r); }
+            else if ((r.name || '').trim()) sec.bossSkills.push(r);
+        });
     });
     /* 시즌 규칙과 이면의 파편도 분류에 매단다 */
     (ruleRows || []).forEach(r => {
         const sec = secByKey.get((r.sec_key || '').trim());
         if (sec && (r.text || '').trim()) sec.rules.push(r);
     });
-    (shardRows || []).forEach(r => {
-        const sec = secByKey.get((r.sec_key || '').trim());
-        if (sec && (r.shard_name || '').trim()) sec.shards.push(r);
+    /* 이면의 파편 — `Crash2_Shards` 는 **시즌과 뗀 마스터**다 (이름 하나로 찾는다, 2026-11-29).
+       이번 시즌에 무엇이 나오는지는 시즌 행(`Crash2_Boss`)의 `shards` 칸이 **이름으로** 고른다 — 적힌 순서가 화면 순서.
+       ⚠ 이름으로 잇는 쉼표 칸이라 위치 짝 함정(`buff_DB` 슬롯)과는 다르다. 없는 이름은 조용히 빠지므로 `db_check` 가 본다 */
+    const shardByName = new Map((shardRows || []).map(r => [(r.shard_name || '').trim(), r]));
+    secByKey.forEach(sec => {
+        String((sec.boss && sec.boss.shards) || '').split(',').map(s => s.trim()).filter(Boolean)
+            .forEach(n => { if (shardByName.has(n)) sec.shards.push(shardByName.get(n)); });
     });
     (noteRows || []).forEach(r => {
         const sec = secByKey.get((r.sec_key || '').trim());
@@ -1844,7 +1908,7 @@ function render(secDefs, recs, dbMap, chipDefs, deckDefs, swapRows, memberRows,
     /* `order` 로 세운다. 비면 **적힌 순서**가 그대로 화면 순서다 (다른 표들과 같은 관례) */
     const byOrder = (a, b) => (parseInt(a.order) || 0) - (parseInt(b.order) || 0);
     secByKey.forEach(sec => {
-        sec.bossSkills.sort(byOrder); sec.rules.sort(byOrder);
+        sec.bossSkills.sort(byOrder); sec.bossPatterns.sort(byOrder); sec.rules.sort(byOrder);
         sec.shards.sort(byOrder); sec.notes.sort(byOrder);
     });
 
@@ -2275,25 +2339,28 @@ function syncBattleItemTags(allStateDB, battleItemDB) {
             const n = (r.name || '').trim();
             if (n) ARTIFACTS.set(n, { icon_no: (r.icon_no || '').trim(),
                                       grade: (r.grade || '').trim(),
-                                      attach: (r.attach || '').trim() });
+                                      attach: (r.attach || '').trim(),
+                                      tags: (r.tags || '').split(',').map(t => t.trim()).filter(Boolean) });
         });
         P(artTagT).forEach(r => {
             const k = (r.tag_key || '').trim();
-            if (k) ART_TAGS.set(k, { label: (r.tag_label || '').trim() || k, color: (r.tag_color || '').trim() });
+            if (k) ART_TAGS.set(k, { label: (r.tag_label || '').trim() || k, color: (r.tag_color || '').trim(),
+                                     group: (r.tag_group || '').trim() });
         });
 
         /* `Crash2_Boss_Skills.csv` 한 장에 **기믹 카드와 보스 상태가 같이** 들어 있다
            (`kind` 로 가른다). 둘 다 "보스가 가진 것" 이고 `이름 + 아이콘 + 설명` 으로
            모양이 같아서, 한두 행짜리 파일을 늘리느니 한 표에 둔다.
-           ⚠ 상태 맵은 **분류를 안 따진다** (이름이 키다). 보스가 둘 이상인 분류가
-             생기고 이름이 겹치면 그때 `sec_key` 까지 키로 쓸 것.
+           ⚠ 상태 맵은 **보스 키 → (이름 → 상태)** 두 겹이다. 보스끼리 상태 이름이 겹쳐도 안 섞인다
            ⚠ `desc` 가 비면 말풍선을 안 단다 — 본문 글줄에 아이콘만 붙는다 (`bossMark`) */
         const bossParts = P(bossPartT);
         bossParts.filter(r => (r.kind || '').trim() === 'state').forEach(r => {
-            const n = (r.name || '').trim();
-            if (n) BOSS_STATES.set(n, { icon: (r.icon || '').trim(),
-                                        with: (r.icon2 || '').trim(),
-                                        desc: (r.desc || '').trim() });
+            const n = (r.name || '').trim(), bk = (r.boss_key || '').trim();
+            if (!n) return;
+            if (!BOSS_STATES.has(bk)) BOSS_STATES.set(bk, new Map());
+            BOSS_STATES.get(bk).set(n, { icon: (r.icon || '').trim(),
+                                         with: (r.icon2 || '').trim(),
+                                         desc: (r.desc || '').trim() });
         });
         const bossSkillRows = bossParts.filter(r => (r.kind || '').trim() !== 'state');
 

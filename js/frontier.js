@@ -81,7 +81,8 @@ function lightbox() {
     }, true);
     return lb;
 }
-function openLb(src, cap, opener) {
+/* ⚠ 대충돌 2.0 주요 패턴(`crash2.js`)도 이걸 쓴다 — 누를 때 이 파일을 import 해서 부른다 */
+export function openLb(src, cap, opener) {
     const box = lightbox(), v = box.querySelector('video');
     lbOpener = opener;
     v.src = src; v.play().catch(() => {});

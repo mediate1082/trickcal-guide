@@ -259,7 +259,8 @@
 .rc-crash2-wrap:has([data-personality="광기"]) { --p-bg: #FCE4EB; --p-edge: #F4ACBA; }
 .rc-crash2-wrap:has([data-personality="우울"]) { --p-bg: #F2E0FD; --p-edge: #D8A0FB; }
 .rc-crash2-wrap:has([data-personality="활발"]) { --p-bg: #FBF6E0; --p-edge: #F9ECA8; }
-:root { --rc-crash2-col: 880px; }
+:root { --rc-crash2-col: none; }   /* 880px → none (2026-11-29 사용자): 프론티어(`.fp-section`)처럼 분류 본문 폭을 다 쓴다.
+                                     파편 석 장의 바닥(759px)은 `.rc-shards` 가 접어서 지킨다 */
 
 /* 제목 탭 — **분류명(`.group-title`)과 같은 질감**이다. 두께 2px 테두리 · 자간 .06em ·
    성격색 세 벌(바탕·테두리·글자). 색을 새로 정하지 않고 그 표에서 가져온다.
@@ -307,7 +308,7 @@
 [data-theme="dark"] .rc-crash2[data-personality="활발"] { --p-bg: color-mix(in srgb, #ECDC85 16%, #1E1E21); --p-edge: #43412A; }
 
 /* ── 머리 — 초상화 + 서술 줄들 ─────────────────────────────── */
-.rc-crash2-head { display: flex; gap: 14px; align-items: stretch; margin-bottom: 14px; }
+.rc-crash2-head { display: flex; gap: 14px; align-items: stretch; margin-bottom: 28px; }
 /* ⚠⚠ 초상화는 **폭 고정 + 높이 stretch** 다. `width: auto` + `aspect-ratio` 로 높이에서
      폭을 끌어내려 하면 **폭이 0 이 된다** — 늘어난 높이는 폭을 정하는 시점에 아직 안
      정해져 있다. 그래서 정사각이 아니라 세로로 조금 긴 틀이 된다. */
@@ -361,7 +362,7 @@
      폭을 반씩 나누는 탓에 기믹 글이 서너 단어마다 끊기는 손해도 있었다.
    ⚠ 세로로 쌓으면 뒤엣것이 하위 항목처럼 읽히므로 **행마다 같은 무게의 머리**를 단다.
      가르는 건 자리가 아니라 라벨이다. */
-.rc-crash2-row + .rc-crash2-row { margin-top: 14px; }
+.rc-crash2-row + .rc-crash2-row { margin-top: 28px; }   /* 14 → 28 (2026-11-29 사용자 — 묶음끼리 더 띄운다) */
 
 /* 머리글 — 구분선 안에 얹는다. 후보 칸 머리글(`── 빈자리 후보 ─────`)과 같은 꼴이다.
    ⚠ 왼쪽 토막만 짧게 고정하고 오른쪽이 남는 폭을 먹는다. 양쪽을 늘리면 글이 한가운데로 가
@@ -377,9 +378,9 @@
 }
 .rc-crash2-rowhead::before { width: 16px; flex: none; }
 .rc-crash2-rowhead::after { flex: 1; }
-.rc-crash2-row.is-dim .rc-crash2-rowhead { color: #BFAEC4; }
-.rc-crash2-row.is-dim .rc-crash2-rowhead::before,
-.rc-crash2-row.is-dim .rc-crash2-rowhead::after { background: rgba(237,231,246,.22); }
+/* 주요 패턴 머리글 오른쪽 끝 — 보기 방식 전환 (`.fp-viewsw`, frontier.css). 구분선(::after) 뒤로 보내고 머리글 크기에 맞춰 줄인다 */
+.rc-crash2-rowhead .fp-viewsw { order: 1; margin-left: 0; letter-spacing: 0; }
+.rc-crash2-rowhead .fp-view-btn { padding: 4px 12px; font-size: .78rem; }
 
 /* 시즌 규칙 행 — **제 상자를 쓴다.** 블롭 그림 하나와 규칙 한 줄뿐이라 상자가 없으면
    앞뒤 행 사이에 덩그러니 떠 보인다 (다른 둘은 카드가 바탕을 만들어 준다). */
@@ -391,16 +392,11 @@
     box-shadow: 0 1px 3px var(--shadow-soft);
 }
 
-/* 파편 행만 **어두운 상자**다. 파편 에셋(글로우·테두리·별무늬 패널)이 전부 어두운 화면을
-   전제로 구워진 그림이라 밝은 바탕에 놓으면 글로우가 안 보이고 테두리만 둥둥 뜬다.
-   ⚠ 그래서 다크 모드에서도 색이 거의 안 바뀐다 — 원래 어두운 블록이다.
-   ⚠ 시즌 규칙 행은 **어둡게 하지 않는다.** 둘 다 어두우면 행이 갈린 게 안 보여 2단 때와
-     같은 한 덩어리로 돌아간다. 규칙 줄은 밝은 바탕용 색을 따로 쓴다. */
-.rc-crash2-row.is-dim {
-    padding: 13px 14px 16px; border-radius: 16px;
-    background: rgba(42, 28, 36, .88);
-    box-shadow: inset 0 2px 10px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.18);
-}
+/* 파편 행 — ⚠⚠ **행 전체를 어두운 상자로 감싸지 않는다** (2026-11-29 걷었다).
+   파편 에셋이 어두운 바탕을 전제로 구워져 있어 한때 행을 통째로 어둡게 깔았는데,
+   카드가 이미 **한 장씩 제 어두운 상자**(`.rc-shard`)를 쓰므로 상자가 두 겹이 됐고,
+   머리글까지 그 안에 빨려 들어가 「보스 기믹」 과 같은 무게로 안 읽혔다 (사용자: 위계가 안 선다).
+   이제 머리글은 다른 행과 같은 자리 · 같은 색이고, 어두운 바탕은 카드 몫이다. */
 
 /* ══ 덱별 이면의 파편 레벨 스트립 (`buildDeckShards`) ══════════════
    편성판 **오른쪽**에 세로로 선다. 덱마다 파편 분배가 다르기 때문이다.
@@ -474,3 +470,17 @@
     line-height: 1.8;
     letter-spacing: .01em;
 }
+
+/* ── 기믹 수행 사도 보기 — 보스 기믹 행 아래 (`kind=crew`) ──
+   프론티어 대처의 「사도 보기」(`.fp-cc-btn`) 와 같은 하늘색 알약. 그쪽은 frontier.css 라 여기 따로 둔다 */
+.rc-boss-crew { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 14px auto 0; padding: 7px 16px;
+    border-radius: 999px; cursor: pointer; font: inherit; font-size: .82rem; color: var(--buff-text);
+    background: var(--modal-card-bg); border: 1.5px solid var(--buff-soft); font-synthesis-weight: none;
+    transition: border-color .15s, background .15s; }
+.rc-boss-crew:hover { border-color: var(--buff); }
+.rc-boss-crew:focus-visible { outline: 2px solid var(--buff); outline-offset: 2px; }
+.rc-boss-crew svg { width: 16px; height: 16px; flex: none; }
+.rc-boss-crew span { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-weight: 700; word-break: keep-all; }
+.rc-boss-crew b { font-weight: 800; }
+/* 글 속 ((효과)) 는 누르는 곳이 아니라 말풍선 자리다 (상태 마스터 설명) — 창은 위 버튼으로만 연다 */
+

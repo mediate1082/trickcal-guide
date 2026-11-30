@@ -987,19 +987,12 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, .3);
 }
 .rc-equip-cards { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-/* 폰에서는 184px 카드가 한 줄에 하나밖에 안 들어가 여섯 장이 세로로 끝없이 쌓인다.
-   폭을 반으로 접어 **두 장씩** 놓는다 — 안쪽 장식이 전부 `cqw` 라 같이 줄어든다.
-   ⚠ `.rc-equip` 의 "편성 타일과 같은 폭" 규칙은 넓은 화면 이야기다. 여기서는
-     위 편성판도 가로로 미는 별도 영역이라 폭을 맞출 짝이 없다. */
+/* ⚠ 묶음이 **내용 크기로 접히면** 안 된다 — 묶음마다 사도 수가 달라 폭이 갈린다.
+   (세로형 시절엔 여기서 카드를 반으로 접어 두 장씩 놓았다. 가로형은 접지 않는다) */
 @media (max-width: 560px) {
     .rc-equip-cards { gap: 8px; }
-    /* ⚠ 묶음이 **내용 크기로 접히면** 안 된다. 카드가 `50%` 라 묶음 폭을 따라가는데,
-         묶음마다 사도 수가 달라 같은 페이지에서 카드가 104px·152px 로 갈렸다.
-         한 줄을 통째로 쓰게 해서 어느 묶음이든 기준 폭을 같게 만든다. */
+    /* 역할 묶음은 한 줄을 통째로 쓴다 — 가로형 카드(194px)는 폰에서 한 줄에 한 장이다 */
     .rc-equip-group { flex: 1 1 100%; }
-    /* ⚠ `.rc-equip` 한 겹으로는 안 먹는다 — 아래에 같은 특정도의 `width: 184px` 이
-         **더 뒤에** 있다. 묶음을 앞에 붙여 한 단계 올린다 */
-    .rc-equip-cards .rc-equip { width: calc(50% - 4px); min-width: 104px; max-width: 168px; }
 }
 
 /* ── 포스트잇 플래그 탭 ────────────────────────────────
@@ -1046,7 +1039,7 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
 }
 .rc-equip-row.is-lines .rc-equip-cards {
     grid-row: 1 / span 3; display: grid; grid-template-rows: subgrid;
-    gap: 10px; justify-items: center;
+    gap: 8px; justify-items: center;
 }
 /* 열 묶음의 탭은 **왼쪽 위에 세로로** 붙인다 (2026-11-16) — 묶음이 세로로 길어 위에 가로 탭을 얹으면
    탭 높이(30px)만큼 줄이 또 길어진다. 옆으로 빼면 그 자리가 묶음 사이 틈으로 들어간다.
@@ -1061,95 +1054,113 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
 }
 .rc-equip-row.is-lines .rc-equip-tab img { margin-bottom: 2px; }
 
-/* 세로로 셋씩 쌓이면 줄이 길어져 **초상화를 4:3 으로 눌렀다** (2026-11-16 시안). 위 편성판에 같은 얼굴이
-   이미 크게 있으니 여기서는 알아볼 만큼이면 된다. 잘라내는 몫은 **전부 아래(몸)에서** 뺀다 —
-   ⚠ 위를 조금이라도 깎으면(`30%` 로 해 봤다) 얼굴이 올라가 위 가운데 고학년 모자 뱃지에 눈이 가린다 */
-.rc-equip-row.is-lines .rc-equip .card-top { aspect-ratio: 4 / 3; }
-.rc-equip-row.is-lines .rc-equip .char-img { object-position: 50% 0; }
+/* 초상화 4:3 은 이제 카드 규칙(아래 「아티팩트 슬롯 카드」)이 맡는다.
+   폰에서는 세로형 때처럼 **열을 옆으로 민다** (2026-11-30 사용자) — 카드를 조금 줄여
+   오른쪽에 다음 열 탭이 비쳐 보이게 한다. 꽉 차면 옆으로 밀 수 있다는 단서가 사라진다 */
 @media (max-width: 560px) {
     .rc-equip-row.is-lines { justify-content: start; }
     .rc-equip-row.is-lines > .rc-equip-group { flex: none; }
-    .rc-equip-row.is-lines .rc-equip-cards .rc-equip { width: 132px; min-width: 0; }
+    .rc-equip-row.is-lines .rc-equip { --eq-pic: 112px; --eq-slot: 36px; --eq-gap: 5px; }
 }
 
-/* ── 아티팩트 슬롯 카드 ────────────────────────────────────
-   위쪽은 `.rc-dtile` 그대로(초상화·이름표·고학년 표지), 아래에 슬롯만 붙인다.
+/* ── 아티팩트 슬롯 카드 — 가로형 (2026-11-30) ─────────────────
+     초상화 | 아티1
+     이름   | 아티2
+     A2뱃지 | 아티3
+   위쪽은 `.rc-dtile` 그대로(초상화·이름표·고학년 표지)이고, 이름표(.card-bottom)를 `contents` 로 풀어
+   이름·뱃지는 왼쪽 아래로, 슬롯은 오른쪽 세로 한 줄로 보낸다.
+   예전 세로형(초상화 위 · `^` 꼴 슬롯 아래)은 카드 한 장이 168×294 라 아홉 장이면 줄이 924px 이었고
+   넓은 화면에서 좌우가 휑하게 남았다. 가로형은 194×152 — 줄이 494px 로 줄고 폭을 다 쓴다.
+   시안·전후 비교는 `tools/equip-trial/`.
+
+   ⚠ 셀렉터를 `.rc-equip-row .rc-equip` 두 겹으로 쓴다. `.rc-dtile …` 규칙들이 이 파일 **더 뒤에** 있어
+     같은 특정도면 그쪽이 이긴다 (초상화가 1:1 로, 이름이 cqw 크기로 돌아간다).
    ⚠ 색 변수는 `.rc-card`·`.rc-deck` 의 지역 변수다 — 아티팩트 줄이 그 밖에 놓이면
      여기에도 같은 묶음을 다시 선언해야 한다. */
 .rc-equip {
     --rc-card-bg: #FFFFFF; --rc-name: #333333; --rc-sub: #94998A;
     --rc-meta: #999F8E; --rc-reason: #555555;
-    display: flex; flex-direction: column; align-items: center;
-    container-type: inline-size;
-    /* ⚠ 늘었다 줄었다 하지 않는다. 묶음이 내용 크기로 접히므로 카드가 `flex: 1 1 0` 이면
-         묶음 안 카드 수에 따라 폭이 들쭉날쭉해지고, 위 편성 타일(152px)보다 좁아진다.
-         **편성 타일과 같은 폭으로 못 박는다** — 같은 사도가 위아래에 나오므로 크기가 같아야 한다. */
-    flex: 0 0 auto; width: 168px;
+    --eq-pic: 136px;       /* 초상화 폭 */
+    --eq-slot: 40px;       /* 슬롯 한 칸 */
+    --eq-gap: 6px;
+    flex: 0 0 auto;
 }
 [data-theme="dark"] .rc-equip {
     --rc-card-bg: #202024; --rc-name: #FAFAFA; --rc-sub: #9C9C95;
     --rc-meta: #8D9280; --rc-reason: #A1A1AA;
 }
-.rc-equip .rc-equip-head { width: 100%; max-width: none; flex: none; }
+/* ⚠ 폭 제한을 두지 말 것 — 세로형 시절 폰 규칙의 `max-width: 168px` 이 남아 있으면 칸은 168 로 묶이고
+     194px 카드가 그 밖으로 넘쳐 **열 묶음 상자 밖으로 튀어나온다** (2026-11-30 폰에서 발견) */
+.rc-equip-row .rc-equip-cards .rc-equip { width: auto; min-width: 0; max-width: none; }
+.rc-equip-row .rc-equip .rc-equip-head {
+    width: auto; max-width: none; min-width: 0; flex: none; container-type: normal;
+}
+.rc-equip-row .rc-equip .char-card {
+    display: grid;
+    grid-template-columns: var(--eq-pic) auto;
+    grid-template-rows: auto auto 1fr;
+    background: var(--modal-card-bg);
+    border-radius: 12px;
+}
+/* 초상화 — 학사모·역할 아이콘 같은 cqw 장식이 크기를 따라오게 **초상화를 기준 상자로** 삼는다.
+   4:3 으로 누르고 잘라내는 몫은 전부 아래(몸)에서 뺀다 —
+   ⚠ 위를 조금이라도 깎으면(`30%` 로 해 봤다) 얼굴이 올라가 위 가운데 고학년 모자 뱃지에 눈이 가린다 */
+.rc-equip-row .rc-equip .card-top {
+    grid-column: 1; grid-row: 1;
+    container-type: inline-size;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px 0 0 0;
+}
+.rc-equip-row .rc-equip .char-img { object-position: 50% 0; }
+/* 엘다인 표지 — 오른쪽 위에 두면 초상화와 아티팩트 칸 **사이**에 끼어 어색하다 (사용자).
+   좌우를 뒤집어 카드 왼쪽 위 모서리로 보낸다 (삼각 띠 · 별 아이콘 둘 다).
+   ⚠ 편성판·후보 타일은 그대로 오른쪽 위다 — 한 페이지에서 위치가 갈리는 건 감수하기로 했다 */
+.rc-equip-row .rc-equip .eldyne-card .card-top::before {
+    left: 0; right: auto;
+    border-width: 35.8cqw 35.8cqw 0 0;
+    border-color: rgba(0,0,0,0.28) transparent transparent transparent;
+}
+.rc-equip-row .rc-equip .eldyne-card .card-top::after {
+    left: 0; right: auto;
+    border-width: 31.7cqw 31.7cqw 0 0;
+    border-color: #F5C518 transparent transparent transparent;
+}
+.rc-equip-row .rc-equip .eldyne-corner-icon { right: auto; left: 3.3cqw; }
 
-/* 슬롯 묶음 — `^` 꼴. 위 한 칸, 아래 두 칸.
-   ⚠ 가로 한 줄로 놓지 말 것: 카드 폭이 타일에 묶여 있어 세 칸이 1/3 로 쪼그라든다. */
-/* ⚠ 이름표(.card-bottom) **안**에 들어간다. 흰 띠가 아래로 늘어나
-     이름과 슬롯이 한 장으로 읽힌다 — 밖에 두면 카드가 두 조각으로 보인다. */
-/* 이름표는 가로 flex 라 그냥 넣으면 **슬롯이 이름 옆에 붙어 이름이 잘린다.**
-   세로로 돌려 이름 아래에 오게 한다 (뱃지 줄이 쓰는 것과 같은 처리). */
-.rc-equip .rc-dtile-plate { flex-direction: column; gap: 1px; }
-.rc-equip .card-bottom { padding-bottom: 7cqw; }
-/* 슬롯은 **음각 박스 안**에 묶인다. 흰 이름표 위에 칸만 떠 있으면 셋이 흩어져 보이는데,
-   한 번 파 주면 "여기가 아티팩트 자리" 라는 한 덩어리가 된다.
-   ⚠ `--stat-box-bg`(#F8F9FA) 로는 **흰 이름표 위에서 안 보인다.** 이름표가 이미 흰색이라
-     한 톤 더 내려야 한다 — 바탕색과 무관하게 패이도록 반투명 먹색을 얹는다.
-   ⚠ 슬롯을 `transform` 으로 올려 쐐기를 만들지 말 것. 박스 밖으로 삐져나간다 */
-.rc-equip-slots {
-    display: flex; flex-wrap: wrap; justify-content: center;
-    gap: 5cqw 6cqw; margin-top: 6cqw; width: 100%;
-    box-sizing: border-box;
-    background: rgba(60, 60, 67, .085);
-    border-radius: 9cqw;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .10);
+.rc-equip-row .rc-equip .card-bottom { display: contents; }
+.rc-equip-row .rc-equip .char-name {
+    grid-column: 1; grid-row: 2;
+    margin: 6px 0 0; font-size: .84rem; line-height: 1.25; text-align: center;
 }
-[data-theme="dark"] .rc-equip-slots {
-    background: rgba(0, 0, 0, .28);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .4);
+.rc-equip-row .rc-equip .rc-dtile-badges {
+    grid-column: 1; grid-row: 3; align-self: start;
+    margin: 2px 0 8px; padding: 0 6px; box-sizing: border-box;
 }
-/* 세 칸이면 **위를 보는 쐐기** — 한 줄에 셋, 가운데만 올라간다.
-   편성판의 쐐기와 같은 꼴이라 눈에 익고, 삼각형보다 카드가 낮아진다.
-   ⚠ 첫 칸이 DOM 순서상 맨 앞이라 `order` 로 가운데로 보낸다 (마크업은 그대로 둔다). */
-/* 각도는 시안 앵커 실측값 그대로 — 가로 간격 60 에 높이차 40, 즉 **0.667 배**.
-   ⚠ 가운데를 **올리지 않는다.** `translateY` 로 올리면 박스 위로 삐져나가므로
-     위쪽 여백을 따로 계산해 줘야 하고, 여백을 조금만 덜 주면 바로 뚫고 나간다.
-     **바깥 둘을 내리면** 박스가 알아서 그만큼 높아져 넘칠 일이 없다. */
-/* ⚠⚠ **가로 폭 예산을 먼저 맞춘다.** 칸이 `flex: none` 이고 줄바꿈도 안 하므로
-     `칸×3 + 간격×2 + 양쪽 안여백×2 ≤ 100cqw` 가 깨지면 **칸이 음각 박스 밖으로
-     양염으로 샐어진다.** 칸만 키우고 예산을 안 본 탓에 두 번 다 나갔다.
-     지금: 27.5×3 + 3×2 + 5×2 = 98.5 ≤ 100 */
-.rc-equip-slots.is-caret {
-    flex-wrap: nowrap; align-items: flex-start;
-    gap: 0 3cqw; padding: 4.5cqw 5cqw;
-}
-.rc-equip-slots.is-caret > .rc-equip-slot:nth-child(1) { order: 2; }
-.rc-equip-slots.is-caret > .rc-equip-slot:nth-child(2) { order: 1; }
-.rc-equip-slots.is-caret > .rc-equip-slot:nth-child(3) { order: 3; }
-/* 칸 27.5 + 간격 3 = 간격 30.5 → 내리는 폭 20 (30.5 × 0.667) */
-.rc-equip-slots.is-caret > .rc-equip-slot:nth-child(2),
-.rc-equip-slots.is-caret > .rc-equip-slot:nth-child(3) { margin-top: 20cqw; }
+.rc-equip-row .rc-equip .rc-badge { font-size: .62rem; }
 
-/* 칸 자체는 **음각**이다 — 이 페이지의 후보 칸·추천 이유와 같은 어휘.
-   ⚠ 인게임 슬롯 에셋(`Ingame_ArtifactBase_*`)을 쓰지 않는다. 등급별로 여섯 장이고
-     안에 넣을 아이콘이 아직 없어서, 지금은 빈 칸만 필요하다. */
-/* 인게임 슬롯 프레임을 그대로 쓴다 (`Ingame_ArtifactBase_*`).
+/* ── 슬롯 — 오른쪽 세로 한 줄. 위에서 아래로 1 · 2 · 3 (데이터에 적은 순서 그대로) ──
+   바탕은 **이름 칸과 같은 색**이고 둘을 가르는 건 세로선 하나다.
+   ⚠ 칸을 칠하지 말 것. 음각 상자는 둘러싼 흰 테두리가 이름 칸과 이어져 `」` 꼴이 됐고,
+     칸 전체를 회색으로 칠하면 열 묶음 상자와 톤이 겹치고, 푸른 슬레이트는 따로 놀았다 (2026-11-30 사용자).
+   ⚠ 선은 카드 위아래 끝까지 잇는다. 띄워 두면 떠 있는 막대로 보인다 */
+.rc-equip-row .rc-equip .rc-equip-slots {
+    grid-column: 2; grid-row: 1 / -1; align-self: stretch;
+    position: relative;
+    display: flex; flex-direction: column; flex-wrap: nowrap;
+    align-items: center; justify-content: center;
+    gap: var(--eq-gap); padding: 10px 9px; margin: 0;
+}
+.rc-equip-row .rc-equip .rc-equip-slots::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: rgba(60, 60, 67, .16);
+}
+[data-theme="dark"] .rc-equip-row .rc-equip .rc-equip-slots::before { background: rgba(235, 235, 245, .16); }
+
+/* 칸 자체는 인게임 슬롯 프레임 그대로 (`Ingame_ArtifactBase_*`).
    빈 칸은 `_Empty`, 아티팩트가 들어가면 **등급별 프레임**으로 갈아끼우고 그 위에
-   아이콘을 얹는다 — `_Rarity_1~4` 와 애착(`_Rarity_SignatureCard`) 이 다 있다.
-   ⚠ `_Empty` 는 어두운 회색이다. 인게임은 어두운 바탕에 놓지만 여기는 **흰 이름표 위**라
-     그대로 쓰면 무겁다 — 투명도를 낮춰 눌러 둔다. */
-.rc-equip-slots:not(.is-caret) { padding: 6cqw; }
+   아이콘을 얹는다 — `_Rarity_1~4` 와 애착(`_Rarity_SignatureCard`) 이 다 있다. */
 .rc-equip-slot {
-    width: 27.5cqw; height: 27.5cqw; position: relative; flex: none;
+    width: var(--eq-slot, 40px); height: var(--eq-slot, 40px); position: relative; flex: none;
     display: block; cursor: help;
 }
 .rc-equip-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -1157,23 +1168,23 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
 .rc-equip-slot > .s-icon { inset: 16%; width: 68%; height: 68%; }
 /* 자유 칸 — 덱 빈자리와 같은 그림. 프레임보다 작게 넣어 '비어 있지만 뜻이 있다' 로 읽히게 */
 .rc-equip-slot > .s-free { inset: 24%; width: 52%; height: 52%; opacity: .5; }
+/* 빈 칸·자유 칸의 회색 프레임은 **흰 바탕 위**라 실제 아티팩트보다 먼저 눈에 띈다 — 톤을 죽인다 */
+.rc-equip-slot.is-empty > img { opacity: .45; }
 /* `{태그}` 칸 — 그 태그의 아티팩트 아무거나. 선택 기준 칩과 같은 색 (`Artifact_Tags.tag_color`, 흰 글자 대비 범위 안) */
 .rc-equip-slot.is-tag {
     display: grid; place-items: center; border-radius: 50%;
     background: var(--tag, #7A8466); box-shadow: inset 0 0 0 2px rgba(255,255,255,.55);
 }
 .rc-equip-slot .s-tag {
-    color: #fff; font-weight: 800; font-size: 7.6cqw; line-height: 1.05;
-    text-align: center; word-break: keep-all; padding: 0 2cqw;
+    color: #fff; font-weight: 800; font-size: .55rem; line-height: 1.05;
+    text-align: center; word-break: keep-all; padding: 0 2px;
 }
 /* 표에 없는 이름 — 조용히 비우지 않는다. 오타를 못 잡는다 */
 .rc-equip-slot.is-unknown {
     display: grid; place-items: center; border-radius: 50%;
     background: rgba(200, 60, 60, .16); color: #B91C1C;
-    font-weight: 800; font-size: 14cqw;
+    font-weight: 800; font-size: 1rem;
 }
-/* ⚠ 한때 `opacity: .42` 로 눌러 뒀다. **흰 이름표 위**에 바로 얹던 시절의 보정이라
-     음각 박스가 생긴 지금은 필요 없다 — 원본 그대로 쓴다. */
 
 /* ── 이름표 아래 뱃지 ───────────────────────────────────
    메인 그리드 카드에서 **강화 게이지가 있던 자리**다. 덱에서는 강화 수준보다

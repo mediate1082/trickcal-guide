@@ -320,7 +320,7 @@ const GRADE_FRAME = {
 };
 
 /* ── 아티팩트 슬롯 카드 ────────────────────────────────────
-   **덱 타일(`buildDeckTile`)을 그대로 재사용**하고 아래에 슬롯만 붙인다.
+   **덱 타일(`buildDeckTile`)을 그대로 재사용**하고 슬롯만 붙인다 (CSS 가 가로형으로 편다 — 초상화 오른쪽에 세로 한 줄).
    초상화·이름표·고학년 표지를 새로 짜지 않는다 — 같은 사도가 배치 격자와
    아티팩트 줄에 동시에 나오므로, 두 곳이 다르게 생기면 같은 사도로 안 읽힌다.
 
@@ -563,15 +563,14 @@ function buildEquipCard(char, info, slots = 3) {
     tile.classList.add('rc-equip-head');
     card.appendChild(tile);
 
-    /* 슬롯은 `^` 꼴 — 위 한 칸, 아래 두 칸.
-       ⚠ 한 줄로 늘어놓지 않는 이유: 카드 폭이 타일에 묶여 있어 세 칸을 가로로 넣으면
-         칸이 타일 폭의 1/3 로 쪼그라든다. `^` 는 같은 폭에서 칸을 크게 쓴다.
-       ⚠⚠ 슬롯은 **이름표(`.card-bottom`) 안**에 넣는다. 흰 띠가 아래로 늘어나
-         이름과 슬롯이 한 장으로 묶인다 — 밖에 두면 카드가 두 조각으로 보인다. */
+    /* 슬롯은 카드 **오른쪽 세로 한 줄** — 위에서 아래로 1 · 2 · 3 (가로형, 2026-11-30).
+       ⚠⚠ 슬롯은 **이름표(`.card-bottom`) 안**에 넣는다. CSS 가 이름표를 `display: contents` 로 풀어
+         이름·뱃지는 초상화 아래, 슬롯은 오른쪽 칸으로 보낸다 — 밖에 두면 그 격자에 못 들어간다.
+       (예전 세로형은 `^` 꼴 — 위 한 칸 · 아래 두 칸 — 이었고 `is-caret` 클래스를 달았다) */
     const list = (info && info.artifacts) || [];
     const n = Math.max(1, Math.min(3, Math.max(slots, list.length)));
     const box = document.createElement('div');
-    box.className = 'rc-equip-slots' + (n === 3 ? ' is-caret' : '');
+    box.className = 'rc-equip-slots';
     for (let i = 0; i < n; i++) {
         const nm = list[i];
         const art = nm && nm !== FREE_ART ? ARTIFACTS.get(nm) : null;

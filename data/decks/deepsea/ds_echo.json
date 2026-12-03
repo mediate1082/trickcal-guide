@@ -1,0 +1,21 @@
+{
+  "deck_key": "ds_echo",
+  "sec_key": "deepsea",
+  "deck_name": "공명",
+  "deck_sub": "공명 성격은 다른 해역 사용 여부와 상관 없이 덱 당 최대 2명까지 편성 가능합니다. 성격덱에 투입할 각 성격 사도가 부족할수록, 후반 해역일수록 가치가 큽니다.",
+  "high_auto": false,
+  "equip": false,
+  "board_bg": "Deepsea_Cave",
+  "personality": "공명",
+  "free_label": "해역별 성격",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"chara_name": "우로스"},
+    {"chara_name": "비비(신성)"},
+    {"chara_name": "?"},
+    {"chara_name": "?"},
+    {"chara_name": "?"},
+    {"chara_name": "?"}
+  ]
+}

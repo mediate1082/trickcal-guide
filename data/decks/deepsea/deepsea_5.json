@@ -1,0 +1,28 @@
+{
+  "deck_key": "deepsea_5",
+  "sec_key": "deepsea",
+  "deck_name": "우울",
+  "deck_sub": "우울 해역 추천픽입니다.",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "Deepsea_Cave",
+  "personality": "우울",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "하", "chara_name": "포셔", "aside": "필수", "artifact": ["자유", "자유", "자유"]},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "무관", "artifact": ["림의 낫", "자유", "자유"]},
+    {"col": "중열", "row": "상", "chara_name": "비비(신성)", "aside": "무관", "artifact": ["에르핀의 지팡이", "블랑셰의 유리 파랑새", "레비의 단도"]},
+    {"col": "중열", "row": "중", "chara_name": "요미", "aside": "무관", "artifact": ["에르핀의 지팡이", "블랑셰의 유리 파랑새", "레비의 단도"]},
+    {"col": "후열", "row": "상", "chara_name": "죠안", "aside": "무관", "artifact": ["자유", "자유", "자유"]},
+    {"col": "전열", "row": "중", "chara_name": "오로라", "aside": "무관", "artifact": ["레비의 단도", "풍선 갑옷"]}
+  ],
+  "swaps": [
+    {"from": "?", "chara_name": "스노키", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요. 고학년 사용하면 전열이 비어서 중열까지 적 공격이 들어옵니다."},
+    {"from": "?", "chara_name": "아사나", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "키샤", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요. 고학년 중심의 딜러로 채용합니다. 심해 대격돌 외 범용성은 낮습니다."},
+    {"from": "?", "chara_name": "오르", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "아멜리아(R41)", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요. 심해 대격돌 외 범용성은 낮습니다."}
+  ]
+}

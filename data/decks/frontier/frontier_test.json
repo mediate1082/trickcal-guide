@@ -1,0 +1,30 @@
+{
+  "deck_key": "frontier_test",
+  "sec_key": "frontier",
+  "deck_name": "오토클리어용 안정성덱",
+  "deck_sub": "범용덱보다 조금 더 생존에 중점을 둔 덱입니다.\n황금 크레파스 1,500대 스펙에서 마그맛 1을 오토로 클리어가 가능합니다.\n참조 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3937610",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "Frontier_Death",
+  "personality": "",
+  "free_label": "",
+  "authority": "단체 건강검진",
+  "preset": "Bx9ngaIBS4xq-z7zBlYaEi",
+  "members": [
+    {"col": "후열", "row": "상", "chara_name": "우로스", "high_skill": "봉인", "aside": "무관", "artifact": ["리츠의 대지 뽀개기", "네티의 발굴 기록서", "도깨비 감투"]},
+    {"col": "후열", "row": "하", "chara_name": "뮤트", "aside": "필수", "artifact": ["제이드의 비싼 만년필", "레비의 단도", "리스티의 게임 컨트롤러"], "note": "롤렛으로 교체하면 더 안정성을 챙길 수 있습니다."},
+    {"col": "후열", "row": "중", "chara_name": "우이(기억)", "aside": "권장", "artifact": ["에르핀의 지팡이", "다야의 다이아몬드 커터", "레비의 단도"]},
+    {"col": "중열", "row": "상", "chara_name": "에르핀(왕도)", "high_skill": "봉인", "aside": "무관", "artifact": ["에르핀의 지팡이", "블랑셰의 유리 파랑새", "블랑셰의 유리 파랑새"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "무관", "artifact": ["리츠의 대지 뽀개기", "제이드의 비싼 만년필", "프리클의 여왕 대리 인장"]},
+    {"col": "중열", "row": "하", "chara_name": "우이", "aside": "무관", "artifact": ["프리클의 여왕 대리 인장", "엘다인 램프", "엘다인 램프"]},
+    {"col": "전열", "row": "상", "chara_name": "실비아", "aside": "권장", "artifact": ["볼케니카 특산 과일 주스", "네티의 발굴 기록서", "기원의 성배"]},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "aside": "권장", "artifact": ["나이아의 돌고래 물총", "힐데의 간호복", "리스티의 게임 컨트롤러"]},
+    {"col": "전열", "row": "하", "chara_name": "죠안", "aside": "필수", "artifact": ["나이아의 돌고래 물총", "힐데의 간호복", "볼케니카 특산 과일 주스"]}
+  ],
+  "swaps": [
+    {"from": "?", "chara_name": "롤렛", "note": "뮤트로 못 버티거나 2페이즈 패턴 캔슬이 안 될 때 넣습니다. 어사이드가 필수이며, 저학년 부가효과가 랜덤으로 터지기 때문에 변수가 큽니다."},
+    {"from": "?", "chara_name": "파트라", "note": "죠안 A2가 없을 때 사용합니다. 아무 육성 없이 투입이 가능합니다."},
+    {"from": "?", "chara_name": "로네", "note": "죠안 A2가 없을 때 사용합니다. 스킬만 10레벨까지 강화하고 투입합니다. 2페이즈 가시소환 패턴을 공격력 감소 디버프로 카운터할 수 있습니다."},
+    {"from": "?", "chara_name": "마요", "note": "후열 투입 가능한 사도가 빌 때 사용합니다. 아무 육성 없이 투입이 가능합니다."}
+  ]
+}

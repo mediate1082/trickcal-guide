@@ -1,0 +1,29 @@
+{
+  "deck_key": "deepsea_3",
+  "sec_key": "deepsea",
+  "deck_name": "냉정",
+  "deck_sub": "냉정 해역 추천픽입니다. 디아나(왕년)은 전열에서 고학년 발동까지 못 버티면 다른 픽으로 교체해주세요. 이드는 웬만하면 어사이드 ★2 필수입니다.",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "Deepsea_Cave",
+  "personality": "냉정",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "무관", "fixed": "4번 자리에서 버프 범위 최대", "artifact": ["림의 낫", "자유", "자유"]},
+    {"col": "후열", "row": "하", "chara_name": "우이(기억)", "aside": "권장", "artifact": ["자유", "자유", "자유"]},
+    {"col": "중열", "row": "하", "chara_name": "아라그니아", "aside": "권장", "artifact": ["레비의 단도", "도깨비 감투", "자유"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "무관", "fixed": "5번 자리에서 버프 범위 최대", "artifact": ["에르핀의 지팡이", "블랑셰의 유리 파랑새", "레비의 단도"]},
+    {"col": "전열", "row": "중", "chara_name": "이드", "aside": "필수", "artifact": ["레비의 단도", "풍선 갑옷", "자유"]},
+    {"col": "전열", "row": "하", "chara_name": "디아나(왕년)", "aside": "권장", "artifact": ["레비의 단도", "풍선 갑옷", "도깨비 감투"]}
+  ],
+  "swaps": [
+    {"from": "?", "chara_name": "잉클", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "아멜리아", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요. 전용 아티팩트 필수입니다."},
+    {"from": "?", "chara_name": "아이시아", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "아야", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "제이드", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "리코타", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."}
+  ]
+}

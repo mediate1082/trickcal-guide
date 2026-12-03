@@ -1,0 +1,29 @@
+{
+  "deck_key": "crash2_shady_3",
+  "sec_key": "crash2_shady",
+  "deck_name": "고스펙 — 모모 중심 택틱",
+  "deck_sub": "중스펙 조합보다 체력 보드가 높아 딜에 투자할 여유가 있을 때 쓰는 조합입니다. 우이 파편 8개에 투자하고, '앵그리 영춘(발 구르기)' 패턴을 못버티고 터지는 사도에게는 감투, 단도, 풍선 갑옷 등 생존용 아티팩트를 분배합니다. \n\n참조 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3847748",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "BG_Mad",
+  "personality": "",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "상", "chara_name": "모모", "high_skill": "봉인", "aside": "무관", "artifact": ["실라의 바람살", "다야의 다이아몬드 커터", "벨리타의 지팡이"]},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "권장", "fixed": "중앙행 고정", "artifact": ["마도 공학 배터리", " 날씨는 맑음 카드", " 장난감 망원경"], "note": "공명 성격은 성격 보너스 받을 수 있도록 성격 선택"},
+    {"col": "후열", "row": "하", "chara_name": "죠안", "aside": "필수", "artifact": ["자유", "자유", "자유"], "note": "배치열이 전체열이라 어느 열에나 설 수 있습니다."},
+    {"col": "중열", "row": "상", "chara_name": "리뉴아", "aside": "권장", "artifact": ["도깨비 감투", "30KG 케틀벨", "자유"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "권장", "fixed": "중앙행 고정", "artifact": ["블랑셰의 유리 파랑새", " 에르핀의 지팡이", " 프리클의 여왕 대리 인장"], "note": "공명 성격은 성격 보너스 받을 수 있도록 성격 선택"},
+    {"col": "중열", "row": "하", "chara_name": "우이", "high_skill": "봉인", "aside": "무관", "artifact": ["제이드의 비싼 만년필", " 자유", " 자유"]},
+    {"col": "전열", "row": "상", "chara_name": "실비아", "aside": "필수", "artifact": ["캬롯의 사탕수수", " 볼케니카 특산 과일 주스", "자유"]},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "aside": "권장", "fixed": "중앙행 고정", "artifact": ["참회의 메이스", " 힐데의 간호복", " 기원의 성배"], "note": "메이스 효과를 잘 보기 위해서 중앙행 고정"},
+    {"col": "전열", "row": "하", "chara_name": "디아나(왕년)", "aside": "권장", "artifact": ["슈슈슈슉 글러브", " 녹슨 붉은 검", " 용광검"], "note": "이번 시즌 규칙(냉정 받는 피해량 20% 감소)의 접대를 받는 유일한 고정 성격입니다."}
+  ],
+  "shards": [
+    {"shard_name": "신입 운동 XX이?", "level": 0},
+    {"shard_name": "X기 있X면 X돼", "level": 0},
+    {"shard_name": "되XX 수 X어", "level": 8}
+  ]
+}

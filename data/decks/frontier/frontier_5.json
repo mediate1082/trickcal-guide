@@ -1,0 +1,24 @@
+{
+  "deck_key": "frontier_5",
+  "sec_key": "frontier",
+  "deck_name": "마그맛2 파트라덱",
+  "deck_sub": "파트라를 채용해서 윗덱보다도 조금 더 안정성을 챙긴 덱입니다.\n파트라 저학년 스킬을 계속 돌리는 것이 핵심입니다.\n참조 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3943986",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "Frontier_Death",
+  "personality": "",
+  "free_label": "",
+  "authority": "단체 건강검진",
+  "preset": "c2n8ES9m8_6T5sUtY8SjIh",
+  "members": [
+    {"col": "후열", "row": "하", "chara_name": "뮤트", "aside": "필수", "artifact": ["벨리타의 지팡이", "제이드의 비싼 만년필", "프리클의 여왕 대리 인장"]},
+    {"col": "후열", "row": "상", "chara_name": "우로스", "high_skill": "봉인", "aside": "무관", "artifact": ["장난감 망원경", "장난감 망원경", "리츠의 대지 뽀개기"]},
+    {"col": "후열", "row": "중", "chara_name": "우이(기억)", "aside": "권장", "artifact": ["에르핀의 지팡이", "다야의 다이아몬드 커터", "다야의 다이아몬드 커터"]},
+    {"col": "중열", "row": "상", "chara_name": "에르핀(왕도)", "high_skill": "봉인", "aside": "무관", "artifact": ["에르핀의 지팡이", "블랑셰의 유리 파랑새", "블랑셰의 유리 파랑새"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "무관", "artifact": ["제이드의 비싼 만년필", "프리클의 여왕 대리 인장", "벨리타의 지팡이"]},
+    {"col": "중열", "row": "하", "chara_name": "우이", "aside": "무관", "artifact": ["엘다인 램프", "힐데의 간호복", "나이아의 돌고래 물총"]},
+    {"col": "전열", "row": "상", "chara_name": "실비아", "aside": "권장", "artifact": ["볼케니카 특산 과일 주스", "실라의 바람살", "캬롯의 사탕수수"]},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "aside": "권장", "artifact": ["힐데의 간호복", "엘다인 램프", "캬롯의 사탕수수"]},
+    {"col": "전열", "row": "하", "chara_name": "파트라", "high_skill": "봉인", "aside": "무관", "artifact": ["리츠의 대지 뽀개기", "기원의 성배", "녹슨 붉은 검"]}
+  ]
+}

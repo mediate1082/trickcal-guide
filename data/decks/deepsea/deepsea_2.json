@@ -1,0 +1,27 @@
+{
+  "deck_key": "deepsea_2",
+  "sec_key": "deepsea",
+  "deck_name": "광기",
+  "deck_sub": "광기 해역 추천픽입니다. ",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "Deepsea_Cave",
+  "personality": "광기",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "상", "chara_name": "티그(영웅)", "aside": "권장", "artifact": ["자유", "30KG 케틀벨", " 레비의 단도"]},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "무관", "fixed": "4번 자리에서 버프 범위 최대", "artifact": ["림의 낫", "자유", "자유"]},
+    {"col": "후열", "row": "하", "chara_name": "폴랑", "aside": "필수", "artifact": ["자유", "자유", "자유"], "note": "아티팩트 자유"},
+    {"col": "중열", "row": "상", "chara_name": "아네트", "aside": "권장", "artifact": ["레비의 단도", " 도깨비 감투"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "무관", "fixed": "5번자리에서 버프 범위 최대", "artifact": ["에르핀의 지팡이", "블랑셰의 유리 파랑새", "레비의 단도"]},
+    {"col": "전열", "row": "중", "chara_name": "실비아", "aside": "권장", "fixed": "솔탱 조합에 6번고정", "artifact": ["레비의 단도", "풍선 갑옷"]}
+  ],
+  "swaps": [
+    {"from": "?", "chara_name": "리뉴아", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "네르", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요. 무적효과를 제공하는 어사이드 ★2은 필수입니다."},
+    {"from": "?", "chara_name": "스키아", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "네티", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요. 저학년 스킬 발동 이전까지 체급이 낮아서 솔탱이 어려운 편입니다."}
+  ]
+}

@@ -730,8 +730,10 @@ function loadGrowthData() {
     if (_growthData) return _growthData;
     const v = window.APP_VERSION || '', cfg = { header: true, skipEmptyLines: true, transformHeader: h => h.trim() };
     const get = f => fetch(`./data/${f}.csv?v=${v}`).then(r => r.text()).then(t => Papa.parse(t, cfg).data);
-    _growthData = Promise.all(['Recommend_Sections', 'Recommend_Chara', 'Recommend_Decks', 'Recommend_Deck_Members', 'artifact_DB', 'Artifact_Tags', 'Artifact_Tag_Rank'].map(get))
-        .then(([secs, chara, decks, members, arts, tags, ranks]) => {
+    /* 덱 · 편성은 덱 하나당 JSON 한 장 (`js/decks.js`, 2026-12-03) — 예전 CSV 와 같은 행으로 돌려받는다 */
+    const deckReq = import('./decks.js?v=' + v).then(m => m.loadDeckTables(v));
+    _growthData = Promise.all([...['Recommend_Sections', 'Recommend_Chara', 'artifact_DB', 'Artifact_Tags', 'Artifact_Tag_Rank'].map(get), deckReq])
+        .then(([secs, chara, arts, tags, ranks, { decks, members }]) => {
             const by = (rows, k) => new Map(rows.map(r => [(r[k] || '').trim(), r]));
             // 덱 채용 수 — 태그 아이콘 줄의 순서. 사도 구분 없이 전체 덱에서 센다
             const USED = new Map();

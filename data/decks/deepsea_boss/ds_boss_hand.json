@@ -1,0 +1,38 @@
+{
+  "deck_key": "ds_boss_hand",
+  "sec_key": "deepsea_boss",
+  "deck_name": "손컨 — 모모·디아나(왕년) 덱",
+  "deck_sub": "손컨으로 기록 고점을 노리는 조합입니다. 오리카 시즌말 기준 가장 높은 기록이 나옵니다.\n모모는 가운데가 위쪽보다 아주 조금 낫지만 차이는 미미한 편입니다.\n택틱 참고 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3924670\n피버 · 리뉴아 타이밍 참고 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3924877\n모모 배치 비교 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3925442",
+  "high_auto": false,
+  "equip": false,
+  "board_bg": "Deepsea_Cave",
+  "personality": "",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "중", "chara_name": "모모", "high_skill": "저학년 Only", "fixed": "가운데 배치"},
+    {"col": "후열", "row": "상", "chara_name": "우로스", "high_skill": "저학년 Only"},
+    {"col": "후열", "row": "하", "chara_name": "뮤트"},
+    {"col": "중열", "row": "상", "chara_name": "리뉴아"},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "fixed": "가운데 배치"},
+    {"col": "중열", "row": "하", "chara_name": "에르핀(왕도)", "high_skill": "저학년 Only"},
+    {"col": "전열", "row": "상", "chara_name": "디아나(왕년)"},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "high_skill": "저학년 Only", "fixed": "가운데 배치"},
+    {"col": "전열", "row": "하", "chara_name": "실비아"}
+  ],
+  "spells": [
+    {"spell_name": "멋진 선배님", "count": 1},
+    {"spell_name": "파스텔빛 소풍", "count": 1},
+    {"spell_name": "전술 교본", "count": 2},
+    {"spell_name": "전투의 달인", "count": 2},
+    {"spell_name": "명상의 시간", "count": 2},
+    {"spell_name": "사기진작", "count": 2},
+    {"spell_name": "막판 스퍼트", "count": 1},
+    {"spell_name": "학자", "count": 2},
+    {"spell_name": "저놈 잡아라!", "count": 2},
+    {"spell_name": "조기 퇴근", "count": 2},
+    {"spell_name": "견습 마법사", "count": 1},
+    {"spell_name": "자기 계발", "count": 2}
+  ]
+}

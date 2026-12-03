@@ -124,9 +124,12 @@
     const CSV = ['DB', 'Usage_DB', 'aside_DB', 'low_skill_DB', 'high_skill_DB', 'normal_Atk_DB', 'buff_DB', 'debuff_DB',
         'buff_desc_DB', 'debuff_desc_DB', 'sp_DB', 'battle_item_DB', 'Immunity_DB', 'artifact_DB',
         'Artifact_Stats', 'Artifact_Effects', 'Artifact_Attach', 'Artifact_Tags', 'Artifact_Tag_Rank',
-        'Recommend_Sections', 'Recommend_Chara', 'Recommend_Chips', 'Recommend_Decks', 'Recommend_Deck_Members',
-        'Recommend_Deck_Swaps', 'Crash2_Boss', 'Crash2_Boss_Skills', 'Crash2_Lines', 'Crash2_Shards', 'Crash2_Deck_Shards', 'alias_DB',
-        'spell_DB', 'Recommend_Deck_Spells', 'Frontier_Patterns', 'Frontier_Gimmicks', 'Frontier_States'];
+        'Recommend_Sections', 'Recommend_Chara', 'Recommend_Chips',
+        'Crash2_Boss', 'Crash2_Boss_Skills', 'Crash2_Lines', 'Crash2_Shards', 'alias_DB',
+        'spell_DB', 'Frontier_Patterns', 'Frontier_Gimmicks', 'Frontier_States'];
+    /* 추천 덱은 CSV 가 아니라 덱 하나당 JSON 한 장이다 (`js/decks.js`, 2026-12-03) — 목차(`data/decks/index.json`)를
+       받아 거기 적힌 덱 파일을 받는다. 주소는 `decks.js` 와 같은 `data/decks/{경로}?v=APP_VERSION`.
+       ⚠ 이 페이지가 이미 덱을 요청했으면(사도 추천) 건너뛴다 */
     /* ⚠ 이 페이지가 **이미 요청한** CSV 는 미리 받지 않는다. 예전엔 목록을 통째로 다시 받아
          스킬 가이드에서 13개가 거의 동시에 두 번씩 나갔다 — 앞 요청이 아직 받는 중이라 캐시가 안 맞았다.
          `performance` 기록은 **다 받은 것만** 올라와 받는 중인 요청을 못 본다. 그래서 `fetch` 를
@@ -137,13 +140,15 @@
          그래서 **페이지가 첫 CSV 를 요청할 때까지** 기다린다. 네 페이지 모두 자기 CSV 를 한 번에(`Promise.all`)
          요청하므로 첫 요청이 보이면 나머지도 같은 순간에 적혀 있다. 페이지가 아예 못 돌면 5초 뒤 그냥 받는다 */
     const asked = new Set();
-    let firstAsk;
+    let firstAsk, decksAsked = false;
     const asking = new Promise(r => { firstAsk = r; });
     const fetch0 = window.fetch;
     window.fetch = function (input, init) {
         try {
-            const m = String(input && input.url || input).match(/data\/([^/?]+)\.csv/);
+            const u = String(input && input.url || input);
+            const m = u.match(/data\/([^/?]+)\.csv/);
             if (m) { asked.add(decodeURIComponent(m[1])); firstAsk(); }
+            if (/data\/decks\//.test(u) && !(init && init.priority === 'low')) decksAsked = true;
         } catch (e) {}
         return fetch0.apply(this, arguments);
     };
@@ -155,6 +160,10 @@
             const ver = typeof APP_VERSION !== 'undefined' ? APP_VERSION : '';
             CSV.filter(n => !asked.has(n))
                 .forEach(n => fetch('data/' + n + '.csv?v=' + ver, { priority: 'low' }).catch(() => {}));
+            if (!decksAsked) fetch('data/decks/index.json?v=' + ver, { priority: 'low' })
+                .then(r => r.json())
+                .then(idx => (idx.decks || []).forEach(p => fetch('data/decks/' + p + '.json?v=' + ver, { priority: 'low' }).catch(() => {})))
+                .catch(() => {});
         }, { timeout: 4000 }));
     });
 })();

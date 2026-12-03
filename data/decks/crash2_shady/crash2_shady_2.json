@@ -1,0 +1,29 @@
+{
+  "deck_key": "crash2_shady_2",
+  "sec_key": "crash2_shady",
+  "deck_name": "중스펙 — 모모 중심 택틱",
+  "deck_sub": "체력보드 1000%± 에서 사용되는 공략입니다. 루드 파편을 1~2 정도 투자, 나머지는 우이 파편에 투자합니다. 가장 공격력이 높은 대상에게 가는 죠안의 '분산'을 모모가 먹도록 템세팅을 통해 공격력을 조정합니다.\n\n참조 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3848560",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "BG_Mad",
+  "personality": "",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "상", "chara_name": "모모", "high_skill": "봉인", "aside": "무관", "artifact": ["블랑셰의 유리 파랑새", "슈슈슈슉 글러브", "다야의 다이아몬드 커터"]},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "권장", "fixed": "중앙행 고정", "artifact": ["장난감 망원경", "리츠의 대지 뽀개기", "활활 불타활"], "note": "공명 성격은 성격 보너스 받을 수 있도록 성격 선택"},
+    {"col": "후열", "row": "하", "chara_name": "죠안", "aside": "필수", "artifact": ["힐데의 간호복", "제이드의 비싼 만년필", "자유"]},
+    {"col": "중열", "row": "상", "chara_name": "리뉴아", "aside": "권장", "artifact": ["풍선 갑옷", "자유", "자유"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "권장", "fixed": "중앙행 고정", "artifact": ["레비의 단도", "에르핀의 지팡이", "자유"], "note": "공명 성격은 성격 보너스 받을 수 있도록 성격 선택"},
+    {"col": "중열", "row": "하", "chara_name": "우이", "high_skill": "봉인", "aside": "무관", "artifact": ["자유", "자유", "자유"]},
+    {"col": "전열", "row": "상", "chara_name": "실비아", "aside": "필수", "artifact": ["볼케니카 특산 과일 주스", "캬롯의 사탕수수", "프리클의 여왕 대리 인장"]},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "aside": "권장", "fixed": "중앙행 고정", "artifact": ["참회의 메이스", " 도깨비 감투", " 기원의 성배"], "note": "메이스 효과를 잘 터트릴 수 있도록 중앙행 고정"},
+    {"col": "전열", "row": "하", "chara_name": "디아나(왕년)", "aside": "권장", "artifact": ["녹슨 붉은 검", " 버터의 옐로카드", "용광검"]}
+  ],
+  "shards": [
+    {"shard_name": "신입 운동 XX이?", "level": 1},
+    {"shard_name": "X기 있X면 X돼", "level": 0},
+    {"shard_name": "되XX 수 X어", "level": 7}
+  ]
+}

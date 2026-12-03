@@ -1,0 +1,39 @@
+{
+  "deck_key": "ds_boss_momo",
+  "sec_key": "deepsea_boss",
+  "deck_name": "오토 — 모모 덱",
+  "deck_sub": "풀오토로 편하게 치는 조합입니다. 기록 고점은 모모·디아나(왕년)를 쓰는 손컨 조합이 더 높습니다.\n풀오토로 진행하고, 전투 중 일시정지 → 설정에서 고학년 봉인 표시가 붙은 사도(모모·우로스·에르핀(왕도)·벨라)의 고학년을 끄세요. \n설정에서 '데미지 텍스트'와 '전투 이펙트 강도'를 끄면 프레임 한도에 따른 딜 손해가 줄어듭니다.\n참조 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3801273",
+  "high_auto": false,
+  "equip": false,
+  "board_bg": "Deepsea_Cave",
+  "personality": "",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "상", "chara_name": "뮤트", "aside": "권장"},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "저학년 Only", "aside": "무관", "fixed": "4번 자리에서 버프 범위 최대"},
+    {"col": "후열", "row": "하", "chara_name": "모모", "high_skill": "저학년 Only", "aside": "권장"},
+    {"col": "중열", "row": "상", "chara_name": "에르핀(왕도)", "high_skill": "저학년 Only", "aside": "무관"},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "무관", "fixed": "5번 자리에서 버프 범위 최대"},
+    {"col": "중열", "row": "하", "chara_name": "리뉴아", "aside": "무관"},
+    {"col": "전열", "row": "상", "chara_name": "죠안", "aside": "권장"},
+    {"col": "전열", "row": "중", "chara_name": "실비아", "aside": "권장"},
+    {"col": "전열", "row": "하", "chara_name": "벨라", "high_skill": "저학년 Only", "aside": "권장"}
+  ],
+  "spells": [
+    {"spell_name": "멋진 선배님", "count": 1},
+    {"spell_name": "파스텔빛 소풍", "count": 1},
+    {"spell_name": "전술 교본", "count": 2},
+    {"spell_name": "전투의 달인", "count": 2},
+    {"spell_name": "명상의 시간", "count": 2},
+    {"spell_name": "치명적인 매력", "count": 2},
+    {"spell_name": "오픈런", "count": 1},
+    {"spell_name": "사기진작", "count": 2},
+    {"spell_name": "막판 스퍼트", "count": 1},
+    {"spell_name": "중앙GOOD", "count": 2},
+    {"spell_name": "후발대", "count": 2},
+    {"spell_name": "이성의 끈", "count": 1},
+    {"spell_name": "저놈 잡아라!", "count": 1}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "deck_key": "deepsea_6",
+  "sec_key": "deepsea",
+  "deck_name": "활발",
+  "deck_sub": "활발 해역 추천픽입니다. ",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "Deepsea_Cave",
+  "personality": "활발",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "하", "chara_name": "모모", "high_skill": "봉인", "aside": "무관", "artifact": ["실라의 바람살", "실라의 바람살", "기원의 성배 "]},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "무관", "fixed": "4번 자리에서 버프 범위 최대", "artifact": ["림의 낫", "자유", "자유"]},
+    {"col": "후열", "row": "상", "chara_name": "네르(빡침)", "aside": "권장", "artifact": ["장난감 망원경", "장난감 망원경", "장난감 망원경"]},
+    {"col": "중열", "row": "상", "chara_name": "우이", "aside": "무관", "artifact": ["셰이디의 차원 사슬낫", "레비의 단도", "자유"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "무관", "fixed": "5번 자리에서 버프 범위 최대", "artifact": ["에르핀의 지팡이", "블랑셰의 유리 파랑새", "레비의 단도"]},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "high_skill": "봉인", "aside": "권장", "fixed": "솔탱 조합에 6번고정", "artifact": ["레비의 단도", "풍선 갑옷"]}
+  ],
+  "swaps": [
+    {"from": "?", "chara_name": "에슈르(마도)", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "슈로", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "슈팡", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "레비(졸업)", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."},
+    {"from": "?", "chara_name": "에피카", "note": "추천 조합에 미보유/미육성 사도가 있을 때 사용하세요."}
+  ]
+}

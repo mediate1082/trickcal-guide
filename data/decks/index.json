@@ -1,0 +1,26 @@
+{
+  "decks": [
+    "pvp/pvp_main",
+    "pvp/pvp_counter",
+    "deepsea_boss/ds_boss_hand",
+    "deepsea_boss/ds_boss_momo",
+    "deepsea_boss/ds_boss_ui",
+    "deepsea/ds_echo",
+    "deepsea/deepsea_2",
+    "deepsea/deepsea_3",
+    "deepsea/deepsea_4",
+    "deepsea/deepsea_5",
+    "deepsea/deepsea_6",
+    "crash2_shady/crash2_shady_1",
+    "crash2_shady/crash2_shady_2",
+    "crash2_shady/crash2_shady_3",
+    "crash/crash_1",
+    "crash/crash_2",
+    "frontier/frontier_core",
+    "frontier/frontier_2",
+    "frontier/frontier_test",
+    "frontier/frontier_5",
+    "frontier/frontier_5_2",
+    "crash2_shady_s10/crash2_shady_s10_1"
+  ]
+}

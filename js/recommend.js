@@ -2278,17 +2278,19 @@ function syncBattleItemTags(allStateDB, battleItemDB) {
     try {
         /* ⚠ CSV 는 **한 번에** 요청한다 (CLAUDE.md 「다음 페이지 미리 받기」) */
         const files = ['Recommend_Sections.csv', 'Recommend_Chara.csv', 'Recommend_Chips.csv',
-                'Recommend_Decks.csv', 'Recommend_Deck_Swaps.csv', 'Recommend_Deck_Members.csv',
                 'DB.csv', 'debuff_DB.csv', 'debuff_desc_DB.csv',
                 'high_skill_DB.csv', 'buff_DB.csv', 'buff_desc_DB.csv', 'normal_Atk_DB.csv',
                 'low_skill_DB.csv', 'aside_DB.csv', 'sp_DB.csv', 'battle_item_DB.csv',
                 'artifact_DB.csv', 'Immunity_DB.csv',
                 'Crash2_Boss.csv', 'Crash2_Boss_Skills.csv', 'Crash2_Lines.csv',
-                'Crash2_Shards.csv', 'Crash2_Deck_Shards.csv', 'Usage_DB.csv', 'Artifact_Tags.csv',
-                'spell_DB.csv', 'Recommend_Deck_Spells.csv',
+                'Crash2_Shards.csv', 'Usage_DB.csv', 'Artifact_Tags.csv',
+                'spell_DB.csv',
                 'Frontier_Patterns.csv', 'Frontier_Gimmicks.csv', 'Frontier_States.csv',
                 'Artifact_Attach.csv'];   // 부가 효과 수치의 애착 아티팩트 출처 (effect-values.js)
         const reqs = files.map(get);
+        /* 추천 덱 — 덱 하나당 JSON 한 장 (`js/decks.js`, 2026-12-03). CSV 와 **같이** 받기 시작한다.
+           돌려받는 건 예전 CSV 다섯 장(Decks · Deck_Members · Deck_Swaps · Deck_Spells · Crash2_Deck_Shards)과 같은 행 */
+        const deckReq = import('./decks.js?v=' + v).then(m => m.loadDeckTables(v));
         /* 살아 있는(`sec_hide` 가 빈) 프론티어 분류가 있으면 **나머지 CSV 를 받는 동안** 모듈도 받기 시작한다.
            ⚠ 숨긴 시즌만 남으면 frontier.js · frontier.css 를 아예 안 받는다 */
         const frWait = Promise.all(['Recommend_Sections.csv', 'Frontier_Patterns.csv', 'Frontier_Gimmicks.csv']
@@ -2301,10 +2303,11 @@ function syncBattleItemTags(allStateDB, battleItemDB) {
                 return used ? loadMod('frontier') : null;
             })
             .catch(() => null);
-        const [secT, rec, chipT, deckT, swapT, memT, dbT, debuffT, debuffDescT, highT, buffT, buffDescT, normalT, lowT, asideT, spT, itemT, artT, immT,
-               bossT, bossPartT, lineT, shardT, deckShardT, usageT, artTagT, spellT, deckSpellT,
+        const [secT, rec, chipT, dbT, debuffT, debuffDescT, highT, buffT, buffDescT, normalT, lowT, asideT, spT, itemT, artT, immT,
+               bossT, bossPartT, lineT, shardT, usageT, artTagT, spellT,
                frPatT, frGimT, frStT, attachT] =
             await Promise.all(reqs);
+        const DK = await deckReq;
         /* 프론티어 모듈을 다 받을 때까지 기다린다 — render 의 `frontierFrom` 이 쓴다 */
         await frWait;
         const P = t => Papa.parse(t, cfg).data;
@@ -2375,7 +2378,7 @@ function syncBattleItemTags(allStateDB, battleItemDB) {
             const n = (r.shard_name || '').trim();
             if (n) SHARD_ART.set(n, (r.art || '').trim());
         });
-        P(deckShardT).forEach(r => {
+        DK.shards.forEach(r => {
             const k = (r.deck_key || '').trim();
             if (!k || !(r.shard_name || '').trim()) return;
             if (!DECK_SHARDS.has(k)) DECK_SHARDS.set(k, []);
@@ -2385,7 +2388,7 @@ function syncBattleItemTags(allStateDB, battleItemDB) {
             const n = (r.name || '').trim();
             if (n) SPELLS.set(n, { no: (r.no || '').trim(), grade: (r.grade || '').trim(), cost: (r.cost || '').trim() });
         });
-        P(deckSpellT).forEach(r => {
+        DK.spells.forEach(r => {
             const k = (r.deck_key || '').trim(), n = (r.spell_name || '').trim();
             if (!k || !n) return;
             if (!DECK_SPELLS.has(k)) DECK_SPELLS.set(k, []);
@@ -2396,7 +2399,7 @@ function syncBattleItemTags(allStateDB, battleItemDB) {
         FR_EFFECT.db = dbMap;
         /* 프론티어 — 표 세 장은 분류마다 `frontierFrom` 이 묶는다. 상태 말풍선에 사이트 상태 표도 쓴다 */
         const frontierRows = { p: P(frPatT), g: P(frGimT), s: P(frStT), all: allStateDB };
-        render(P(secT), P(rec), dbMap, P(chipT), P(deckT), P(swapT), P(memT),
+        render(P(secT), P(rec), dbMap, P(chipT), DK.decks, DK.swaps, DK.members,
                P(bossT), bossSkillRows, ruleRows, shardRows, noteRows, frontierRows);
     } catch (e) {
         document.getElementById('rc-body').innerHTML =

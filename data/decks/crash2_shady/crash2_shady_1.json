@@ -1,0 +1,32 @@
+{
+  "deck_key": "crash2_shady_1",
+  "sec_key": "crash2_shady",
+  "deck_name": "저스펙 - 체력 보드 부족용",
+  "deck_sub": "체력 보드가 부족할 때 어떻게든 최고 단계까지 비벼보는 덱입니다. SP 회복이 중요해서 우이 파편이 아니라 니펠 파편 위주로 분배합니다.\n자세한 내용은 https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=3848757 참조 바랍니다.",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "BG_Mad",
+  "personality": "",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "후열", "row": "상", "chara_name": "폴랑", "aside": "필수", "artifact": ["힐데의 간호복", "엘다인 램프", "말랑말랑한 조끼"], "note": "스턴 요원, A2 필수"},
+    {"col": "후열", "row": "하", "chara_name": "롤렛", "high_skill": "봉인", "aside": "무관", "artifact": ["기원의 성배", "실라의 바람살", " 캬롯의 사탕수수"]},
+    {"col": "중열", "row": "상", "chara_name": "아일라", "aside": "무관", "artifact": ["네티의 발굴 기록서", "볼케니카 특산 과일 주스", "레비의 단도"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "권장", "artifact": ["프리클의 여왕 대리 인장", "제이드의 비싼 만년필", "리스티의 게임 컨트롤러"]},
+    {"col": "전열", "row": "상", "chara_name": "실비아", "aside": "필수", "artifact": ["도깨비 감투", "자유", "자유"], "note": "스턴 요원으로 쓸 경우 A2 필수"},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "aside": "권장", "fixed": "중앙행 고정", "artifact": ["풍선 갑옷", "참회의 메이스", "앗따검"]},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "무관", "fixed": "중앙행 고정", "artifact": ["제사장의 향로", "리츠의 대지 뽀개기", "찬란한 티아라"]},
+    {"col": "중열", "row": "하", "chara_name": "에르핀(왕도)", "high_skill": "봉인", "aside": "권장", "artifact": ["블랑셰의 유리 파랑새", "다야의 다이아몬드 커터", "에르핀의 지팡이"]},
+    {"col": "전열", "row": "하", "chara_name": "죠안", "aside": "필수", "artifact": ["활활 불타활", "앗땃따건", "자유"], "note": "스턴 요원, A2 필수"}
+  ],
+  "swaps": [
+    {"from": "죠안", "chara_name": "디아나(왕년)", "note": "죠안 어사이드 ★2가 없는 경우 기절요원으로 대체 투입합니다."}
+  ],
+  "shards": [
+    {"shard_name": "신입 운동 XX이?", "level": 3},
+    {"shard_name": "X기 있X면 X돼", "level": 5},
+    {"shard_name": "되XX 수 X어", "level": 0}
+  ]
+}

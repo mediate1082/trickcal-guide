@@ -517,7 +517,7 @@ function renderEffectItems(effectString, condString, targetString, allStateDB, d
             <div class="tg-effect-item-body">
                 <div class="tg-effect-item-head">
                     <strong class="tg-effect-item-name">${_escAttr(raw)}</strong>
-                    ${uniq ? `<span class="tg-effect-item-chip" data-kind="unique" data-tooltip="이 디버프를 거는 사도는 하나뿐\n디버프 종류를 세는 기믹에서 다른 사도와 겹치지 않는다">고유</span>` : ''}
+                    ${uniq ? `<span class="tg-effect-item-chip" data-kind="unique">고유</span>` : ''}
                     ${condRest ? `<span class="tg-effect-item-chip" data-kind="cond">${_escAttr(condRest)}</span>` : ''}
                     ${targets[index] ? `<span class="tg-effect-item-chip" data-kind="target">${_escAttr(targets[index])}</span>` : ''}
                 </div>

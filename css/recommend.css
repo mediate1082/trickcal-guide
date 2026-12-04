@@ -1242,7 +1242,8 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
     position: absolute; right: -12%; bottom: -12%;
     width: 72%; height: 72%; object-fit: contain;
 }
-/* ⚠ 봉인은 2026-11-30 부터 **아이콘 한 장**(`ult-off.webp`, 트릭컬 노트 = 공식)이다 — 학사모 위에 큰 X 가 그려져 있다.
+/* ⚠ 봉인은 **아이콘 한 장**이다 — 2026-12-05 부터 `Graduate_Skill_Icon_Off.webp`(사용 아이콘 말풍선 위에 빨간 X).
+     그 전(11-30~)은 트릭컬 노트의 `ult-off.webp` 였는데 말풍선이 없어 사용 아이콘과 꼴이 달랐다. X 모양은 그대로 본떴다.
      예전 「학사모 + 72% 금지 표지(`Deck_AutoForbiddenIcon`, `.g-no`)」 보다 훨씬 잘 읽힌다 (사용자).
      그래서 학사모를 죽이던 grayscale 도 걷었다 — X 가 이미 금지를 말한다 */
 

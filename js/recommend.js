@@ -257,8 +257,9 @@ function gradeMarkHTML(info) {
     const tip = seal ? `고학년 봉인 — ${esc(seal)}` : '고학년 스킬을 사용합니다';
     return `<span class="rc-dtile-grade${seal ? ' is-off' : ''}" data-tooltip="${tip}">
         ${seal
-            /* 봉인 — 트릭컬 노트(공식)의 고학년 X 아이콘 한 장 (2026-11-30). 학사모 위에 큰 X 가 이미 그려져 있다 */
-            ? '<img src="./assets/icons/common_icons/ult-off.webp" class="g-cap" alt="고학년 봉인">'
+            /* 봉인 — 사용 아이콘(말풍선 + 학사모)에 빨간 X 를 올린 한 장 (2026-12-05, `Graduate_Skill_Icon_Off.webp`).
+               X 는 트릭컬 노트(공식)의 `ult-off.webp` 를 본떴다. 그쪽은 말풍선이 없어 사용 아이콘과 꼴이 달랐다 (방문자 제보) */
+            ? '<img src="./assets/icons/common_icons/Graduate_Skill_Icon_Off.webp" class="g-cap" alt="고학년 봉인">'
             : '<img src="./assets/icons/common_icons/Graduate_Skill_Icon.webp" class="g-cap" alt="고학년">'}
     </span>`;
 }

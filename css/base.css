@@ -868,3 +868,143 @@ body:has(.tm-body) .tg-header-inner { max-width: 1300px; }
     body:has(.tm-body) .tg-header-inner > .tg-sitenav { grid-row: 3; }
 }
 
+
+/* ── 새 소식 — 오른쪽 아래 메가폰 + TOP 묶음 (js/news.js, 2026-12-05) ──
+   스킬 가이드 · 사도 추천 · 아티팩트만 띄운다 (티어 메이커는 끌기 조작이 많아 뺐다 — news.js 를 안 싣는다).
+   시안: tools/news/news-preview.html. 데이터: data/News.csv
+   ⚠ 모달 바탕(z 2000)이 이 묶음(999)·패널(1000)을 덮는다 — 모달이 열리면 따로 숨기지 않아도 가려진다 */
+/* 오른쪽 아래 버튼 묶음 — 메가폰은 늘, TOP 은 300px 아래로 내려야 */
+.tg-fab-stack { position: fixed; right: 25px; bottom: calc(30px + env(safe-area-inset-bottom)); z-index: 999;
+    display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; }
+/* TOP 은 사이트에서 따로 fixed 다. 묶음 안으로 들이면 자리를 함께 잡는다 —
+   TOP 이 없을 때(display:none)도 메가폰 자리는 그대로라 나타날 때 움찔거리지 않게 아래 칸을 비워 둔다 */
+.tg-fab-stack #top-btn { position: static; }
+.tg-fab-slot { width: 50px; height: 50px; }
+
+.tg-news-btn { position: relative; width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer;
+    background: #2D331D; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    transition: transform .2s, background-color .2s; }
+.tg-news-btn img.ico { width: 28px; height: 28px; object-fit: contain; transform: translateX(-1px); }
+.tg-news-btn:hover { background: var(--accent-green-strong); transform: translateY(-3px); }
+.tg-news-btn:focus-visible { outline: 3px solid var(--accent-green); outline-offset: 3px; }
+.tg-news-btn[aria-expanded="true"] { background: var(--accent-green-strong); }
+.tg-news-dot { position: absolute; top: -3px; right: -3px; width: 20px; height: 20px; pointer-events: none;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.tg-news-btn:not(.has-new) .tg-news-dot { display: none; }
+.tg-news-btn[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .tg-news-btn.has-new .tg-news-dot { animation: tg-news-pop .5s cubic-bezier(.3,1.6,.6,1) backwards .4s; }
+}
+@keyframes tg-news-pop { from { transform: scale(0); } }
+
+/* 패널 — 데스크톱은 버튼 위로 뜨는 말풍선 */
+/* 아래 칸(TOP 자리 50 + 12) 위 메가폰(50 + 12) 위로 — TOP 이 없어도 자리는 비워 두므로 늘 같은 높이 */
+.tg-news-panel { position: fixed; right: 25px; bottom: calc(30px + 124px + env(safe-area-inset-bottom)); z-index: 1000;
+    width: 360px; max-height: min(520px, calc(100vh - 140px)); display: flex; flex-direction: column;
+    background: var(--modal-card-bg); border: 1px solid var(--border-soft); border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.18); overflow: hidden; transform-origin: 100% 100%; }
+.tg-news-panel[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .tg-news-panel:not([hidden]) { animation: tg-news-in .18s ease-out; }
+}
+@keyframes tg-news-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+/* 닫힘 — 열림을 거꾸로, 조금 더 빠르게. 끝나면 news.js 가 `hidden` 을 붙인다 (움직임 줄이기면 바로 닫는다) */
+@media (prefers-reduced-motion: no-preference) {
+    .tg-news-panel.is-closing { animation: tg-news-out .14s ease-in forwards; pointer-events: none; }
+}
+@keyframes tg-news-out { to { opacity: 0; transform: translateY(8px) scale(.97); } }
+.tg-news-head { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 13px 16px 11px;
+    /* 머리는 서 있고 목록만 흐른다 (상세 모달과 같은 짜임). 사이트 문법대로 머리는 흰 바탕, 목록이 그리드 연두 */
+    background: var(--modal-card-bg); border-bottom: 1px solid var(--border-soft); }
+.tg-news-head img { width: 22px; height: 22px; filter: brightness(0) saturate(100%); opacity: .75; }
+[data-theme="dark"] .tg-news-head img { filter: none; opacity: .9; }
+.tg-news-head h2 { margin: 0; font-size: 1.02rem; color: var(--text-heading); }
+/* 닫기 — 상세 모달 닫기(.tg-modal-close, modal.css)와 같은 꼴 · 같은 호버. 아티팩트 페이지는 modal.css 를 안 실어 여기 따로 둔다 */
+.tg-news-head .x { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--border-soft); background: var(--modal-card-bg); color: var(--text-muted); font-size: .85rem;
+    display: inline-flex; align-items: center; justify-content: center; transition: all .15s; }
+.tg-news-head .x:hover { background: #FEE2E2; border-color: #FCA5A5; color: #DC2626; }
+.tg-news-head .x:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 2px; }
+.tg-news-grab { display: none; }
+/* 위·아래로 더 있다는 표시 — 목록이 잘리는 자리에 흐림 + 페이드. 끝에 닿으면 그쪽을 끈다 (`.is-at-top` · `.is-at-bottom`, news.js)
+   상세 모달의 `.tg-scroll-area::before/::after`(11px 페이드)와 같은 장치인데, 카드가 색이 있어 흐림을 더하고 키웠다.
+   위는 머리 경계선이 있어 아래보다 조금 짧게 */
+.tg-news-scroll { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--grid-bg); }
+.tg-news-scroll::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; pointer-events: none;
+    background: linear-gradient(to top, var(--grid-bg) 15%, transparent);
+    -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px);
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
+    transition: opacity .2s ease; }
+.tg-news-scroll::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26px; pointer-events: none; z-index: 1;
+    background: linear-gradient(to bottom, var(--grid-bg) 15%, transparent);
+    -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    transition: opacity .2s ease; }
+.tg-news-scroll.is-at-top::before { opacity: 0; }
+.tg-news-scroll.is-at-bottom::after { opacity: 0; }
+.tg-news-list { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 12px 12px 12px; overflow-y: auto; overscroll-behavior: contain;
+    display: flex; flex-direction: column; gap: 8px;
+    /* 스크롤바 — 필터 모달(.tg-filter-scroll)과 같은 얇은 손잡이. 윈도우 기본 화살표 막대가 카드 옆에 서지 않게 */
+    scrollbar-width: thin; scrollbar-color: rgba(63,79,31,0.22) transparent; }
+[data-theme="dark"] .tg-news-list { scrollbar-color: rgba(255,255,255,0.18) transparent; }
+/* 종류마다 카드 바탕 — --k-bg 카드 · --k-chip 칩 바탕 · --k-ink 칩 글자 · --k-line 테두리 */
+.tg-news-item { --k-bg: var(--modal-body-bg); --k-chip: var(--stat-box-bg); --k-ink: var(--text-body); --k-line: var(--border-soft); }
+/* ⚠ 신규 사도 바탕은 목록 바탕(--grid-bg #F2F8E6)과 같은 연두라 한 단계 진하게 — 처음 #F2F8E4 는 바탕에 묻혔다 */
+.tg-news-item[data-k="apostle"] { --k-bg: #E7F3C8; --k-chip: #D2E8A0; --k-ink: #4D6B12; --k-line: #CFE39C; }
+.tg-news-item[data-k="tier"]    { --k-bg: #E8F6F3; --k-chip: #C9EBE3; --k-ink: #0F6B5C; --k-line: #CDE8E1; }
+.tg-news-item[data-k="season"]  { --k-bg: #F4EFFB; --k-chip: #E4D9F6; --k-ink: #6B3FB0; --k-line: #E2D6F3; }
+.tg-news-item[data-k="usage"]   { --k-bg: #EBF4FC; --k-chip: #D2E5F7; --k-ink: #1D5F99; --k-line: #D3E3F2; }
+.tg-news-item[data-k="feature"] { --k-bg: #FDF6E3; --k-chip: #FBE7B0; --k-ink: #8A4A0B; --k-line: #F1E2B8; }
+[data-theme="dark"] .tg-news-item[data-k="apostle"] { --k-bg: #252C19; --k-chip: #36441D; --k-ink: #B9DD63; --k-line: #34401F; }
+[data-theme="dark"] .tg-news-item[data-k="tier"]    { --k-bg: #182D2A; --k-chip: #1F4640; --k-ink: #7FD8C6; --k-line: #27403B; }
+[data-theme="dark"] .tg-news-item[data-k="season"]  { --k-bg: #2A2335; --k-chip: #3D3052; --k-ink: #C9AEF5; --k-line: #3A3048; }
+[data-theme="dark"] .tg-news-item[data-k="usage"]   { --k-bg: #1D2A36; --k-chip: #263F55; --k-ink: #8EC3F0; --k-line: #2C3C4C; }
+[data-theme="dark"] .tg-news-item[data-k="feature"] { --k-bg: #30291A; --k-chip: #4A3B16; --k-ink: #FBBF24; --k-line: #433823; }
+.tg-news-item a, .tg-news-static { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; align-items: center;
+    padding: 10px 10px 10px 10px; border-radius: 14px; text-decoration: none; color: inherit;
+    background: var(--k-bg); border: 1px solid var(--k-line); transition: filter .15s, transform .15s; }
+.tg-news-item a:hover, .tg-news-item a:focus-visible { filter: brightness(.97) saturate(1.15); transform: translateY(-1px); outline: none; }
+.tg-news-item a:focus-visible { box-shadow: 0 0 0 2px var(--k-ink); }
+[data-theme="dark"] .tg-news-item a:hover, [data-theme="dark"] .tg-news-item a:focus-visible { filter: brightness(1.15); }
+.tg-news-thumb { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; background: rgba(255,255,255,.7);
+    box-shadow: var(--inset-shadow); }
+[data-theme="dark"] .tg-news-thumb { background: rgba(0,0,0,.25); }
+.tg-news-thumb.is-icon { object-fit: contain; padding: 6px; box-sizing: border-box; }
+.tg-news-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.tg-news-kind { font-size: .68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; font-synthesis-weight: none;
+    background: var(--k-chip); color: var(--k-ink); }
+.tg-news-date { font-size: .7rem; color: var(--text-body); opacity: .8; }
+.tg-news-new { width: 7px; height: 7px; border-radius: 50%; background: var(--debuff); }
+.tg-news-title { margin: 0; font-size: .9rem; font-weight: 800; color: var(--text-heading); word-break: keep-all; line-height: 1.35; }
+.tg-news-sub { margin: 2px 0 0; font-size: .76rem; color: var(--text-body); word-break: keep-all; line-height: 1.45; }
+.tg-news-go { color: var(--text-body); opacity: .5; font-size: 1.1rem; }
+.tg-news-item a:hover .tg-news-go { opacity: 1; color: var(--k-ink); }
+.tg-news-dim { display: none; }
+
+/* 폰 — 버튼을 줄이고, 패널은 아래에서 올라오는 시트 */
+@media (max-width: 640px) {
+    .tg-fab-stack { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); gap: 10px; }
+    .tg-fab-slot, .tg-news-btn, .tg-fab-stack #top-btn { width: 42px; height: 42px; }
+    .tg-fab-stack #top-btn { font-size: .8rem; }
+    .tg-fab-stack #top-btn div { font-size: .58rem !important; }
+    .tg-news-btn img.ico { width: 23px; height: 23px; }
+    .tg-news-dot { width: 17px; height: 17px; }
+    .tg-news-dim { display: block; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,.38); }
+    .tg-news-dim[hidden] { display: none; }
+    .tg-news-panel { left: 0; right: 0; bottom: 0; width: auto; max-height: 78vh; border-radius: 20px 20px 0 0;
+        border-bottom: none; padding-bottom: env(safe-area-inset-bottom); transform-origin: 50% 100%; }
+    @media (prefers-reduced-motion: no-preference) {
+        .tg-news-panel:not([hidden]) { animation: tg-news-sheet .22s cubic-bezier(.2,.8,.3,1); }
+        .tg-news-panel.is-closing { animation: tg-news-sheet-out .2s cubic-bezier(.4,0,1,1) forwards; }
+        .tg-news-dim:not([hidden]) { animation: tg-news-dim-in .22s ease-out; }
+        .tg-news-dim.is-closing { animation: tg-news-dim-out .2s ease-in forwards; }
+    }
+    /* 손잡이는 머리 띠 안에 — 띠 바탕이 시트 맨 위까지 이어지게 */
+    .tg-news-grab { display: block; position: absolute; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px;
+        border-radius: 2px; background: var(--border-soft); }
+    .tg-news-head { padding-top: 20px; }
+}
+@keyframes tg-news-sheet { from { transform: translateY(100%); } }
+@keyframes tg-news-sheet-out { to { transform: translateY(100%); } }
+@keyframes tg-news-dim-in { from { opacity: 0; } }
+@keyframes tg-news-dim-out { to { opacity: 0; } }

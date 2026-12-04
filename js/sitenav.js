@@ -31,6 +31,13 @@
         const hi = document.querySelector('.tg-header-inner');
         // ⚠ 짜임은 `.has-sitenav` 로 건다 — `:has(> .tg-sitenav)` 는 DOM 을 고칠 때마다 페이지 전체를 다시 계산하게 했다 (base.css 주석)
         if (hi && hi.lastElementChild) { hi.insertBefore(nav, hi.lastElementChild); hi.classList.add('has-sitenav'); }
+        // 새 소식(메가폰) — 스킬 가이드 · 사도 추천 · 아티팩트만. 티어 메이커는 끌기 조작을 가려 뺀다 (js/news.js)
+        // ⚠ 스크립트 태그를 만드는 주소는 문서 기준이다 (`js/…`)
+        if (cur && cur.key !== 'tier') {
+            const ns = document.createElement('script');
+            ns.src = 'js/news.js' + v;
+            document.head.appendChild(ns);
+        }
         const row = nav.querySelector('.tg-sitenav-row'), pill = row.querySelector('.tg-sitenav-pill');
         const on = row.querySelector('.on');
         if (!on) return;
@@ -147,7 +154,8 @@
         try {
             const u = String(input && input.url || input);
             const m = u.match(/data\/([^/?]+)\.csv/);
-            if (m) { asked.add(decodeURIComponent(m[1])); firstAsk(); }
+            /* ⚠ 새 소식(News)은 페이지 그리기와 상관없이 news.js 가 한가할 때 받는다 — 그걸 "첫 요청" 으로 치면 안 된다 */
+            if (m) { const n = decodeURIComponent(m[1]); asked.add(n); if (n !== 'News') firstAsk(); }
             if (/data\/decks\//.test(u) && !(init && init.priority === 'low')) decksAsked = true;
         } catch (e) {}
         return fetch0.apply(this, arguments);

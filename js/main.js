@@ -249,6 +249,10 @@ async function loadExternalData() {
 
             };
         }
+
+        // 주소 해시로 바로 열기 — 새 소식(news.js)의 바로가기가 쓴다
+        openFromHash();
+        window.addEventListener('hashchange', openFromHash);
     } catch (e) { console.error("로드 실패:", e); }
 }
 
@@ -1323,6 +1327,23 @@ function closeModal(id) {
     document.body.style.overflow = '';
     document.body.classList.remove('modal-open');
     window.tgRestoreFocus?.(modal);
+}
+/* 주소 해시로 바로 열기 (2026-12-05, 새 소식의 바로가기)
+   `index.html#머피` → 그 사도 상세 모달 · `index.html#효과/고유 디버프` → 부가 효과 필터를 그 하나로
+   ⚠ 처리한 뒤 해시를 지운다 — 남겨 두면 같은 링크를 다시 눌러도 hashchange 가 안 나고, 새로고침할 때마다 다시 열린다 */
+function openFromHash() {
+    const h = decodeURIComponent(location.hash.slice(1)).trim();
+    if (!h) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    const [a, b] = h.split('/');
+    if (a === '효과' && b) {
+        selectedStatees = new Set([b]); pendingStatees = new Set([b]);
+        handleSortFilter(); triggerGridRefresh();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+    const char = db.find(c => c.name === a);
+    if (char) window.openDetailModal(char);
 }
 function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 

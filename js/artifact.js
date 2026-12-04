@@ -36,7 +36,7 @@ const READY = Promise.all(['artifact_DB.csv', 'Artifact_Stats.csv', 'Artifact_Ef
     /* 말풍선은 읽어서 뜻이 바로 안 서는 것만 — 사도가 거는 제어·지속피해 + 몇몇 특수 용어.
        회복·보호막·SP 회복처럼 글자 그대로인 건 달지 않는다 */
     const KEEP = new Set(['직접 피해', '무적']);
-    [...bd.filter(r => KEEP.has(r.state_name)), ...dd.filter(r => r.type === '제어' || r.type === '지속피해')]
+    [...bd.filter(r => KEEP.has(r.state_name)), ...dd.filter(r => ['제어', '지속피해'].includes((r.type || '').trim()))]
         .forEach(r => { if (r.state_name && r.description && !r.description.includes('{')) TERMS[r.state_name.trim()] = r.description; });
     if (!PAGE) return;
     buildFilters(); render();

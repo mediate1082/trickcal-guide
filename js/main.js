@@ -1,4 +1,4 @@
-const { openDetailModal, switchTab, updateLowSkillLv, updateHighSkillLv, toggleQuickFilter, updateSegmentedIndicator }
+const { openDetailModal, switchTab, updateLowSkillLv, updateHighSkillLv, toggleQuickFilter, updateSegmentedIndicator, uniqueDebuffs }
     = await import('./ui.js?v=' + (window.APP_VERSION || ''));
 
 /* 테마 로직은 theme.js 로 분리됨 (window.toggleTheme) */
@@ -452,6 +452,11 @@ function immunityTargets(charName, type, buffName) {
 
 /* 부가 효과 필터에 낼 선택지. 표에 쓰인 대상에서 `{상태} 면역` 을 만들어 낸다 —
  * 표에 사도를 더하면 필터가 알아서 따라온다 (`syncBattleItemTags` 와 같은 뜻). */
+/* 고유 디버프 — 거는 사도가 1명뿐인 디버프를 가진 사도 (2026-12-05, 냥냥 타워의 디버프 종류 세기 기믹).
+ * `개전` 처럼 상태 마스터에 없는 선택지라 여기서 만든다. 셈은 부가 효과 탭의 「고유」 칩과 같은 `uniqueDebuffs`(ui.js).
+ * ⚠ 마스터의 `tag` 로 넣지 말 것 — 누가 고유인지는 사도를 더할 때마다 바뀌어 손으로 적으면 어긋난다 */
+const UNIQ_TAG = '고유 디버프';
+
 function immunityFilterTags() {
     const out = new Set();
     (window._immunityDB || []).forEach(r =>
@@ -554,8 +559,9 @@ function updateFilterTags() {
         selectedStatees.forEach(tagName => {
             const isInBuff = buffDescDB.some(b => b.state_name === tagName || (b.tag && b.tag.split(',').map(t => t.trim()).includes(tagName)));
             const isInDebuff = debuffDescDB.some(d => d.state_name === tagName || (d.tag && d.tag.split(',').map(t => t.trim()).includes(tagName)));
-            const tgClass = (isInBuff && isInDebuff) ? 'tg-chip-neutral' : (isInBuff ? 'tg-chip-buff' : (isInDebuff ? 'tg-chip-debuff' : ''));
-            const icon = (isInBuff && isInDebuff) ? '-' : (isInBuff ? '▲' : (isInDebuff ? '▼' : ''));
+            const isUniq = tagName === UNIQ_TAG;
+            const tgClass = isUniq ? 'tg-chip-debuff' : (isInBuff && isInDebuff) ? 'tg-chip-neutral' : (isInBuff ? 'tg-chip-buff' : (isInDebuff ? 'tg-chip-debuff' : ''));
+            const icon = isUniq ? '▼' : (isInBuff && isInDebuff) ? '-' : (isInBuff ? '▲' : (isInDebuff ? '▼' : ''));
             makeChip(`${icon} ${tagName}`, tgClass, () => {
                 selectedStatees.delete(tagName);
                 const cb = document.querySelector(`#filter-checkbox-group input[value="${tagName}"]`);
@@ -821,6 +827,7 @@ function handleSortFilter() {
                     });
                 }
                 if (d) {
+                    const uniq = uniqueDebuffs(debuffDB);
                     ['low_debuff', 'high_debuff', 'normal_debuff', 'power_debuff', 'aside_passive'].forEach(key => {
                         if (d[key] && d[key] !== 'X') {
                             // targetKey 교체 로직은 debuffDB에 맞게 _debuff를 _target으로 바꿉니다.
@@ -833,7 +840,7 @@ function handleSortFilter() {
 
                             effs.forEach((eff, idx) => {
                                 if (excludeSelf && targets[idx] === '자신') return;
-                                myData.push({ name: eff, cond: conds[idx] || '' }); 
+                                myData.push({ name: eff, cond: conds[idx] || '', uniq: uniq.has(eff.split('(')[0].trim()) });
                             });
                         }
                     }); 
@@ -942,6 +949,7 @@ if (searchInput) {
 
 function checkTagMatch(list, kw) {
     if (!list || list.length === 0) return false;
+    if (kw.trim() === UNIQ_TAG) return list.some(item => item.uniq);
 
     // 검색 키워드가 실제 효과명(state_name)이면 cond 검사를 건너뜀.
     // 이유: '보호막 파괴 시'처럼 조건 텍스트에 효과명이 포함된 경우의 오탐 방지.
@@ -1005,6 +1013,7 @@ function refreshFilterList() {
     /* 제어 면역 세부 선택지. 면역은 버프라 '디버프만' 탭에서는 내지 않는다. */
     const immTags = (currentFilterTab === 'debuff') ? new Set() : immunityFilterTags();
     immTags.forEach(t => tagSet.add(t));
+    if (currentFilterTab !== 'buff') tagSet.add(UNIQ_TAG);
 
     const items = Array.from(tagSet)
         .filter(tagName => tagName.toLowerCase().includes(search))
@@ -1021,7 +1030,7 @@ function refreshFilterList() {
             const isInDebuff = debuffDescDB.some(d => d.state_name === tagName || (d.tag && d.tag.split(',').map(t => t.trim()).includes(tagName)));
             /* ⚠ 면역 태그는 두 마스터 어디에도 없다. 그냥 두면 `isInBuff` 가 false 라
                디버프(▼)로 찍히는데, 막아 주는 효과이므로 버프(▲)다. */
-            const type = immTags.has(tagName) ? 'buff'
+            const type = immTags.has(tagName) ? 'buff' : tagName === UNIQ_TAG ? 'debuff'
                        : (isInBuff && isInDebuff) ? 'neutral' : (isInBuff ? 'buff' : 'debuff');
             const markerHTML = type === 'neutral'
                 ? '<span class="tg-neutral-bar"></span>'

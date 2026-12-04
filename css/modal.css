@@ -629,6 +629,8 @@
 .tg-effect-item-chip { font-size: 0.7rem; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
 .tg-effect-item-chip[data-kind="cond"]   { background: #fff3e0; color: #e65100; }
 .tg-effect-item-chip[data-kind="target"] { background: #DCFCE7; color: #166534; }
+/* 고유 디버프 — 거는 사도가 1명뿐 (ui.js `uniqueDebuffs`). 조건·대상 칩과 섞이지 않게 보라 */
+.tg-effect-item-chip[data-kind="unique"] { background: #EDE9FE; color: #5B21B6; cursor: help; }
 .tg-effect-item-desc { font-size: 0.85rem; color: var(--text-body); line-height: 1.5; word-break: keep-all; }
 /* 해금 효과 박스 (ui.js `splitUnlock`, 2026-11-25 — 시안 tools/effect-box-trial/ 최종안)
    A2 이상 · 애착 아티팩트는 발동 조건이 아니라 **그게 있어야 생기는** 효과라 칩에서 떼어 박스로 보인다.
@@ -902,6 +904,7 @@
 [data-theme="dark"] .filter-label input[type="radio"] { border-color: #71717A; }
 [data-theme="dark"] .tg-effect-item-chip[data-kind="cond"]   { background: #4A3010; color: #FFB260; }
 [data-theme="dark"] .tg-effect-item-chip[data-kind="target"] { background: #1D3520; color: #76D093; }
+[data-theme="dark"] .tg-effect-item-chip[data-kind="unique"] { background: #2E2450; color: #C4B5FD; }
 [data-theme="dark"] .tg-effect-stat b.is-pvp { color: #B9A6FF; }
 [data-theme="dark"] .tg-skill-card-icon-lv { background: #52525B; color: #F4F4F5; }
 

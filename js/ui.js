@@ -444,6 +444,38 @@ function splitUnlock(cond) {
     return { unlock, rest: rest.join('+') };
 }
 
+/* 고유 디버프 — 거는 사도가 **딱 1명**인 디버프 (2026-12-05).
+ * 걸린 디버프 **종류**를 세는 기믹(냥냥 타워)에서는 고유 디버프가 다른 사도와 절대 겹치지 않는 1종이라 값지다.
+ *  - 상태(아이콘) 단위로 센다. 태그로 세지 않는다 — `무법자` 는 태그가 넷이어도 게임에서는 1종이다
+ *  - 이름이 범용(`이동 속도 감소`)이어도 지금 1명뿐이면 고유로 친다 (사용자 결정). 변종(`아멜리아(R41)`)은 다른 사도로 센다
+ *  - 손으로 적는 열이 없다. `debuff_DB` 에서 매번 세므로 신규 사도가 같은 디버프를 가져오면 알아서 풀린다
+ *  - 버프는 표시하지 않는다 (기믹이 디버프만 센다) */
+/*  - 부가 효과 필터의 `고유 디버프` 선택지도 이 함수로 센다 (main.js) — 칩과 필터가 같은 셈을 하도록 한 곳에 둔다 */
+/*  - ⚠ 즉발 효과는 뺀다 — 아이콘이 붙는 디버프가 아니라 즉시 적용되고 끝나서 종류 세기에 안 들어간다 (DATA.md 「게임에 아이콘이 없는 상태」).
+ *    거는 사도가 여럿이면 어차피 고유가 아니지만, 혼자 거는 즉발 효과(시간 정지)가 생길 수 있어 목록으로 막는다 */
+const INSTANT_DEBUFFS = new Set(['넉백', 'SP 감소', '버프 해제', '보호막 파괴', '고학년 쿨타임 증가', '변이', '시간 정지']);
+let _uniqSrc = null, _uniqSet = new Set();
+export function uniqueDebuffs(debuffDB) {
+    if (!Array.isArray(debuffDB) || debuffDB === _uniqSrc) return _uniqSet;
+    const who = new Map();
+    for (const r of debuffDB) {
+        const nm = (r.name || '').trim();
+        if (!nm) continue;
+        for (const k of Object.keys(r)) {
+            if (!(k.endsWith('_debuff') || k === 'aside_passive')) continue;
+            for (const v of String(r[k] || '').split(',')) {
+                const s = v.split('(')[0].trim();
+                if (!s) continue;
+                if (!who.has(s)) who.set(s, new Set());
+                who.get(s).add(nm);
+            }
+        }
+    }
+    _uniqSrc = debuffDB;
+    _uniqSet = new Set([...who].filter(([s, set]) => set.size === 1 && !INSTANT_DEBUFFS.has(s)).map(([s]) => s));
+    return _uniqSet;
+}
+
 // 상태이상 개별 아이템 음각 박스
 function renderEffectItems(effectString, condString, targetString, allStateDB, debuffDescDB, immCtx = null) {
     if (!effectString || effectString === 'X') return '';
@@ -460,7 +492,7 @@ function renderEffectItems(effectString, condString, targetString, allStateDB, d
         if (!info) info = allStateDB.find(d => d.state_name === pureName);
 
         // 3. 디버프 판별
-        const isDebuff = (info && (info.type === "약화" || info.type === "제어" || info.type === "지속피해"))
+        const isDebuff = (info && ["약화", "제어", "지속피해"].includes((info.type || "").trim()))
                       || (debuffDescDB.some(d => d.state_name === pureName || d.state_name === raw));
 
         /* 제어 면역이면 설명문에 **그 사도가 막는 것**을 넣는다 (해당 없으면 '') */
@@ -475,6 +507,7 @@ function renderEffectItems(effectString, condString, targetString, allStateDB, d
         /* 해금 조건(A2 이상 · 애착 아티팩트)은 칩이 아니라 **박스 꾸밈**으로 (2026-11-25, 시안 tools/effect-box-trial/ 최종안).
            남은 발동 조건만 칩으로. `data-cond` 는 원문 그대로 둔다 — 빠른 필터 · 수치 띠가 그걸 읽는다 */
         const { unlock, rest: condRest } = splitUnlock(conds[index] || '');
+        const uniq = isDebuff && uniqueDebuffs(currentDataContext?.debuffDB).has(pureName);
 
         return `
         <div class="tg-effect-item${unlock ? ' is-unlock' : ''}" data-kind="${isDebuff ? 'debuff' : 'buff'}"${unlock ? ` data-unlock="${unlock}"` : ''}
@@ -484,6 +517,7 @@ function renderEffectItems(effectString, condString, targetString, allStateDB, d
             <div class="tg-effect-item-body">
                 <div class="tg-effect-item-head">
                     <strong class="tg-effect-item-name">${_escAttr(raw)}</strong>
+                    ${uniq ? `<span class="tg-effect-item-chip" data-kind="unique" data-tooltip="이 디버프를 거는 사도는 하나뿐\n디버프 종류를 세는 기믹에서 다른 사도와 겹치지 않는다">고유</span>` : ''}
                     ${condRest ? `<span class="tg-effect-item-chip" data-kind="cond">${_escAttr(condRest)}</span>` : ''}
                     ${targets[index] ? `<span class="tg-effect-item-chip" data-kind="target">${_escAttr(targets[index])}</span>` : ''}
                 </div>

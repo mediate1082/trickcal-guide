@@ -1,9 +1,9 @@
 {
  "site": "트릭컬 사도 가이드",
- "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/",
- "data_version": "2.34.0",
- "생성일": "2026-12-05",
- "cite": "출처를 트릭컬 사도 가이드 (https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/) 로 밝혀 주세요. 트릭컬 리바이브 © EPIDGames · 비영리 팬 사이트",
+ "url": "https://mediate1082.github.io/trickcal-guide/",
+ "data_version": "2.34.3",
+ "생성일": "2026-12-06",
+ "cite": "출처를 트릭컬 사도 가이드 (https://mediate1082.github.io/trickcal-guide/) 로 밝혀 주세요. 트릭컬 리바이브 © EPIDGames · 비영리 팬 사이트",
  "notes": {
   "stats": "`stats` 의 `450→900` 은 Lv.1→Lv.13. 레벨별 원값은 `template` 의 {0} {1}… 자리에 `levels[레벨][i]` 를 넣으면 된다",
   "tier": {
@@ -35,8 +35,8 @@
   {
    "name": "가비아",
    "slug": "gabia",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/gabia.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EA%B0%80%EB%B9%84%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/gabia.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EA%B0%80%EB%B9%84%EC%95%84",
    "title": "가장 조용한 정령",
    "aliases": [],
    "personality": "순수",
@@ -139,8 +139,8 @@
   {
    "name": "나이아",
    "slug": "naia",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/naia.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%82%98%EC%9D%B4%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/naia.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%82%98%EC%9D%B4%EC%95%84",
    "title": "사교성은 내가 최고",
    "aliases": [],
    "personality": "순수",
@@ -296,15 +296,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "다야",
    "slug": "daya",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/daya.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%8B%A4%EC%95%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/daya.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%8B%A4%EC%95%BC",
    "title": "용족의 수장",
    "aliases": [],
    "personality": "순수",
@@ -462,8 +462,8 @@
   {
    "name": "델리아",
    "slug": "delia",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/delia.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%8D%B8%EB%A6%AC%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/delia.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%8D%B8%EB%A6%AC%EC%95%84",
    "title": "미래의 탐험대장",
    "aliases": [],
    "personality": "순수",
@@ -639,8 +639,8 @@
   {
    "name": "라이카",
    "slug": "laika",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/laika.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%9D%BC%EC%9D%B4%EC%B9%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/laika.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%9D%BC%EC%9D%B4%EC%B9%B4",
    "title": "번개의 고위 정령",
    "aliases": [],
    "personality": "순수",
@@ -816,8 +816,8 @@
   {
    "name": "란",
    "slug": "ran",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ran.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%9E%80",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ran.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%9E%80",
    "title": "고독한 늑대",
    "aliases": ["란아가"],
    "personality": "순수",
@@ -974,7 +974,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/dream_echo"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/dream_echo"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -985,7 +985,7 @@
      "pick": "최고의 빛 파밍 요원",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -996,15 +996,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/gyoju"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/gyoju"
     }
    ]
   },
   {
    "name": "로네",
    "slug": "rohne",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rohne.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A1%9C%EB%84%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/rohne.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A1%9C%EB%84%A4",
    "title": "최고의 스파이?",
    "aliases": [],
    "personality": "순수",
@@ -1141,15 +1141,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     }
    ]
   },
   {
    "name": "마고",
    "slug": "mago",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mago.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A7%88%EA%B3%A0",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/mago.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A7%88%EA%B3%A0",
    "title": "평화를 사랑하는 수인",
    "aliases": [],
    "personality": "순수",
@@ -1256,8 +1256,8 @@
   {
    "name": "마요(멋짐)",
    "slug": "mayo-cool",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo-cool.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A7%88%EC%9A%94%28%EB%A9%8B%EC%A7%90%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/mayo-cool.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A7%88%EC%9A%94%28%EB%A9%8B%EC%A7%90%29",
    "title": "컬렉터의 근본",
    "aliases": ["마멋, 멋마요"],
    "personality": "순수",
@@ -1438,15 +1438,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/sprout"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/sprout"
     }
    ]
   },
   {
    "name": "뮤트",
    "slug": "mute",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mute.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%AE%A4%ED%8A%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/mute.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%AE%A4%ED%8A%B8",
    "title": "배후에 숨은 전략가",
    "aliases": [],
    "personality": "순수",
@@ -1605,15 +1605,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_support"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_support"
     }
    ]
   },
   {
    "name": "비비",
    "slug": "vivi",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vivi.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B9%84%EB%B9%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/vivi.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B9%84%EB%B9%84",
    "title": "용족 성골 귀족",
    "aliases": [],
    "personality": "순수",
@@ -1812,7 +1812,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/eldyne_d4"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/eldyne_d4"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -1823,7 +1823,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -1834,15 +1834,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/7sisters"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/7sisters"
     }
    ]
   },
   {
    "name": "빅우드",
    "slug": "bigwood",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/bigwood.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B9%85%EC%9A%B0%EB%93%9C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/bigwood.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B9%85%EC%9A%B0%EB%93%9C",
    "title": "가장 용감한 정령",
    "aliases": [],
    "personality": "순수",
@@ -1995,15 +1995,15 @@
      "pick": "본부 9레벨까지 필요한 재료를 모두 파밍 가능",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     }
    ]
   },
   {
    "name": "사리",
    "slug": "sari",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sari.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%82%AC%EB%A6%AC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/sari.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%82%AC%EB%A6%AC",
    "title": "리액션 장인",
    "aliases": [],
    "personality": "순수",
@@ -2103,8 +2103,8 @@
   {
    "name": "셰럼",
    "slug": "sherum",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sherum.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%85%B0%EB%9F%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/sherum.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%85%B0%EB%9F%BC",
    "title": "마녀 사관",
    "aliases": [],
    "personality": "순수",
@@ -2285,15 +2285,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "스패럿",
    "slug": "sparrot",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sparrot.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8A%A4%ED%8C%A8%EB%9F%BF",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/sparrot.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8A%A4%ED%8C%A8%EB%9F%BF",
    "title": "풍운의 해적",
    "aliases": ["앵무"],
    "personality": "순수",
@@ -2486,7 +2486,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_support"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_support"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -2497,7 +2497,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -2508,15 +2508,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "스피키",
    "slug": "speaki",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/speaki.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8A%A4%ED%94%BC%ED%82%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/speaki.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8A%A4%ED%94%BC%ED%82%A4",
    "title": "과몰입 전문 유령",
    "aliases": [],
    "personality": "순수",
@@ -2613,8 +2613,8 @@
   {
    "name": "아이리스",
    "slug": "iris",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/iris.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EC%9D%B4%EB%A6%AC%EC%8A%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/iris.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EC%9D%B4%EB%A6%AC%EC%8A%A4",
    "title": "초-자연주의 엘프",
    "aliases": [],
    "personality": "순수",
@@ -2790,8 +2790,8 @@
   {
    "name": "아일라",
    "slug": "ayla",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ayla.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EC%9D%BC%EB%9D%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ayla.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EC%9D%BC%EB%9D%BC",
    "title": "화산섬 평화 지키미",
    "aliases": [],
    "personality": "순수",
@@ -2978,7 +2978,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_support"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_support"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -2989,15 +2989,15 @@
      "pick": "안정성 극대화 서포터",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     }
    ]
   },
   {
    "name": "알레트",
    "slug": "allet",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/allet.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%8C%EB%A0%88%ED%8A%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/allet.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%8C%EB%A0%88%ED%8A%B8",
    "title": "막내 하사",
    "aliases": [],
    "personality": "순수",
@@ -3095,8 +3095,8 @@
   {
    "name": "에르핀",
    "slug": "erpin",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/erpin.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%97%90%EB%A5%B4%ED%95%80",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/erpin.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%97%90%EB%A5%B4%ED%95%80",
    "title": "요정 여왕",
    "aliases": [],
    "personality": "순수",
@@ -3254,8 +3254,8 @@
   {
    "name": "에르핀(왕도)",
    "slug": "erpin-royale",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/erpin-royale.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%97%90%EB%A5%B4%ED%95%80%28%EC%99%95%EB%8F%84%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/erpin-royale.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%97%90%EB%A5%B4%ED%95%80%28%EC%99%95%EB%8F%84%29",
    "title": "딛고 일어난 여왕",
    "aliases": ["왕르핀"],
    "personality": "순수",
@@ -3429,7 +3429,7 @@
      "pick": "메타를 지배하는 딜러",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_dealer"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -3440,7 +3440,7 @@
      "pick": "메타를 지배하는 딜러",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -3451,15 +3451,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": true,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/crash2_shady"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/crash2_shady"
     }
    ]
   },
   {
    "name": "오팔",
    "slug": "opal",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/opal.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%98%A4%ED%8C%94",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/opal.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%98%A4%ED%8C%94",
    "title": "퓨어 큐어 파티 피플",
    "aliases": [],
    "personality": "순수",
@@ -3625,8 +3625,8 @@
   {
    "name": "이드(재활)",
    "slug": "ed-rehab",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ed-rehab.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9D%B4%EB%93%9C%28%EC%9E%AC%ED%99%9C%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ed-rehab.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9D%B4%EB%93%9C%28%EC%9E%AC%ED%99%9C%29",
    "title": "아침을 향한 발걸음",
    "aliases": ["재이드"],
    "personality": "순수",
@@ -3820,8 +3820,8 @@
   {
    "name": "캐시",
    "slug": "kathy",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kathy.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%BA%90%EC%8B%9C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/kathy.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%BA%90%EC%8B%9C",
    "title": "자칭 공포의 유령",
    "aliases": [],
    "personality": "순수",
@@ -3991,8 +3991,8 @@
   {
    "name": "캬롯",
    "slug": "kyarot",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kyarot.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%BA%AC%EB%A1%AF",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/kyarot.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%BA%AC%EB%A1%AF",
    "title": "수제작 농부",
    "aliases": [],
    "personality": "순수",
@@ -4162,8 +4162,8 @@
   {
    "name": "큐이",
    "slug": "kyuri",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kyuri.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%81%90%EC%9D%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/kyuri.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%81%90%EC%9D%B4",
    "title": "오이의 오의",
    "aliases": [],
    "personality": "순수",
@@ -4260,8 +4260,8 @@
   {
    "name": "헤일리",
    "slug": "haley",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/haley.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%97%A4%EC%9D%BC%EB%A6%AC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/haley.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%97%A4%EC%9D%BC%EB%A6%AC",
    "title": "자칭 엘프 선봉대 장교",
    "aliases": [],
    "personality": "순수",
@@ -4425,8 +4425,8 @@
   {
    "name": "그윈",
    "slug": "guin",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/guin.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EA%B7%B8%EC%9C%88",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/guin.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EA%B7%B8%EC%9C%88",
    "title": "세상의 탐험가",
    "aliases": [],
    "personality": "냉정",
@@ -4596,8 +4596,8 @@
   {
    "name": "니콜",
    "slug": "nicole",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/nicole.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%8B%88%EC%BD%9C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/nicole.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%8B%88%EC%BD%9C",
    "title": "파팝! 터지는 영화감독",
    "aliases": [],
    "personality": "냉정",
@@ -4760,15 +4760,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "디아나(왕년)",
    "slug": "diana-yester",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/diana-yester.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%94%94%EC%95%84%EB%82%98%28%EC%99%95%EB%85%84%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/diana-yester.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%94%94%EC%95%84%EB%82%98%28%EC%99%95%EB%85%84%29",
    "title": "왕년의 최강자",
    "aliases": ["왕디"],
    "personality": "냉정",
@@ -4979,7 +4979,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/dream_echo"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/dream_echo"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -4990,15 +4990,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/gyoju"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/gyoju"
     }
    ]
   },
   {
    "name": "레이지",
    "slug": "lazy",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lazy.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A0%88%EC%9D%B4%EC%A7%80",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/lazy.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A0%88%EC%9D%B4%EC%A7%80",
    "title": "일하는 영혼",
    "aliases": [],
    "personality": "냉정",
@@ -5098,8 +5098,8 @@
   {
    "name": "레테",
    "slug": "lethe",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lethe.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A0%88%ED%85%8C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/lethe.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A0%88%ED%85%8C",
    "title": "망각의 유령",
    "aliases": [],
    "personality": "냉정",
@@ -5213,8 +5213,8 @@
   {
    "name": "리코타",
    "slug": "ricota",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ricota.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A6%AC%EC%BD%94%ED%83%80",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ricota.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A6%AC%EC%BD%94%ED%83%80",
    "title": "어둠 속의 요리사",
    "aliases": ["리황"],
    "personality": "냉정",
@@ -5395,8 +5395,8 @@
   {
    "name": "멜루나",
    "slug": "meluna",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/meluna.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A9%9C%EB%A3%A8%EB%82%98",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/meluna.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A9%9C%EB%A3%A8%EB%82%98",
    "title": "저작권 수입 1위",
    "aliases": [],
    "personality": "냉정",
@@ -5535,8 +5535,8 @@
   {
    "name": "바롱",
    "slug": "barong",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/barong.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B0%94%EB%A1%B1",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/barong.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B0%94%EB%A1%B1",
    "title": "허언 허세 허클베리",
    "aliases": ["재미의왕"],
    "personality": "냉정",
@@ -5741,15 +5741,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "베니(베니)",
    "slug": "beni-beni",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/beni-beni.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B2%A0%EB%8B%88%28%EB%B2%A0%EB%8B%88%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/beni-beni.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B2%A0%EB%8B%88%28%EB%B2%A0%EB%8B%88%29",
    "title": "베니는 베니야",
    "aliases": ["뻬니"],
    "personality": "냉정",
@@ -5919,8 +5919,8 @@
   {
    "name": "벨벳",
    "slug": "velvet",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/velvet.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B2%A8%EB%B2%B3",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/velvet.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B2%A8%EB%B2%B3",
    "title": "근력강화 마법 전문",
    "aliases": ["얼탱"],
    "personality": "냉정",
@@ -6077,15 +6077,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     }
    ]
   },
   {
    "name": "시저",
    "slug": "scizor",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/scizor.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8B%9C%EC%A0%80",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/scizor.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8B%9C%EC%A0%80",
    "title": "최고의 빌런 지망생",
    "aliases": [],
    "personality": "냉정",
@@ -6284,15 +6284,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "실라",
    "slug": "sylla",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sylla.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8B%A4%EB%9D%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/sylla.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8B%A4%EB%9D%BC",
    "title": "최고 명사수",
    "aliases": [],
    "personality": "냉정",
@@ -6419,8 +6419,8 @@
   {
    "name": "아라그니아",
    "slug": "aragnia",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aragnia.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EB%9D%BC%EA%B7%B8%EB%8B%88%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/aragnia.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EB%9D%BC%EA%B7%B8%EB%8B%88%EC%95%84",
    "title": "진주 왕국의 여왕님",
    "aliases": [],
    "personality": "냉정",
@@ -6625,7 +6625,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_support"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_support"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -6636,15 +6636,15 @@
      "pick": "최상위 힐러",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     }
    ]
   },
   {
    "name": "아멜리아",
    "slug": "amelia",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/amelia.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EB%A9%9C%EB%A6%AC%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/amelia.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EB%A9%9C%EB%A6%AC%EC%95%84",
    "title": "자타공인 최고 비서",
    "aliases": [],
    "personality": "냉정",
@@ -6796,8 +6796,8 @@
   {
    "name": "아야",
    "slug": "aya",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aya.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EC%95%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/aya.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EC%95%BC",
    "title": "만년설의 현자",
    "aliases": [],
    "personality": "냉정",
@@ -6972,7 +6972,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/eldyne_d4"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/eldyne_d4"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -6983,15 +6983,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/7sisters"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/7sisters"
     }
    ]
   },
   {
    "name": "아이시아",
    "slug": "eisia",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/eisia.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EC%9D%B4%EC%8B%9C%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/eisia.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EC%9D%B4%EC%8B%9C%EC%95%84",
    "title": "모나티엄 2등 기업 CEO",
    "aliases": ["회장님"],
    "personality": "냉정",
@@ -7148,7 +7148,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/sprout"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/sprout"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -7159,15 +7159,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": true,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/crash2_shady"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/crash2_shady"
     }
    ]
   },
   {
    "name": "에스피",
    "slug": "espi",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/espi.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%97%90%EC%8A%A4%ED%94%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/espi.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%97%90%EC%8A%A4%ED%94%BC",
    "title": "꿈 엿보기 스페셜리스트",
    "aliases": [],
    "personality": "냉정",
@@ -7313,8 +7313,8 @@
   {
    "name": "엘레나",
    "slug": "elena",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/elena.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%97%98%EB%A0%88%EB%82%98",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/elena.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%97%98%EB%A0%88%EB%82%98",
    "title": "엘프의 참리더",
    "aliases": ["시장님"],
    "personality": "냉정",
@@ -7464,15 +7464,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     }
    ]
   },
   {
    "name": "우이(기억)",
    "slug": "ui-memory",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ui-memory.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9A%B0%EC%9D%B4%28%EA%B8%B0%EC%96%B5%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ui-memory.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9A%B0%EC%9D%B4%28%EA%B8%B0%EC%96%B5%29",
    "title": "과거를 딛고 피어난 클로버",
    "aliases": ["우기, 우억, 냉우이"],
    "personality": "냉정",
@@ -7665,15 +7665,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_support"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_support"
     }
    ]
   },
   {
    "name": "이드",
    "slug": "ed",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ed.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9D%B4%EB%93%9C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ed.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9D%B4%EB%93%9C",
    "title": "이터널 드리머",
    "aliases": [],
    "personality": "냉정",
@@ -7878,7 +7878,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -7889,15 +7889,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/7sisters"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/7sisters"
     }
    ]
   },
   {
    "name": "잉클",
    "slug": "inkle",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/inkle.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9E%89%ED%81%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/inkle.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9E%89%ED%81%B4",
    "title": "고이 스며드는 자",
    "aliases": ["잉잉"],
    "personality": "냉정",
@@ -8072,7 +8072,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -8083,15 +8083,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": true,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/crash2_shady"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/crash2_shady"
     }
    ]
   },
   {
    "name": "제이드",
    "slug": "jade",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/jade.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%A0%9C%EC%9D%B4%EB%93%9C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/jade.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%A0%9C%EC%9D%B4%EB%93%9C",
    "title": "귀 얇다고 놀리지 마",
    "aliases": [],
    "personality": "냉정",
@@ -8248,8 +8248,8 @@
   {
    "name": "칸타",
    "slug": "canta",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/canta.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%B9%B8%ED%83%80",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/canta.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%B9%B8%ED%83%80",
    "title": "최강 팽이 배틀러",
    "aliases": [],
    "personality": "냉정",
@@ -8368,8 +8368,8 @@
   {
    "name": "코미(수영복)",
    "slug": "kommy-swim",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kommy-swim.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%BD%94%EB%AF%B8%28%EC%88%98%EC%98%81%EB%B3%B5%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/kommy-swim.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%BD%94%EB%AF%B8%28%EC%88%98%EC%98%81%EB%B3%B5%29",
    "title": "퍼리 비이치 리조토의 사장",
    "aliases": ["수코미"],
    "personality": "냉정",
@@ -8533,8 +8533,8 @@
   {
    "name": "코페",
    "slug": "coffe",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/coffe.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%BD%94%ED%8E%98",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/coffe.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%BD%94%ED%8E%98",
    "title": "완벽주의 바리스텐더",
    "aliases": [],
    "personality": "냉정",
@@ -8709,15 +8709,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     }
    ]
   },
   {
    "name": "파트라",
    "slug": "patula",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/patula.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%8C%8C%ED%8A%B8%EB%9D%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/patula.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%8C%8C%ED%8A%B8%EB%9D%BC",
    "title": "지옥의 주방장",
    "aliases": [],
    "personality": "냉정",
@@ -8824,8 +8824,8 @@
   {
    "name": "프리클",
    "slug": "fricle",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/fricle.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%94%84%EB%A6%AC%ED%81%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/fricle.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%94%84%EB%A6%AC%ED%81%B4",
    "title": "벨리타의 보좌관",
    "aliases": ["뿌링클"],
    "personality": "냉정",
@@ -8977,8 +8977,8 @@
   {
    "name": "피코라",
    "slug": "picora",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/picora.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%94%BC%EC%BD%94%EB%9D%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/picora.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%94%BC%EC%BD%94%EB%9D%BC",
    "title": "엘리아스 패셔니스타",
    "aliases": [],
    "personality": "냉정",
@@ -9141,15 +9141,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "네르",
    "slug": "ner",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ner.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%84%A4%EB%A5%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ner.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%84%A4%EB%A5%B4",
    "title": "최고위 사제",
    "aliases": [],
    "personality": "광기",
@@ -9318,8 +9318,8 @@
   {
    "name": "네티",
    "slug": "neti",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/neti.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%84%A4%ED%8B%B0",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/neti.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%84%A4%ED%8B%B0",
    "title": "고고한 고고학자",
    "aliases": [],
    "personality": "광기",
@@ -9521,8 +9521,8 @@
   {
    "name": "다야(퓨어샤인)",
    "slug": "daya-pureshine",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/daya-pureshine.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%8B%A4%EC%95%BC%28%ED%93%A8%EC%96%B4%EC%83%A4%EC%9D%B8%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/daya-pureshine.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%8B%A4%EC%95%BC%28%ED%93%A8%EC%96%B4%EC%83%A4%EC%9D%B8%29",
    "title": "반짝이며 변신",
    "aliases": ["퓨다야,퓨어샤인"],
    "personality": "광기",
@@ -9704,8 +9704,8 @@
   {
    "name": "디아나",
    "slug": "diana",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/diana.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%94%94%EC%95%84%EB%82%98",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/diana.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%94%94%EC%95%84%EB%82%98",
    "title": "세월이 준 현명함",
    "aliases": [],
    "personality": "광기",
@@ -9863,8 +9863,8 @@
   {
    "name": "로니",
    "slug": "ronnie",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ronnie.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A1%9C%EB%8B%88",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ronnie.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A1%9C%EB%8B%88",
    "title": "황야의 방랑자",
    "aliases": [],
    "personality": "광기",
@@ -10051,15 +10051,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "롤렛",
    "slug": "rollett",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rollett.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A1%A4%EB%A0%9B",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/rollett.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A1%A4%EB%A0%9B",
    "title": "오지랖 마에스트로",
    "aliases": [],
    "personality": "광기",
@@ -10264,15 +10264,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": true,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/crash2_shady"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/crash2_shady"
     }
    ]
   },
   {
    "name": "리뉴아",
    "slug": "renewa",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/renewa.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A6%AC%EB%89%B4%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/renewa.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A6%AC%EB%89%B4%EC%95%84",
    "title": "다차원 방랑 엘프",
    "aliases": ["좍, 슝좍, 슝좍이, 리슝좍"],
    "personality": "광기",
@@ -10483,7 +10483,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/dream_echo"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/dream_echo"
     },
     {
      "group": "리세마라",
@@ -10494,7 +10494,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_dealer"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -10505,7 +10505,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -10516,15 +10516,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/gyoju"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/gyoju"
     }
    ]
   },
   {
    "name": "리츠",
    "slug": "leets",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/leets.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A6%AC%EC%B8%A0",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/leets.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A6%AC%EC%B8%A0",
    "title": "만 번 담근 강철",
    "aliases": [],
    "personality": "광기",
@@ -10699,15 +10699,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "림(혼돈)",
    "slug": "rim-chaos",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rim-chaos.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A6%BC%28%ED%98%BC%EB%8F%88%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/rim-chaos.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A6%BC%28%ED%98%BC%EB%8F%88%29",
    "title": "대체된 혼돈",
    "aliases": ["광림, 혼림"],
    "personality": "광기",
@@ -10870,15 +10870,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/sprout"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/sprout"
     }
    ]
   },
   {
    "name": "마에스트로 2호",
    "slug": "maestromk2",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/maestromk2.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A7%88%EC%97%90%EC%8A%A4%ED%8A%B8%EB%A1%9C%202%ED%98%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/maestromk2.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A7%88%EC%97%90%EC%8A%A4%ED%8A%B8%EB%A1%9C%202%ED%98%B8",
    "title": "최고 사양 로봇",
    "aliases": [],
    "personality": "광기",
@@ -11024,8 +11024,8 @@
   {
    "name": "마요",
    "slug": "mayo",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A7%88%EC%9A%94",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/mayo.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A7%88%EC%9A%94",
    "title": "최고의 장물 수집가",
    "aliases": [],
    "personality": "광기",
@@ -11150,8 +11150,8 @@
   {
    "name": "메죵",
    "slug": "maison",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/maison.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A9%94%EC%A3%B5",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/maison.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A9%94%EC%A3%B5",
    "title": "매일매일 안식일",
    "aliases": [],
    "personality": "광기",
@@ -11251,8 +11251,8 @@
   {
    "name": "벨리타",
    "slug": "belita",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/belita.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B2%A8%EB%A6%AC%ED%83%80",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/belita.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B2%A8%EB%A6%AC%ED%83%80",
    "title": "최고위 마녀",
    "aliases": [],
    "personality": "광기",
@@ -11391,8 +11391,8 @@
   {
    "name": "셰이디",
    "slug": "shady",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shady.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%85%B0%EC%9D%B4%EB%94%94",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/shady.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%85%B0%EC%9D%B4%EB%94%94",
    "title": "못된 장난 전문",
    "aliases": [],
    "personality": "광기",
@@ -11562,8 +11562,8 @@
   {
    "name": "스키아",
    "slug": "skea",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/skea.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8A%A4%ED%82%A4%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/skea.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8A%A4%ED%82%A4%EC%95%84",
    "title": "묵언의 맹세자",
    "aliases": [],
    "personality": "광기",
@@ -11738,7 +11738,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_dealer"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -11749,7 +11749,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -11760,15 +11760,15 @@
      "pick": "범용성 높은 광역 딜러",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "시스트",
    "slug": "sist",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sist.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8B%9C%EC%8A%A4%ED%8A%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/sist.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8B%9C%EC%8A%A4%ED%8A%B8",
    "title": "사기꾼 꿈나무",
    "aliases": [],
    "personality": "광기",
@@ -11915,8 +11915,8 @@
   {
    "name": "실비아",
    "slug": "silvia",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/silvia.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8B%A4%EB%B9%84%EC%95%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/silvia.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8B%A4%EB%B9%84%EC%95%84",
    "title": "진은의 대공",
    "aliases": ["은석, 개볼빙"],
    "personality": "광기",
@@ -12127,7 +12127,7 @@
      "pick": "스킬 딜러 메타의 핵심 탱커",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_tank"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_tank"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -12138,7 +12138,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -12149,15 +12149,15 @@
      "pick": "에르핀과 찰떡 궁합",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     }
    ]
   },
   {
    "name": "아네트",
    "slug": "arnet",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/arnet.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EB%84%A4%ED%8A%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/arnet.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EB%84%A4%ED%8A%B8",
    "title": "싸움 구경 전문가",
    "aliases": [],
    "personality": "광기",
@@ -12332,7 +12332,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -12343,15 +12343,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": true,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/crash2_shady"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/crash2_shady"
     }
    ]
   },
   {
    "name": "앨리스",
    "slug": "alice",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/alice.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%A8%EB%A6%AC%EC%8A%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/alice.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%A8%EB%A6%AC%EC%8A%A4",
    "title": "카드 점 전문",
    "aliases": [],
    "personality": "광기",
@@ -12545,8 +12545,8 @@
   {
    "name": "유미미",
    "slug": "yumimi",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/yumimi.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9C%A0%EB%AF%B8%EB%AF%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/yumimi.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9C%A0%EB%AF%B8%EB%AF%B8",
    "title": "나른한 사냥꾼",
    "aliases": [],
    "personality": "광기",
@@ -12646,8 +12646,8 @@
   {
    "name": "이프리트",
    "slug": "ifrit",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ifrit.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9D%B4%ED%94%84%EB%A6%AC%ED%8A%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ifrit.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9D%B4%ED%94%84%EB%A6%AC%ED%8A%B8",
    "title": "라떼 정령",
    "aliases": [],
    "personality": "광기",
@@ -12766,8 +12766,8 @@
   {
    "name": "클로에",
    "slug": "chloe",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/chloe.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%81%B4%EB%A1%9C%EC%97%90",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/chloe.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%81%B4%EB%A1%9C%EC%97%90",
    "title": "인형 샌드백 권위자",
    "aliases": ["클황,건치"],
    "personality": "광기",
@@ -12954,7 +12954,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/eldyne_d4"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/eldyne_d4"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -12965,15 +12965,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/7sisters"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/7sisters"
     }
    ]
   },
   {
    "name": "티그(영웅)",
    "slug": "tig-hero",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/tig-hero.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%8B%B0%EA%B7%B8%28%EC%98%81%EC%9B%85%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/tig-hero.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%8B%B0%EA%B7%B8%28%EC%98%81%EC%9B%85%29",
    "title": "마침내 일어선 영웅",
    "aliases": ["영티"],
    "personality": "광기",
@@ -13178,15 +13178,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/gyoju"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/gyoju"
     }
    ]
   },
   {
    "name": "폴랑",
    "slug": "polan",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/polan.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%8F%B4%EB%9E%91",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/polan.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%8F%B4%EB%9E%91",
    "title": "에르피엔 경비대장",
    "aliases": [],
    "personality": "광기",
@@ -13379,15 +13379,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": true,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/crash2_shady"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/crash2_shady"
     }
    ]
   },
   {
    "name": "피라",
    "slug": "pira",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/pira.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%94%BC%EB%9D%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/pira.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%94%BC%EB%9D%BC",
    "title": "전직 뒷골목 이자 콜렉터",
    "aliases": [],
    "personality": "광기",
@@ -13568,15 +13568,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     }
    ]
   },
   {
    "name": "하이디",
    "slug": "heidi",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/heidi.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%95%98%EC%9D%B4%EB%94%94",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/heidi.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%95%98%EC%9D%B4%EB%94%94",
    "title": "특종 그 자체 기자",
    "aliases": ["개씨궁"],
    "personality": "광기",
@@ -13730,8 +13730,8 @@
   {
    "name": "헤일리(멀쩡)",
    "slug": "haley-sane",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/haley-sane.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%97%A4%EC%9D%BC%EB%A6%AC%28%EB%A9%80%EC%A9%A1%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/haley-sane.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%97%A4%EC%9D%BC%EB%A6%AC%28%EB%A9%80%EC%A9%A1%29",
    "title": "정신을 차린 지휘관",
    "aliases": [],
    "personality": "광기",
@@ -13913,8 +13913,8 @@
   {
    "name": "네르(빡침)",
    "slug": "ner-rage",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ner-rage.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%84%A4%EB%A5%B4%28%EB%B9%A1%EC%B9%A8%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ner-rage.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%84%A4%EB%A5%B4%28%EB%B9%A1%EC%B9%A8%29",
    "title": "격노의 사제장",
    "aliases": ["네빡,빡르,활네르"],
    "personality": "활발",
@@ -14095,7 +14095,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_dealer"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -14106,7 +14106,7 @@
      "pick": "고유 아르바이트로 재료 완제품 파밍 가능",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -14117,7 +14117,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -14128,15 +14128,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": true,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/crash2_shady"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/crash2_shady"
     }
    ]
   },
   {
    "name": "두두",
    "slug": "dudu",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/dudu.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%91%90%EB%91%90",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/dudu.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%91%90%EB%91%90",
    "title": "초 엘리뚜 귀요미 곤룐",
    "aliases": ["뜌"],
    "personality": "활발",
@@ -14342,8 +14342,8 @@
   {
    "name": "레비(졸업)",
    "slug": "levi-graduate",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/levi-graduate.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A0%88%EB%B9%84%28%EC%A1%B8%EC%97%85%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/levi-graduate.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A0%88%EB%B9%84%28%EC%A1%B8%EC%97%85%29",
    "title": "노력 천재",
    "aliases": ["레졸"],
    "personality": "활발",
@@ -14548,7 +14548,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_tank"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_tank"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -14559,15 +14559,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     }
    ]
   },
   {
    "name": "루드",
    "slug": "rude",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rude.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A3%A8%EB%93%9C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/rude.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A3%A8%EB%93%9C",
    "title": "근육으로 승부한다",
    "aliases": [],
    "personality": "활발",
@@ -14737,8 +14737,8 @@
   {
    "name": "루포",
    "slug": "rufo",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rufo.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A3%A8%ED%8F%AC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/rufo.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A3%A8%ED%8F%AC",
    "title": "사료스탕스 지식왕",
    "aliases": [],
    "personality": "활발",
@@ -14907,15 +14907,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     }
    ]
   },
   {
    "name": "마리",
    "slug": "marie",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/marie.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A7%88%EB%A6%AC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/marie.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A7%88%EB%A6%AC",
    "title": "폭발물 취급 가능",
    "aliases": ["황금손"],
    "personality": "활발",
@@ -15034,8 +15034,8 @@
   {
    "name": "마카샤",
    "slug": "makasha",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/makasha.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A7%88%EC%B9%B4%EC%83%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/makasha.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A7%88%EC%B9%B4%EC%83%A4",
    "title": "이야기를 짓는 자",
    "aliases": [],
    "personality": "활발",
@@ -15181,8 +15181,8 @@
   {
    "name": "모모",
    "slug": "momo",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/momo.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%AA%A8%EB%AA%A8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/momo.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%AA%A8%EB%AA%A8",
    "title": "언젠가는 최강 닌자",
    "aliases": ["모황"],
    "personality": "활발",
@@ -15333,7 +15333,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_dealer"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -15344,7 +15344,7 @@
      "pick": "분신으로 피해 분산",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -15355,15 +15355,15 @@
      "pick": "특유의 분신 스킬셋으로 뛰어난 활용도",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "미로",
    "slug": "miro",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/miro.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%AF%B8%EB%A1%9C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/miro.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%AF%B8%EB%A1%9C",
    "title": "흘깃거리는 거울의 정령",
    "aliases": [],
    "personality": "활발",
@@ -15532,15 +15532,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     }
    ]
   },
   {
    "name": "밍스",
    "slug": "mynx",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mynx.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B0%8D%EC%8A%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/mynx.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B0%8D%EC%8A%A4",
    "title": "허당 선생님",
    "aliases": [],
    "personality": "활발",
@@ -15640,8 +15640,8 @@
   {
    "name": "바나",
    "slug": "bana",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/bana.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B0%94%EB%82%98",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/bana.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B0%94%EB%82%98",
    "title": "망치질의 대가",
    "aliases": [],
    "personality": "활발",
@@ -15745,8 +15745,8 @@
   {
    "name": "버터",
    "slug": "butter",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/butter.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B2%84%ED%84%B0",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/butter.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B2%84%ED%84%B0",
    "title": "친구 좋아 좋아",
    "aliases": [],
    "personality": "활발",
@@ -15879,8 +15879,8 @@
   {
    "name": "베니",
    "slug": "beni",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/beni.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B2%A0%EB%8B%88",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/beni.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B2%A0%EB%8B%88",
    "title": "사료스탕스의 힘",
    "aliases": [],
    "personality": "활발",
@@ -16026,8 +16026,8 @@
   {
    "name": "벨라",
    "slug": "vela",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vela.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B2%A8%EB%9D%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/vela.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B2%A8%EB%9D%BC",
    "title": "꺼지지 않는 존재",
    "aliases": [],
    "personality": "활발",
@@ -16268,7 +16268,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/dream_echo"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/dream_echo"
     },
     {
      "group": "리세마라",
@@ -16279,7 +16279,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_tank"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_tank"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -16290,7 +16290,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -16301,15 +16301,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/gyoju"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/gyoju"
     }
    ]
   },
   {
    "name": "셀리네",
    "slug": "selline",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/selline.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%85%80%EB%A6%AC%EB%84%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/selline.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%85%80%EB%A6%AC%EB%84%A4",
    "title": "도발의 여왕",
    "aliases": [],
    "personality": "활발",
@@ -16496,15 +16496,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "셰이디(역전)",
    "slug": "shady-twisted",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shady-twisted.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%85%B0%EC%9D%B4%EB%94%94%28%EC%97%AD%EC%A0%84%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/shady-twisted.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%85%B0%EC%9D%B4%EB%94%94%28%EC%97%AD%EC%A0%84%29",
    "title": "유령 늪의 새로운 질서",
    "aliases": ["활이디, 역셰,"],
    "personality": "활발",
@@ -16686,8 +16686,8 @@
   {
    "name": "슈로",
    "slug": "suro",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/suro.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8A%88%EB%A1%9C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/suro.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8A%88%EB%A1%9C",
    "title": "비늘의 아이",
    "aliases": [],
    "personality": "활발",
@@ -16874,7 +16874,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/sprout"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/sprout"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -16885,15 +16885,15 @@
      "pick": "새싹 선택권에서 확정 획득",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     }
    ]
   },
   {
    "name": "슈팡",
    "slug": "shoupan",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shoupan.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8A%88%ED%8C%A1",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/shoupan.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8A%88%ED%8C%A1",
    "title": "익스트림 스피드스터",
    "aliases": [],
    "personality": "활발",
@@ -17069,8 +17069,8 @@
   {
    "name": "스피키(메이드)",
    "slug": "speaki-maid",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/speaki-maid.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8A%A4%ED%94%BC%ED%82%A4%28%EB%A9%94%EC%9D%B4%EB%93%9C%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/speaki-maid.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8A%A4%ED%94%BC%ED%82%A4%28%EB%A9%94%EC%9D%B4%EB%93%9C%29",
    "title": "펌킨 파티 메이드",
    "aliases": ["메피키"],
    "personality": "활발",
@@ -17246,8 +17246,8 @@
   {
    "name": "아르코",
    "slug": "arco",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/arco.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EB%A5%B4%EC%BD%94",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/arco.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EB%A5%B4%EC%BD%94",
    "title": "그레이트 그레이프 댄서",
    "aliases": [],
    "personality": "활발",
@@ -17429,8 +17429,8 @@
   {
    "name": "에슈르(마도)",
    "slug": "ashur-magi",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ashur-magi.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%97%90%EC%8A%88%EB%A5%B4%28%EB%A7%88%EB%8F%84%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ashur-magi.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%97%90%EC%8A%88%EB%A5%B4%28%EB%A7%88%EB%8F%84%29",
    "title": "언젠가 궁극의 대마법사",
    "aliases": ["대슈르, 마슈르"],
    "personality": "활발",
@@ -17577,7 +17577,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -17588,15 +17588,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "에피카",
    "slug": "epica",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/epica.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%97%90%ED%94%BC%EC%B9%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/epica.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%97%90%ED%94%BC%EC%B9%B4",
    "title": "엘리아스의 음유시인",
    "aliases": [],
    "personality": "활발",
@@ -17742,15 +17742,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/7sisters"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/7sisters"
     }
    ]
   },
   {
    "name": "우이",
    "slug": "ui",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ui.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9A%B0%EC%9D%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ui.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9A%B0%EC%9D%B4",
    "title": "긍정의 힘",
    "aliases": [],
    "personality": "활발",
@@ -17951,7 +17951,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/eldyne_d4"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/eldyne_d4"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -17962,7 +17962,7 @@
      "pick": "확정 획득 가능한 0티어 힐러",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -17973,15 +17973,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/7sisters"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/7sisters"
     }
    ]
   },
   {
    "name": "쥬비",
    "slug": "jubee",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/jubee.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%A5%AC%EB%B9%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/jubee.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%A5%AC%EB%B9%84",
    "title": "꿀 생산량 1위",
    "aliases": [],
    "personality": "활발",
@@ -18078,8 +18078,8 @@
   {
    "name": "카렌",
    "slug": "carren",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/carren.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%B9%B4%EB%A0%8C",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/carren.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%B9%B4%EB%A0%8C",
    "title": "몰락 관종",
    "aliases": [],
    "personality": "활발",
@@ -18176,8 +18176,8 @@
   {
    "name": "칸나",
    "slug": "canna",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/canna.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%B9%B8%EB%82%98",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/canna.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%B9%B8%EB%82%98",
    "title": "오락실 패왕",
    "aliases": [],
    "personality": "활발",
@@ -18317,8 +18317,8 @@
   {
    "name": "타이다",
    "slug": "taida",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/taida.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%83%80%EC%9D%B4%EB%8B%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/taida.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%83%80%EC%9D%B4%EB%8B%A4",
    "title": "짱박힘 1인자",
    "aliases": [],
    "personality": "활발",
@@ -18418,8 +18418,8 @@
   {
    "name": "티그",
    "slug": "tig",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/tig.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%8B%B0%EA%B7%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/tig.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%8B%B0%EA%B7%B8",
    "title": "수인 최고의 검",
    "aliases": [],
    "personality": "활발",
@@ -18581,15 +18581,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "레비",
    "slug": "levi",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/levi.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A0%88%EB%B9%84",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/levi.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A0%88%EB%B9%84",
    "title": "아르바이트 전문가",
    "aliases": [],
    "personality": "우울",
@@ -18689,8 +18689,8 @@
   {
    "name": "로네(시장)",
    "slug": "rohne-mayor",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rohne-mayor.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A1%9C%EB%84%A4%28%EC%8B%9C%EC%9E%A5%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/rohne-mayor.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A1%9C%EB%84%A4%28%EC%8B%9C%EC%9E%A5%29",
    "title": "새 시장 새 도시",
    "aliases": ["로장, 시로네,"],
    "personality": "우울",
@@ -18834,7 +18834,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/sprout"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/sprout"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -18845,7 +18845,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -18856,15 +18856,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "리스티",
    "slug": "risty",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/risty.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A6%AC%EC%8A%A4%ED%8B%B0",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/risty.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A6%AC%EC%8A%A4%ED%8B%B0",
    "title": "리얼 라이프 해커",
    "aliases": [],
    "personality": "우울",
@@ -19016,8 +19016,8 @@
   {
    "name": "리온",
    "slug": "lion",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lion.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A6%AC%EC%98%A8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/lion.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A6%AC%EC%98%A8",
    "title": "수수께끼의 히어로",
    "aliases": [],
    "personality": "우울",
@@ -19187,8 +19187,8 @@
   {
    "name": "림",
    "slug": "rim",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rim.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A6%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/rim.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A6%BC",
    "title": "썰렁개그 권위자",
    "aliases": [],
    "personality": "우울",
@@ -19352,8 +19352,8 @@
   {
    "name": "머피",
    "slug": "murphy",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/murphy.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%A8%B8%ED%94%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/murphy.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%A8%B8%ED%94%BC",
    "title": "걱정 가득 방호관",
    "aliases": [],
    "personality": "우울",
@@ -19541,8 +19541,8 @@
   {
    "name": "바리에",
    "slug": "barie",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/barie.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B0%94%EB%A6%AC%EC%97%90",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/barie.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B0%94%EB%A6%AC%EC%97%90",
    "title": "공공 도서관의 짠내 담당",
    "aliases": [],
    "personality": "우울",
@@ -19651,8 +19651,8 @@
   {
    "name": "베루",
    "slug": "veroo",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/veroo.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B2%A0%EB%A3%A8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/veroo.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B2%A0%EB%A3%A8",
    "title": "필터 무첨가",
    "aliases": [],
    "personality": "우울",
@@ -19752,8 +19752,8 @@
   {
    "name": "블랑셰",
    "slug": "blanchet",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/blanchet.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B8%94%EB%9E%91%EC%85%B0",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/blanchet.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B8%94%EB%9E%91%EC%85%B0",
    "title": "무대 위의 푸른 장미",
    "aliases": [],
    "personality": "우울",
@@ -19897,15 +19897,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     }
    ]
   },
   {
    "name": "샤샤",
    "slug": "shasha",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shasha.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%83%A4%EC%83%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/shasha.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%83%A4%EC%83%A4",
    "title": "왕국의 특별 소방 요정",
    "aliases": [],
    "personality": "우울",
@@ -20057,8 +20057,8 @@
   {
    "name": "스노키",
    "slug": "snorky",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/snorky.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8A%A4%EB%85%B8%ED%82%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/snorky.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8A%A4%EB%85%B8%ED%82%A4",
    "title": "언더그라운드 갱스터",
    "aliases": [],
    "personality": "우울",
@@ -20234,8 +20234,8 @@
   {
    "name": "시온 더 다크불릿",
    "slug": "xxionx",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/xxionx.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8B%9C%EC%98%A8%20%EB%8D%94%20%EB%8B%A4%ED%81%AC%EB%B6%88%EB%A6%BF",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/xxionx.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8B%9C%EC%98%A8%20%EB%8D%94%20%EB%8B%A4%ED%81%AC%EB%B6%88%EB%A6%BF",
    "title": "검은 마탄의 사수",
    "aliases": ["시다불, 시온"],
    "personality": "우울",
@@ -20410,7 +20410,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/eldyne_d4"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/eldyne_d4"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -20421,7 +20421,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -20432,15 +20432,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/7sisters"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/7sisters"
     }
    ]
   },
   {
    "name": "실피르",
    "slug": "silphir",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/silphir.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%8B%A4%ED%94%BC%EB%A5%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/silphir.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%8B%A4%ED%94%BC%EB%A5%B4",
    "title": "자존심이 밥 먹여준다",
    "aliases": [],
    "personality": "우울",
@@ -20553,8 +20553,8 @@
   {
    "name": "아멜리아(R41)",
    "slug": "amelia-r41",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/amelia-r41.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EB%A9%9C%EB%A6%AC%EC%95%84%28R41%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/amelia-r41.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EB%A9%9C%EB%A6%AC%EC%95%84%28R41%29",
    "title": "모나티엄 제국의 시장",
    "aliases": ["사멜리아"],
    "personality": "우울",
@@ -20724,8 +20724,8 @@
   {
    "name": "아사나",
    "slug": "asana",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/asana.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%95%84%EC%82%AC%EB%82%98",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/asana.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%95%84%EC%82%AC%EB%82%98",
    "title": "유연한 요가 연구가",
    "aliases": [],
    "personality": "우울",
@@ -20913,8 +20913,8 @@
   {
    "name": "에슈르",
    "slug": "ashur",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ashur.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%97%90%EC%8A%88%EB%A5%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/ashur.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%97%90%EC%8A%88%EB%A5%B4",
    "title": "엘리아스 제빵왕",
    "aliases": [],
    "personality": "우울",
@@ -21066,8 +21066,8 @@
   {
    "name": "오로라",
    "slug": "aurora",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aurora.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%98%A4%EB%A1%9C%EB%9D%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/aurora.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%98%A4%EB%A1%9C%EB%9D%BC",
    "title": "아우라 관측자",
    "aliases": ["오로롱"],
    "personality": "우울",
@@ -21236,7 +21236,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -21247,15 +21247,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "오르",
    "slug": "orr",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/orr.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%98%A4%EB%A5%B4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/orr.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%98%A4%EB%A5%B4",
    "title": "다재다능 발명가",
    "aliases": [],
    "personality": "우울",
@@ -21421,8 +21421,8 @@
   {
    "name": "요미",
    "slug": "yomi",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/yomi.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9A%94%EB%AF%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/yomi.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9A%94%EB%AF%B8",
    "title": "이야기 속 달바라기",
    "aliases": [],
    "personality": "우울",
@@ -21585,7 +21585,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_dealer"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -21596,7 +21596,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -21607,15 +21607,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     }
    ]
   },
   {
    "name": "죠안",
    "slug": "joanne",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/joanne.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%A3%A0%EC%95%88",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/joanne.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%A3%A0%EC%95%88",
    "title": "찐근본 교단 사제",
    "aliases": ["마이볼"],
    "personality": "우울",
@@ -21856,7 +21856,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/dream_echo"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/dream_echo"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -21867,15 +21867,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/gyoju"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/gyoju"
     }
    ]
   },
   {
    "name": "쵸피",
    "slug": "chopi",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/chopi.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%B5%B8%ED%94%BC",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/chopi.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%B5%B8%ED%94%BC",
    "title": "열성 풋내기",
    "aliases": [],
    "personality": "우울",
@@ -21975,8 +21975,8 @@
   {
    "name": "코미",
    "slug": "kommy",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kommy.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%BD%94%EB%AF%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/kommy.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%BD%94%EB%AF%B8",
    "title": "수인 독서왕",
    "aliases": [],
    "personality": "우울",
@@ -22170,8 +22170,8 @@
   {
    "name": "키디언",
    "slug": "kidian",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kidian.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%82%A4%EB%94%94%EC%96%B8",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/kidian.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%82%A4%EB%94%94%EC%96%B8",
    "title": "자발적 아웃사이더",
    "aliases": ["아가용"],
    "personality": "우울",
@@ -22291,8 +22291,8 @@
   {
    "name": "키샤",
    "slug": "kishya",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kishya.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%82%A4%EC%83%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/kishya.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%82%A4%EC%83%A4",
    "title": "너만의 언더돌",
    "aliases": [],
    "personality": "우울",
@@ -22486,8 +22486,8 @@
   {
    "name": "페스타",
    "slug": "festa",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/festa.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%8E%98%EC%8A%A4%ED%83%80",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/festa.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%8E%98%EC%8A%A4%ED%83%80",
    "title": "엘리아스 최고 락커",
    "aliases": [],
    "personality": "우울",
@@ -22629,8 +22629,8 @@
   {
    "name": "포셔",
    "slug": "posher",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/posher.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%8F%AC%EC%85%94",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/posher.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%8F%AC%EC%85%94",
    "title": "포션 제작 장인",
    "aliases": [],
    "personality": "우울",
@@ -22777,15 +22777,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "힐데",
    "slug": "hilde",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/hilde.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%ED%9E%90%EB%8D%B0",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/hilde.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%ED%9E%90%EB%8D%B0",
    "title": "만년 레지던트",
    "aliases": [],
    "personality": "우울",
@@ -22960,15 +22960,15 @@
      "pick": "",
      "not_recommended": "메타 부적합",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/clone"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
   {
    "name": "비비(신성)",
    "slug": "vivi-divine",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vivi-divine.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EB%B9%84%EB%B9%84%28%EC%8B%A0%EC%84%B1%29",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/vivi-divine.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EB%B9%84%EB%B9%84%28%EC%8B%A0%EC%84%B1%29",
    "title": "새로이 피어나는 새싹",
    "aliases": ["신비"],
    "personality": "공명",
@@ -23154,7 +23154,7 @@
      "pick": "범용성 높은 딜포터",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_dealer"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -23165,7 +23165,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/adventure_club"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
     },
     {
      "group": "콘텐츠별 추천 사도",
@@ -23176,15 +23176,15 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#content/invasion"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
     }
    ]
   },
   {
    "name": "우로스",
    "slug": "uros",
-   "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/uros.html",
-   "detail_url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/index.html#%EC%9A%B0%EB%A1%9C%EC%8A%A4",
+   "url": "https://mediate1082.github.io/trickcal-guide/apostle/uros.html",
+   "detail_url": "https://mediate1082.github.io/trickcal-guide/index.html#%EC%9A%B0%EB%A1%9C%EC%8A%A4",
    "title": "자신과 싸우는 자",
    "aliases": ["우로롱"],
    "personality": "공명",
@@ -23341,7 +23341,7 @@
      "pick": "",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#reroll/reroll_support"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_support"
     },
     {
      "group": "뉴비 선택 가이드",
@@ -23352,7 +23352,7 @@
      "pick": "높은 범용성의 버퍼",
      "not_recommended": "",
      "ended": false,
-     "url": "https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html#newbie/gyoju"
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/gyoju"
     }
    ]
   }

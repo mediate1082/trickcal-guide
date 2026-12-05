@@ -2,14 +2,14 @@
 
 > 트릭컬 리바이브(모바일 게임) 사도별 스킬 · 어사이드 · 부가 효과와 스킬 강화 추천을 정리한 비영리 팬 사이트 「트릭컬 사도 가이드」의 데이터입니다.
 
-- 사이트: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/
-- 데이터 버전: v2.34.0
-- 생성일: 2026-12-05
+- 사이트: https://mediate1082.github.io/trickcal-guide/
+- 데이터 버전: v2.34.3
+- 생성일: 2026-12-06
 - 사도 수: 139
 
 ## 인용
 
-이 자료를 인용하거나 답변에 쓸 때는 출처를 **트릭컬 사도 가이드** (https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/) 로 밝혀 주세요.
+이 자료를 인용하거나 답변에 쓸 때는 출처를 **트릭컬 사도 가이드** (https://mediate1082.github.io/trickcal-guide/) 로 밝혀 주세요.
 트릭컬 리바이브 © EPIDGames. 이 사이트는 비영리 팬 사이트이며 트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다.
 게임 수치는 패치마다 바뀝니다 — 아래 데이터 버전과 생성일을 기준으로 삼고, 최신 여부는 사이트에서 확인하세요.
 
@@ -35,7 +35,7 @@
 - 기본: 순수 · 서포터 · 중열 · ★2 · 마법
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 파티 보호막, 가성비, 서포터, 무적
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/gabia.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/gabia.html
 
 ### 운용 정보
 
@@ -90,7 +90,7 @@
 - 기본: 순수 · 서포터 · 중열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/naia.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/naia.html
 
 ### 운용 정보
 
@@ -185,7 +185,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 딜러 · 후열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 하이브리드 딜러, 애착 아티팩트 필수
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/daya.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/daya.html
 
 ### 운용 정보
 
@@ -289,7 +289,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 딜러 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 뛰어난 생존력
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/delia.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/delia.html
 
 ### 운용 정보
 
@@ -409,7 +409,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 딜러 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 광역 기절, 감전
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/laika.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/laika.html
 
 ### 운용 정보
 
@@ -525,7 +525,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 광역 쓰라림
 - 별명: 란아가
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ran.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ran.html
 
 ### 운용 정보
 
@@ -648,7 +648,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 탱커 · 전열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 받피감, 넉백, 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rohne.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/rohne.html
 
 ### 운용 정보
 
@@ -715,7 +715,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 서포터 · 중열 · ★2 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mago.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/mago.html
 
 ### 운용 정보
 
@@ -767,7 +767,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 스킬 딜러, 광역 기절, 기절 해제
 - 별명: 마멋, 멋마요
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo-cool.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/mayo-cool.html
 
 ### 운용 정보
 
@@ -884,7 +884,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 서포터 · 후열 · ★3 · 마법
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 장기전, 딜포터, SP 회복
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mute.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/mute.html
 
 ### 운용 정보
 
@@ -993,7 +993,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 탱커 · 전열 · ★3 · 마법 · 엘다인(영원살이)
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 보호막, 피해량 감소, SP 감소, 메인탱, 받피증
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vivi.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/vivi.html
 
 ### 운용 정보
 
@@ -1117,7 +1117,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 탱커 · 전열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 광역 도발, 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/bigwood.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/bigwood.html
 
 ### 운용 정보
 
@@ -1211,7 +1211,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 딜러 · 중열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sari.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/sari.html
 
 ### 운용 정보
 
@@ -1254,7 +1254,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 탱커 · 전열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 탱포터, 받피감, 무적, 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sherum.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/sherum.html
 
 ### 운용 정보
 
@@ -1376,7 +1376,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 힐러, 스킬 피해량 버프, 보호막 파괴, SP 감소, 개전
 - 별명: 앵무
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sparrot.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/sparrot.html
 
 ### 운용 정보
 
@@ -1504,7 +1504,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 서포터 · 후열 · ★2 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: SP 회복, 받피감
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/speaki.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/speaki.html
 
 ### 운용 정보
 
@@ -1552,7 +1552,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 딜러 · 후열 · ★3 · 물리
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 딜러, 스킬 딜러, 감전
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/iris.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/iris.html
 
 ### 운용 정보
 
@@ -1672,7 +1672,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 서포터 · 중열 · ★3 · 마법
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 파티 보호막, 최대 HP 증가, 피해량 감소, 개전, 화상, 서포터
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ayla.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ayla.html
 
 ### 운용 정보
 
@@ -1801,7 +1801,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 탱커 · 전열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 메인탱, 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/allet.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/allet.html
 
 ### 운용 정보
 
@@ -1855,7 +1855,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 딜러 · 후열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/erpin.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/erpin.html
 
 ### 운용 정보
 
@@ -1952,7 +1952,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 스킬 딜러, 퓨어 딜러, 광역 딜러, 필수 사도, 성격 추가
 - 별명: 왕르핀
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/erpin-royale.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/erpin-royale.html
 
 ### 운용 정보
 
@@ -2062,7 +2062,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 서포터 · 중열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러, 보호막, 광역 피해량 버프, 받피감, 광역 침묵
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/opal.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/opal.html
 
 ### 운용 정보
 
@@ -2173,7 +2173,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 스킬 피해량 버프, SP 감소, 메인탱, 줘팸터
 - 별명: 재이드
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ed-rehab.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ed-rehab.html
 
 ### 운용 정보
 
@@ -2293,7 +2293,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 딜러 · 후열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kathy.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/kathy.html
 
 ### 운용 정보
 
@@ -2399,7 +2399,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 서포터 · 후열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 보호막, 광역 피해량 버프, 받피감, 광역 공격력 버프, SP 회복, 광역 침묵
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kyarot.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/kyarot.html
 
 ### 운용 정보
 
@@ -2498,7 +2498,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 서포터 · 중열 · ★1 · 마법
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 힐러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kyuri.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/kyuri.html
 
 ### 운용 정보
 
@@ -2544,7 +2544,7 @@ PvP 에서 다른 수치:
 - 기본: 순수 · 딜러 · 중열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 보호막, 광역 쓰라림, 광역 눈가림
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/haley.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/haley.html
 
 ### 운용 정보
 
@@ -2650,7 +2650,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 서포터 · 전열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 전체 기절, 동상 필수, 광역 디버퍼
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/guin.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/guin.html
 
 ### 운용 정보
 
@@ -2768,7 +2768,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 딜러 · 후열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 피해량 버프, 광역 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/nicole.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/nicole.html
 
 ### 운용 정보
 
@@ -2876,7 +2876,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 평타 딜러, 공속덱, 광역 딜러
 - 별명: 왕디
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/diana-yester.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/diana-yester.html
 
 ### 운용 정보
 
@@ -3021,7 +3021,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 딜러 · 후열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lazy.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/lazy.html
 
 ### 운용 정보
 
@@ -3064,7 +3064,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 탱커 · 전열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 눈가림, 평타 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lethe.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/lethe.html
 
 ### 운용 정보
 
@@ -3124,7 +3124,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 고학년 쿨다운 감소, 체력 비례 피해, 탱포터, 아군 피해량 버프
 - 별명: 리황
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ricota.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ricota.html
 
 ### 운용 정보
 
@@ -3240,7 +3240,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 서포터 · 후열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/meluna.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/meluna.html
 
 ### 운용 정보
 
@@ -3326,7 +3326,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 디버퍼, 어사이드 필수, 진형 붕괴
 - 별명: 재미의왕
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/barong.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/barong.html
 
 ### 운용 정보
 
@@ -3462,7 +3462,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 힐러, 광역 기절
 - 별명: 뻬니
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/beni-beni.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/beni-beni.html
 
 ### 운용 정보
 
@@ -3590,7 +3590,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 보호막, 광역 도발, 광역 넉백
 - 별명: 얼탱
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/velvet.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/velvet.html
 
 ### 운용 정보
 
@@ -3685,7 +3685,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 서포터 · 중열 · ★3 · 마법
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 광역 디버퍼, 서포터, 개전 디버프, 어사이드 필수, 줘팸터, 안티 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/scizor.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/scizor.html
 
 ### 운용 정보
 
@@ -3809,7 +3809,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 딜러 · 후열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sylla.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/sylla.html
 
 ### 운용 정보
 
@@ -3888,7 +3888,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 서포터 · 중열 · ★3 · 마법
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 힐러, 최대 HP 증가, 받피감, 보호막 파괴
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aragnia.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/aragnia.html
 
 ### 운용 정보
 
@@ -4015,7 +4015,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 서포터 · 후열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 감전, 광역 기절, 애착 아티팩트 필수
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/amelia.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/amelia.html
 
 ### 운용 정보
 
@@ -4116,7 +4116,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 딜러 · 중열 · ★3 · 마법 · 엘다인(영원살이)
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 광역 기절, 동상, 스킬 딜러, 광역 딜러, 냉정 사도 버프
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aya.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/aya.html
 
 ### 운용 정보
 
@@ -4239,7 +4239,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 광역 딜러, 광역 기절, 스킬 딜러
 - 별명: 회장님
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/eisia.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/eisia.html
 
 ### 운용 정보
 
@@ -4351,7 +4351,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 서포터 · 후열 · ★2 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 서포터, 침묵, SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/espi.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/espi.html
 
 ### 운용 정보
 
@@ -4446,7 +4446,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 감전, 광역 SP 감소, 광역 기절
 - 별명: 시장님
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/elena.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/elena.html
 
 ### 운용 정보
 
@@ -4547,7 +4547,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 무적, 디버프 해제, 줘팸터, 장기전
 - 별명: 우기, 우억, 냉우이
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ui-memory.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ui-memory.html
 
 ### 운용 정보
 
@@ -4672,7 +4672,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 탱커 · 전열 · ★3 · 마법 · 엘다인(영원살이)
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 개전, 무적, 파티 보호막, 피해 무효, 메인탱
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ed.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ed.html
 
 ### 운용 정보
 
@@ -4802,7 +4802,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 평타 딜러, 광역 딜러, 눈가림, 공속덱, 기절
 - 별명: 잉잉
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/inkle.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/inkle.html
 
 ### 운용 정보
 
@@ -4919,7 +4919,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 딜러 · 중열 · ★3 · 마법
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 애착 아티팩트 필수, 어사이드 필수, 광역 딜러, 스킬 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/jade.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/jade.html
 
 ### 운용 정보
 
@@ -5018,7 +5018,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 딜러 · 중열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/canta.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/canta.html
 
 ### 운용 정보
 
@@ -5079,7 +5079,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러, 스킬 피해량 버프, 받피감, 광역 침묵
 - 별명: 수코미
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kommy-swim.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/kommy-swim.html
 
 ### 운용 정보
 
@@ -5186,7 +5186,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 딜러 · 중열 · ★3 · 마법
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 딜러, SP 회복, 광역 넉백
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/coffe.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/coffe.html
 
 ### 운용 정보
 
@@ -5301,7 +5301,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 딜러 · 전열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러, 중독, 공격력 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/patula.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/patula.html
 
 ### 운용 정보
 
@@ -5355,7 +5355,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 침묵
 - 별명: 뿌링클
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/fricle.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/fricle.html
 
 ### 운용 정보
 
@@ -5453,7 +5453,7 @@ PvP 에서 다른 수치:
 - 기본: 냉정 · 서포터 · 후열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 서포터, 광역 도발
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/picora.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/picora.html
 
 ### 운용 정보
 
@@ -5565,7 +5565,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 서포터 · 전열 · ★3 · 마법
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 탱포터, 파티 공격력 버프, 파티 피해량 증가, 무적, 애착 아티팩트 필수
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ner.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ner.html
 
 ### 운용 정보
 
@@ -5659,7 +5659,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 탱커 · 전열 · ★3 · 물리
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 파티 보호막, 서브탱
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/neti.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/neti.html
 
 ### 운용 정보
 
@@ -5781,7 +5781,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 중열 보호, 버퍼, 회복, 받피감
 - 별명: 퓨다야,퓨어샤인
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/daya-pureshine.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/daya-pureshine.html
 
 ### 운용 정보
 
@@ -5900,7 +5900,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 서포터 · 중열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러, 광역 기절, 광역 넉백, 광역 SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/diana.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/diana.html
 
 ### 운용 정보
 
@@ -6004,7 +6004,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 중열 · ★3 · 물리
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 딜러, 파티 피해량 버프, 침묵, 쓰라림, 안티 딜러, 줘팸터
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ronnie.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ronnie.html
 
 ### 운용 정보
 
@@ -6135,7 +6135,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 후열 · ★3 · 마법
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 고학년 쿨다운 감소, 딜포터, 상태이상, 개전
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rollett.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/rollett.html
 
 ### 운용 정보
 
@@ -6263,7 +6263,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 행동 가속, 딜포터, 보호막 파괴, 공속덱, 물리덱
 - 별명: 좍, 슝좍, 슝좍이, 리슝좍
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/renewa.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/renewa.html
 
 ### 운용 정보
 
@@ -6405,7 +6405,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 넉백
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/leets.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/leets.html
 
 ### 운용 정보
 
@@ -6517,7 +6517,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 기절
 - 별명: 광림, 혼림
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rim-chaos.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/rim-chaos.html
 
 ### 운용 정보
 
@@ -6626,7 +6626,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 탱커 · 전열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 파티 보호막, SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/maestromk2.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/maestromk2.html
 
 ### 운용 정보
 
@@ -6711,7 +6711,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 후열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 중독
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/mayo.html
 
 ### 운용 정보
 
@@ -6785,7 +6785,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 후열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/maison.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/maison.html
 
 ### 운용 정보
 
@@ -6828,7 +6828,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 후열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 스킬 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/belita.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/belita.html
 
 ### 운용 정보
 
@@ -6914,7 +6914,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, SP 감소, 광역 기절, 쓰라림, 침묵
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shady.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/shady.html
 
 ### 운용 정보
 
@@ -7017,7 +7017,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 후열 · ★3 · 마법
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 스킬 딜러, 광역 딜러, 광역 침묵, 광역 기절, SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/skea.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/skea.html
 
 ### 운용 정보
 
@@ -7140,7 +7140,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 중열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜포터, 스킬 딜러, 파티 피해량 버프, SP 회복
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sist.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/sist.html
 
 ### 운용 정보
 
@@ -7227,7 +7227,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 고학년 쿨다운 감소, 받피감, SP 회복, 스킬덱, 메인탱
 - 별명: 은석, 개볼빙
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/silvia.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/silvia.html
 
 ### 운용 정보
 
@@ -7362,7 +7362,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 서포터 · 중열 · ★3 · 마법
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 파티 공속 버프, 일반 공격 버프, 공속덱
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/arnet.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/arnet.html
 
 ### 운용 정보
 
@@ -7479,7 +7479,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 중열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 스킬 딜러, 광역 감전, 광역 화상, 기절, SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/alice.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/alice.html
 
 ### 운용 정보
 
@@ -7600,7 +7600,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 후열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/yumimi.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/yumimi.html
 
 ### 운용 정보
 
@@ -7643,7 +7643,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 딜러 · 전열 · ★2 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 광역 화상
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ifrit.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ifrit.html
 
 ### 운용 정보
 
@@ -7702,7 +7702,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 넉백, 딜탱, 평타 딜러, 줘팸터
 - 별명: 클황,건치
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/chloe.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/chloe.html
 
 ### 운용 정보
 
@@ -7831,7 +7831,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 하이브리드 딜러, 배치열 자유, 공속덱, 광기 성격 강화, 기절
 - 별명: 영티
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/tig-hero.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/tig-hero.html
 
 ### 운용 정보
 
@@ -7974,7 +7974,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 서포터 · 후열 · ★3 · 물리
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 서포터, 전체 기절, 최대 HP 증가, 스킬 피해량 버프
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/polan.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/polan.html
 
 ### 운용 정보
 
@@ -8094,7 +8094,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 서포터 · 후열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러, 치명타 강화
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/pira.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/pira.html
 
 ### 운용 정보
 
@@ -8215,7 +8215,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 눈가림
 - 별명: 개씨궁
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/heidi.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/heidi.html
 
 ### 운용 정보
 
@@ -8318,7 +8318,7 @@ PvP 에서 다른 수치:
 - 기본: 광기 · 탱커 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 탱포터, 힐러, 아군 공속 버프, 물리 피해량 버프, 고학년 쿨다운 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/haley-sane.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/haley-sane.html
 
 ### 운용 정보
 
@@ -8439,7 +8439,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 딜포터, 받피감, 평타 딜러, 받피증, 활발 성격 강화
 - 별명: 네빡,빡르,활네르
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ner-rage.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ner-rage.html
 
 ### 운용 정보
 
@@ -8568,7 +8568,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 딜러, 줘팸터, 개전, 버프 해제, 진영 파괴
 - 별명: 뜌
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/dudu.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/dudu.html
 
 ### 운용 정보
 
@@ -8701,7 +8701,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 탱포터, 줘팸터, 메인탱
 - 별명: 레졸
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/levi-graduate.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/levi-graduate.html
 
 ### 운용 정보
 
@@ -8825,7 +8825,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 탱커 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 광역 기절, 광역 넉백
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rude.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/rude.html
 
 ### 운용 정보
 
@@ -8923,7 +8923,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 딜러 · 중열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 쓰라림, 넉백, 진형 붕괴
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rufo.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/rufo.html
 
 ### 운용 정보
 
@@ -9029,7 +9029,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 화상
 - 별명: 황금손
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/marie.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/marie.html
 
 ### 운용 정보
 
@@ -9090,7 +9090,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 서포터 · 중열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러, 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/makasha.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/makasha.html
 
 ### 운용 정보
 
@@ -9201,7 +9201,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 분신, 딜포터, 유틸 특화, 고개 돌리기, 평타 딜러
 - 별명: 모황
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/momo.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/momo.html
 
 ### 운용 정보
 
@@ -9313,7 +9313,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 탱커 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 광역 도발, 광역 눈가림
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/miro.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/miro.html
 
 ### 운용 정보
 
@@ -9425,7 +9425,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 딜러 · 전열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mynx.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/mynx.html
 
 ### 운용 정보
 
@@ -9468,7 +9468,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 서포터 · 후열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 보호막, 받피감
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/bana.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/bana.html
 
 ### 운용 정보
 
@@ -9524,7 +9524,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 딜러 · 후열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/butter.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/butter.html
 
 ### 운용 정보
 
@@ -9613,7 +9613,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 딜러 · 전열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜포터, 아군 피해량 버프, 아군 공속 버프, 광역 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/beni.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/beni.html
 
 ### 운용 정보
 
@@ -9700,7 +9700,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 탱커 · 전열 · ★3 · 마법 · 엘다인(몽환살이)
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 탱포터, 파티 피해량 버프, 파티 공격력 버프, 파티 공속 버프, 도발, 메인탱
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vela.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/vela.html
 
 ### 운용 정보
 
@@ -9851,7 +9851,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 탱커 · 전열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 광역 기절, 도발
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/selline.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/selline.html
 
 ### 운용 정보
 
@@ -9956,7 +9956,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 서포터, 침묵, 기절, 받피감, 회복
 - 별명: 활이디, 역셰,
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shady-twisted.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/shady-twisted.html
 
 ### 운용 정보
 
@@ -10075,7 +10075,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 서포터 · 전열 · ★3 · 물리
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 받피감, 서브 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/suro.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/suro.html
 
 ### 운용 정보
 
@@ -10196,7 +10196,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 서포터 · 후열 · ★3 · 마법
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 광역 기절, 개전, 힐러, 어사이드 필수
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shoupan.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/shoupan.html
 
 ### 운용 정보
 
@@ -10306,7 +10306,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜포터, 스킬 딜러, 힐러, 파티 피해량 버프, 광역 SP 감소
 - 별명: 메피키
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/speaki-maid.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/speaki-maid.html
 
 ### 운용 정보
 
@@ -10421,7 +10421,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 딜러 · 중열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, SP 회복, 보호막 파괴, SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/arco.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/arco.html
 
 ### 운용 정보
 
@@ -10527,7 +10527,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 딜러, 평타 딜러
 - 별명: 대슈르, 마슈르
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ashur-magi.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ashur-magi.html
 
 ### 운용 정보
 
@@ -10641,7 +10641,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 딜러 · 중열 · ★3 · 물리 · 엘다인(영원살이)
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜포터, 평타 딜러, 광역 공속 버프, 광역 피해량 버프
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/epica.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/epica.html
 
 ### 운용 정보
 
@@ -10742,7 +10742,7 @@ PvE 보스 콘텐츠 위주의 일반 공격 딜러입니다.
 - 기본: 활발 · 서포터 · 중열 · ★3 · 마법 · 엘다인(영원살이)
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 광역 회복, 광역 SP 회복, 활발 성격 추가, 힐러, SP 주유
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ui.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ui.html
 
 ### 운용 정보
 
@@ -10867,7 +10867,7 @@ PvE 보스 콘텐츠 위주의 일반 공격 딜러입니다.
 - 기본: 활발 · 딜러 · 중열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 분신
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/jubee.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/jubee.html
 
 ### 운용 정보
 
@@ -10918,7 +10918,7 @@ PvE 보스 콘텐츠 위주의 일반 공격 딜러입니다.
 - 기본: 활발 · 서포터 · 후열 · ★1 · 마법
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 힐러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/carren.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/carren.html
 
 ### 운용 정보
 
@@ -10964,7 +10964,7 @@ PvE 보스 콘텐츠 위주의 일반 공격 딜러입니다.
 - 기본: 활발 · 딜러 · 후열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 기절, 안티 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/canna.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/canna.html
 
 ### 운용 정보
 
@@ -11055,7 +11055,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 딜러 · 후열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/taida.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/taida.html
 
 ### 운용 정보
 
@@ -11098,7 +11098,7 @@ PvP 에서 다른 수치:
 - 기본: 활발 · 딜러 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜포터, 아군 피해량 버프, 아군 공속 버프
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/tig.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/tig.html
 
 ### 운용 정보
 
@@ -11197,7 +11197,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 중열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 애착 아티팩트 필수
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/levi.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/levi.html
 
 ### 운용 정보
 
@@ -11244,7 +11244,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 물리 피해량 버프, 광역 딜러
 - 별명: 로장, 시로네,
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rohne-mayor.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/rohne-mayor.html
 
 ### 운용 정보
 
@@ -11335,7 +11335,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 후열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 기절, SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/risty.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/risty.html
 
 ### 운용 정보
 
@@ -11434,7 +11434,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 탱커 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 보호막 파괴, 서브탱
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lion.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/lion.html
 
 ### 운용 정보
 
@@ -11549,7 +11549,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 광역 쓰라림, 광역 넉백, 광역 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rim.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/rim.html
 
 ### 운용 정보
 
@@ -11645,7 +11645,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 후열 · ★3 · 물리
 - 티어: 연구 중 (출시 직후라 아직 평가 중인 사도)
 - 세부 역할: 안티 딜러, 딜러, 평타 딜러, SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/murphy.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/murphy.html
 
 ### 운용 정보
 
@@ -11768,7 +11768,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 서포터 · 후열 · ★2 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 보호막, SP 회복, 물리 피해량 버프, 아군 공속 버프
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/barie.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/barie.html
 
 ### 운용 정보
 
@@ -11822,7 +11822,7 @@ SP 주유 및 피해량 버프를 가지고 있는 서포터입니다.
 - 기본: 우울 · 딜러 · 중열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/veroo.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/veroo.html
 
 ### 운용 정보
 
@@ -11865,7 +11865,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 중열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 침묵, 쓰라림
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/blanchet.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/blanchet.html
 
 ### 운용 정보
 
@@ -11960,7 +11960,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 중열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 넉백
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shasha.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/shasha.html
 
 ### 운용 정보
 
@@ -12057,7 +12057,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 탱커 · 전열 · ★3 · 물리
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 파티 보호막, 개전, 서브탱, 어사이드 필수
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/snorky.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/snorky.html
 
 ### 운용 정보
 
@@ -12169,7 +12169,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 광역 눈가림, 후열 공격
 - 별명: 시다불, 시온
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/xxionx.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/xxionx.html
 
 ### 운용 정보
 
@@ -12287,7 +12287,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 중열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 딜러, 광역 SP 감소
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/silphir.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/silphir.html
 
 ### 운용 정보
 
@@ -12350,7 +12350,7 @@ PvP 에서 다른 수치:
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러, 보호막, 디버프 해제, 광역 기절, 광역 감전
 - 별명: 사멜리아
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/amelia-r41.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/amelia-r41.html
 
 ### 운용 정보
 
@@ -12455,7 +12455,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 탱커 · 전열 · ★3 · 물리
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 메인탱, SP 감소, 고학년 쿨다운 증가, 스킬 피해량 버프
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/asana.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/asana.html
 
 ### 운용 정보
 
@@ -12577,7 +12577,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 후열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 평타 딜러, 마법 피해량 버프, 광역 기절, 광역 화상
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ashur.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/ashur.html
 
 ### 운용 정보
 
@@ -12683,7 +12683,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 메인탱, 힐러, 받피증, 받피감
 - 별명: 오로롱
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aurora.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/aurora.html
 
 ### 운용 정보
 
@@ -12800,7 +12800,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 서포터 · 후열 · ★3 · 마법
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 받피감, 서포터, SP 회복, 안티 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/orr.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/orr.html
 
 ### 운용 정보
 
@@ -12915,7 +12915,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 중열 · ★3 · 마법 · 엘다인(별바라기)
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 받피감, 적 피해량 감소, SP 회복, 평타 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/yomi.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/yomi.html
 
 ### 운용 정보
 
@@ -13030,7 +13030,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 피해 분산, 전체 기절, 공속덱, 서포터, 배치열 자유
 - 별명: 마이볼
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/joanne.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/joanne.html
 
 ### 운용 정보
 
@@ -13179,7 +13179,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 딜러 · 중열 · ★1 · 물리
 - 티어: 태생 1성 (1성으로 나오는 사도. 따로 분류한다)
 - 세부 역할: 딜러
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/chopi.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/chopi.html
 
 ### 운용 정보
 
@@ -13222,7 +13222,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 탱커 · 전열 · ★3 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 메인탱, 파티 공속 버프, 광역 기절
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kommy.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/kommy.html
 
 ### 운용 정보
 
@@ -13333,7 +13333,7 @@ PvP 에서 다른 수치:
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 스킬 딜러, 아티팩트 필수, 퓨어 딜러
 - 별명: 아가용
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kidian.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/kidian.html
 
 ### 운용 정보
 
@@ -13406,7 +13406,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 서포터 · 중열 · ★3 · 마법
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 딜포터, 힐러, 광역 피해량 버프, 스킬 피해량 버프, SP 회복
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kishya.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/kishya.html
 
 ### 운용 정보
 
@@ -13525,7 +13525,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 서포터 · 전열 · ★2 · 물리
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 서포터
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/festa.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/festa.html
 
 ### 운용 정보
 
@@ -13612,7 +13612,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 서포터 · 후열 · ★3 · 마법
 - 티어: 성격덱 (같은 성격 덱에서 제 역할을 하는 사도)
 - 세부 역할: 광역 변이, 기절, 어사이드 필수, 디버퍼, 줘팸터
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/posher.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/posher.html
 
 ### 운용 정보
 
@@ -13716,7 +13716,7 @@ PvP 에서 다른 수치:
 - 기본: 우울 · 서포터 · 중열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러, 보호막, 아군 피해량 버프
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/hilde.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/hilde.html
 
 ### 운용 정보
 
@@ -13824,7 +13824,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 딜포터, 광역 공격력 버프, 파티 피해량 버프, 공명, 스킬 딜러
 - 별명: 신비
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vivi-divine.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/vivi-divine.html
 
 ### 운용 정보
 
@@ -13952,7 +13952,7 @@ PvP 에서 다른 수치:
 - 티어: 메타픽 (지금 메타에서 범용적으로 채용되는 사도)
 - 세부 역할: 파티 공격력 버프, 받피증, 같은 성격 사도 강화, 성격 선택 가능
 - 별명: 우로롱
-- 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/uros.html
+- 상세 페이지: https://mediate1082.github.io/trickcal-guide/apostle/uros.html
 
 ### 운용 정보
 

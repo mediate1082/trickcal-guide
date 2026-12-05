@@ -1,7 +1,7 @@
 ﻿chara_name,slot,buff_name,targets,note
 네티,power,제어 면역,"변이,기절,넉백,도발",
 리코타,low,제어 면역,"변이,기절,넉백,도발",
-우이(기억),aside_passive,제어 면역,도발,"기존 cond 칸의 "도발만" 을 여기로 옮김"
+우이(기억),aside_passive,제어 면역,도발,기존 cond 칸의 「도발만」 을 여기로 옮김
 디아나(왕년),aside_passive,제어 면역,넉백,
 벨라,aside_passive,제어 면역,넉백,
 티그(영웅),low,제어 면역,"넉백,기절",넉백 면역 + 기절 면역 두 줄을 합침

@@ -73,6 +73,11 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
 .rc-subhost { position: sticky; top: 8px; z-index: 25; }
 .rc-subhost.is-stuck .rc-navgroup {
     padding: 6px 10px 8px;
+    /* ⚠ 늘어난 여백(위 6 + 아래 8)을 **아래 margin 으로 한 번에** 되돌려 차지하는 높이를 그대로 둔다.
+         안 그러면 붙는 순간 묶음이 14px 커져 아래 내용이 다 밀리고, 브라우저가 스크롤을 0.2초에 걸쳐 고치는 동안
+         화면이 흔들린다 (smoke 의 심해 아티팩트 슬롯 클릭이 이 틈에 걸려 실패했다, 2026-12-06).
+         위쪽은 건드리지 않아 유리 자리 · 크기는 예전과 같다 — 아래 14px 만 내용 위에 겹친다 */
+    margin-bottom: -14px;
     background: rgba(255,255,255,.62);
     -webkit-backdrop-filter: blur(12px) saturate(1.8);
             backdrop-filter: blur(12px) saturate(1.8);
@@ -126,7 +131,7 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
     min-width: 0; max-width: 100%;
     padding: 0; border: 1px solid transparent; border-radius: 26px;
     transition: background .2s ease, box-shadow .2s ease,
-                border-color .2s ease, padding .2s ease;
+                border-color .2s ease, padding .2s ease, margin .2s ease;
 }
 /* ⚠ 폭이 줄어드는 사슬은 여기로 이어진다. `.rc-navgroup` 이 세로가 되면서
      가로 제한을 이 줄이 맡는다 — `min-width: 0` 이 빠지면 트레이가 밖으로 삐져나간다. */

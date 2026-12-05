@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>벨라 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="벨라(활발 · 탱커 · 전열) — 티어 메타픽 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 7+. 저학년 버프로 모든 아군의 체급을 끌어 올리는 0티어 탱포터입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vela.html">
+    <meta property="og:title" content="벨라 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="벨라(활발 · 탱커 · 전열) — 티어 메타픽 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 7+. 저학년 버프로 모든 아군의 체급을 끌어 올리는 0티어 탱포터입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EB%B2%A8%EB%9D%BC.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vela.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="벨라">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>벨라</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EB%B2%A8%EB%9D%BC.webp" alt="벨라" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">꺼지지 않는 존재</div>
+                <h2 class="ap-name">벨라</h2>
+                <div class="ap-meta">활발 · 탱커 · 전열 · ★3 · 마법 · 엘다인 몽환살이</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타픽">티어 메타픽</span><span class="ap-chip is-role">탱포터</span><span class="ap-chip is-role">파티 피해량 버프</span><span class="ap-chip is-role">파티 공격력 버프</span><span class="ap-chip is-role">파티 공속 버프</span><span class="ap-chip is-role">도발</span><span class="ap-chip is-role">메인탱</span></div>
+                <a class="ap-cta" href="index.html#%EB%B2%A8%EB%9D%BC">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 파티 공격력 증가 버프 계수 UP, 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 7+">Lv. 7+</span><span class="ap-grade-t">상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 · 강화 시 회복 계수 UP, 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box"><div class="ap-box-h">고학년 운용 <span class="ap-chip is-pill">봉인</span></div><p>고학년은 자기 생존과 적 도발을 통한 제어에 중점이 있으며, 강력한 저학년 버프를 최대한 유지하는 것이 핵심이므로 고학년은 사용하지 않습니다.</p></div>
+            <div class="ap-box"><div class="ap-box-h">어사이드 <span class="ap-chip is-pill">권장</span></div><p>저학년으로 부여하는 &#x27;존속&#x27;버프에 피해량 증가와 공격 속도 증가가 추가되어 버퍼로서의 성능이 극대화됩니다.</p></div>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>저학년 버프로 모든 아군의 체급을 끌어 올리는 0티어 탱포터입니다.</p><p>고학년에 도발, 아군 회복이 달려 있어서 침략 공략 시 유용하나, 보스전에서는 버프 회전율을 떨어트리는 관계로 봉인합니다.</p><p>26년 8월 패치로 어사이드 ★2 효과가 스킬 피해량 상승에서 모든 피해량 상승으로 변경, 평타덱에서도 버프 낭비가 없도록 상향되었습니다.</p><p>전술했듯이 고학년은 사용처가 한정적이므로 저학년을 우선 강화하길 권장합니다.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">추천 콘텐츠</h3><ul class="ap-recs">
+            <li><a href="recommend.html#newbie/dream_echo">뉴비 선택 가이드 › 몽환의 메아리 선택권</a><p>아군에게 다양한 버프를 제공하는 탱포터입니다. 자체 탱킹 성능은 다소 부족한 편이지만 유틸이 뛰어나 자주 쓰입니다. 없다면 1순위로 받아줍시다.</p></li>
+            <li><a href="recommend.html#reroll/reroll_tank">리세마라 › 탱커</a><p>파티 대상으로 강력한 버프를 부여하는 탱포터입니다. 좋은 사도인 것은 맞으나 배포가 자주 있는 편이고, 돌파 의존도가 높아서 리세에서 1순위로 챙길 필요는 없습니다.</p></li>
+            <li><a href="recommend.html#content/invasion">콘텐츠별 추천 사도 › 침략</a><p>아군에게 다양한 버프를 제공하는 탱포터입니다. 자체 탱킹 성능은 다소 부족한 편이지만 유틸이 뛰어나 자주 쓰입니다.</p></li>
+            <li><a href="recommend.html#newbie/gyoju">뉴비 선택 가이드 › 교주의 빛무리 선택권</a><p>아군에게 다양한 버프를 제공하는 탱포터입니다. 자체 탱킹 성능은 다소 부족한 편이지만 유틸이 뛰어나 자주 쓰입니다. 우로스가 있다면 2순위로 선택하세요.</p></li>
+        </ul></section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>경계선상의 유령</b></div><p>전방에 불꽃길을 보내 적들에게 범위 마법 피해를 입히고 도발한다. 모든 아군에게 존속을 부여하고 추가로 자신에게 영속을 부여한다. 영속 상태에서 직접 피해로 전투불능에 이를 시, 마지막으로 직접 피해를 준 적에게 변이를 건다.</p><p>영속은 웨이브 당 한 번만 부여할 수 있고, 해제할 수 없다.</p><p>도발 : 도발한 대상을 기본 공격으로 공격한다.</p><p>존속 : 물리 공격력, 마법 공격력, 최대 HP가 증가한다.</p><p>영속 : 전투불능이 되면 일정 시간 동안 모든 HP를 회복한다.</p><p>직접 피해 : 상태이상 피해, 반사 피해, 저주 피해, 분산 피해를 제외한 직접 공격에 의한 피해를 의미한다.</p><p>변이 : 사물로 변경되며 행동불가 상태가 된다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 450→750%</li><li>도발 지속시간 : 4초</li><li>존속 공격력 증가 : 20→32%</li><li>존속 최대 HP 증가 : 30%</li><li>존속 지속시간 : 7초</li><li>변이 지속시간 : 8초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>앳된 존재의 증명</b><span class="ap-cd">쿨타임 20초 · PvP 40초</span></div><p>랜턴으로 불꽃을 빼앗아 무작위 적 6명에게 마법 피해를 입히고 도발한다. 빼앗은 불꽃은 자신을 제외한 무작위 아군 6명에게 나눠 주어 매초 HP를 회복시킨다. 모든 불꽃을 나눠준 뒤, 자신의 HP를 회복한다.</p><p>도발 : 도발한 대상을 기본 공격으로 공격한다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 600→840%</li><li>도발 지속시간 : 8초</li><li>아군 지속 HP 회복 : 공격력의 180→420%</li><li>아군 회복 지속시간 : 4초</li><li>자신 HP 회복 : 감소된 HP의 40→64%</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>마법 피해 : 396→554%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>도깨비불을 휘둘러 적에게 2회 마법 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>총 마법 피해 : 120%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>직접 피해를 4회 받을 때마다, 불꽃을 바닥에 펼쳐 주위에 있는 적에게 범위 마법 피해를 입히고 자신의 HP를 회복한다.</p><p>존속 상태 시 HP 회복량이 증가하고 자신에게 존재의 보호막을 생성한다. 존재의 보호막이 유지되는 동안 받는 회복량이 증가한다.</p><p>강화 공격 실행 중에는 피격 스택이 쌓이지 않는다.</p><p>직접 피해 : 상태이상 피해, 반사 피해, 저주 피해, 분산 피해를 제외한 직접 공격에 의한 피해를 의미한다.</p><p>존속 : 물리 공격력, 마법 공격력, 최대 HP가 증가한다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 200%</li><li>존재의 보호막 : 최대 HP의 25%</li><li>존재의 보호막 지속시간 : 8초</li><li>받는 회복량 증가 : 25%</li><li>HP 회복 : 공격력의 150%</li><li>존속 시 HP 회복 : 공격력의 300%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>타오르는 벨라의 소망</b></div><p>착용자의 최대 HP, 물리 방어력, 마법 방어력, 치명타 저항, 치명 피해 저항이 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>물리 방어력 증가 : 6%</li><li>마법 방어력 증가 : 6%</li><li>치명타 저항 증가 : 6%</li><li>치명 피해 저항 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>존재란 무엇인가?</b></div><p>넉백에 면역이 된다.</p><p>고학년 스킬로 도발에 걸린 대상 수만큼 자신이 받는 피해량이 감소한다.</p><p>영속 보유 시, 모든 아군의 공격 속도와 주는 피해량을 증가시킨다.</p><p>존속 효과 발동 시, 일정 시간 동안 매초 모든 아군의 HP를 회복시키고, 받는 피해량을 감소시킨다.</p><p>넉백 : 행동불가 상태로 뒤로 밀린다.</p><p>영속 : 전투불능이 되면 모든 HP를 회복한다.</p><p>존속 : 물리 공격력, 마법 공격력, 최대 HP가 증가한다.</p>
+                <ul class="ap-stats"><li>적 1명당 받는 피해량 감소 : 6%</li><li>받는 피해량 감소 지속시간 : 6초</li><li>영속 보유 시 공격 속도 증가 : 33%</li><li>영속 보유 시 주는 피해량 증가 : 50%</li><li>존속 발동 시 지속 HP 회복 : 대상 최대 HP의 1.5%</li><li>존속 발동 시 받는 피해량 감소 : 25%</li><li>회복 및 받는 피해량 감소 지속시간 : 7초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>우린 이미 완전한 존재들</b></div><p>모든 아군이 적에게 주는 피해량을 증가시킨다.</p>
+                <ul class="ap-stats"><li>피해량 증가 : 22.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 마법 공격력, 치명타</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>존속</b></td><td>파티</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>영속</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>공격력 증가</b></td><td>파티</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>최대 HP 증가</b></td><td>파티</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>공격 속도 증가</b></td><td>파티</td><td>A2 이상</td></tr>
+            <tr><td>저학년 스킬</td><td><b>피해량 증가</b></td><td>파티</td><td>A2 이상</td></tr>
+            <tr><td>저학년 스킬</td><td><b>회복</b></td><td>파티</td><td>A2 이상</td></tr>
+            <tr><td>저학년 스킬</td><td><b>받는 피해량 감소</b></td><td>파티</td><td>A2 이상</td></tr>
+            <tr><td>고학년 스킬</td><td><b>회복</b></td><td>아군 6명</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>회복</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>받는 피해량 감소</b></td><td>자신</td><td>A2 이상</td></tr>
+            <tr><td>강화 공격</td><td><b>회복</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>강화 공격</td><td><b>보호막</b></td><td>자신</td><td>존속 버프 중</td></tr>
+            <tr><td>강화 공격</td><td><b>받는 회복량 증가</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>어사이드</td><td><b>제어 면역</b></td><td>자신</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>도발</b></td><td>범위</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>변이</b></td><td>단일</td><td>영속 발동</td></tr>
+            <tr><td>고학년 스킬</td><td><b>도발</b></td><td>적 6명</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EB%B2%A8%EB%9D%BC">스킬 가이드에서 벨라 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

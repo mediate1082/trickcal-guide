@@ -443,7 +443,9 @@ window._tmExport = async function () {
     const ROW_H  = CARD_H + NAME_H + PAD;
     const tierHs = active.map(t => Math.max(1, Math.ceil(t.chars.length / CPR)) * ROW_H + PAD);
     const W = PAD + LABEL_W + CPR * STRIDE;
-    const H = PAD + tierHs.reduce((a, b) => a + b, 0);
+    // 맨 아래 출처 줄 — 이미지가 커뮤니티에서 돌 때 사이트 이름이 같이 가게 한다 (사람 이름은 넣지 않는다)
+    const CREDIT_H = 22;
+    const H = PAD + tierHs.reduce((a, b) => a + b, 0) + CREDIT_H;
 
     const canvas = document.createElement('canvas');
     canvas.width  = Math.round(W * SCALE);
@@ -620,6 +622,12 @@ window._tmExport = async function () {
 
         baseY += th;
     });
+
+    ctx.fillStyle = isDark ? '#8b8b92' : '#8a909c';
+    ctx.font = "600 13px 'OneMobilePop', sans-serif";
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('트릭컬 사도 가이드', W - PAD, H - CREDIT_H / 2 - 3);
 
     const a = document.createElement('a');
     a.download = '트릭컬_티어표.png';

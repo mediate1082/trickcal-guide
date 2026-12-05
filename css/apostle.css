@@ -1,0 +1,202 @@
+/* 사도별 요약 페이지 (`apostle/*.html`) — tools/export/build.py 가 CSV 에서 만든다.
+   검색 · AI 로 처음 들어온 사람이 읽는 페이지라 **JS 없이** 다 보이게 짠다 (그림은 꾸밈).
+   색은 base.css 토큰만 쓴다. 상자 문법은 상세 모달과 같다 — 낮은 바탕 위 흰 카드, 안쪽은 음각 */
+
+.ap-main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 24px 18px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: var(--text-body);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+/* 사람에게는 요약 글 대신 상세 모달을 띄운다 (js/apostle.js). 첫 화면부터 글을 숨겨 "글 → 모달" 로 바뀌는 깜빡임을 없앤다.
+   `ap-live` 는 <head> 의 인라인 스크립트가 달고, 실패하면 `apReveal` 이 뗀다 (build.py 의 LIVE_HEAD) */
+.ap-live .ap-main { visibility: hidden; }
+/* 그동안 빈 화면이 아니게 — 4G 첫 방문에서 모달까지 1.2초쯤 걸린다. 스킬 가이드의 `데이터 로딩 중...` 과 같은 자리 */
+.ap-loading { display: none; }
+.ap-live .ap-loading { display: block; margin: 0; padding: 50px 0 0; text-align: center; color: var(--text-muted); font-size: .9rem; }
+.ap-main a { color: var(--buff-text); }
+.ap-main p { margin: 0; line-height: 1.8; letter-spacing: .01em; }
+
+/* ── 머리 카드 ── */
+.ap-hero {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    background: var(--modal-card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    box-shadow: 0 4px 14px var(--shadow-soft);
+}
+.ap-portrait {
+    width: 150px; height: 150px;
+    flex: none;
+    border-radius: 14px;
+    background: var(--grid-bg);
+    border: 1px solid var(--border-soft);
+    object-fit: cover;
+}
+.ap-hero-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ap-title { font-size: .82rem; color: var(--text-body); opacity: .8; }
+.ap-name { margin: 0; font-size: 1.7rem; color: var(--text-heading); line-height: 1.2; }
+.ap-meta { font-size: .9rem; color: var(--text-body); }
+.ap-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ap-chip {
+    display: inline-flex; align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: .76rem; font-weight: 700;
+    background: var(--stat-box-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--text-body);
+    font-synthesis-weight: none;
+    white-space: nowrap;
+}
+.ap-chip.is-role { background: rgba(143, 185, 62, .13); border-color: transparent; color: #55702A; }
+[data-theme="dark"] .ap-chip.is-role { background: rgba(143, 185, 62, .2); color: #B9DD63; }
+.ap-chip.is-tier { color: #fff; border-color: transparent; background: var(--tier-default); }
+.ap-chip.is-tier[data-tier="메타픽"] { background: var(--tier-meta); }
+.ap-chip.is-tier[data-tier="성격덱"] { background: var(--tier-pers); }
+.ap-chip.is-tier[data-tier="메타 부적합"] { background: var(--tier-unfit); }
+.ap-chip.is-tier[data-tier="태생 1성"] { background: var(--tier-1star); color: #2f3b33; }
+.ap-chip.is-pill { margin-left: 8px; font-size: .72rem; padding: 2px 9px; }
+.ap-chip.is-pick { background: var(--debuff-pale); border-color: var(--debuff-soft); color: var(--debuff-text); margin-left: 6px; }
+.ap-chip.is-dim { margin-left: 6px; opacity: .8; }
+.ap-chip.is-ended { margin-left: 6px; border-style: dashed; opacity: .8; }
+
+.ap-cta {
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--accent-green);
+    color: #2D3812 !important;
+    font-weight: 800; font-size: .86rem;
+    text-decoration: none;
+    font-synthesis-weight: none;
+    transition: filter .15s;
+}
+.ap-cta:hover { filter: brightness(1.05); }
+.ap-bottom { display: flex; justify-content: center; }
+
+/* ── 절 ── */
+.ap-sec {
+    padding: 18px 20px;
+    background: var(--modal-card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.ap-h {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-heading);
+}
+.ap-h small { font-size: .78rem; color: var(--text-body); opacity: .7; margin-left: 4px; }
+.ap-note { font-size: .78rem; color: var(--text-body); opacity: .8; }
+.ap-note code, .ap-intro code { font-size: .9em; }
+
+.ap-grades { display: flex; flex-direction: column; gap: 6px; }
+.ap-grade { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ap-grade-k { font-weight: 700; color: var(--text-heading); min-width: 76px; }
+.ap-grade-v { font-weight: 800; color: var(--grade-x-text); font-synthesis-weight: none; }
+.ap-grade-v[data-g="~ Lv. 10+"] { color: var(--grade-10-text); }
+.ap-grade-v[data-g="~ Lv. 7+"]  { color: var(--grade-7p-text); }
+.ap-grade-v[data-g="~ Lv. 7-"]  { color: var(--grade-7m-text); }
+.ap-grade-t { font-size: .86rem; }
+
+/* 음각 상자 — 토큰은 COMPONENTS.md 「상자」 그대로 */
+.ap-box {
+    padding: 12px 14px;
+    background: var(--stat-box-bg);
+    box-shadow: var(--inset-shadow);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+}
+.ap-box-h { font-weight: 800; color: var(--text-heading); margin-bottom: 4px; font-synthesis-weight: none; }
+
+.ap-recs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ap-recs li { padding-left: 12px; border-left: 3px solid var(--border-soft); }
+.ap-recs a { font-weight: 700; text-decoration: none; }
+.ap-recs a:hover { text-decoration: underline; }
+.ap-recs p { font-size: .88rem; margin-top: 2px; }
+
+/* ── 스킬 ── */
+.ap-skill {
+    padding: 12px 14px;
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--skill-high);
+    border-radius: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+}
+.ap-skill.is-aside { border-left-color: var(--aside-accent); }
+.ap-skill-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ap-skill-h b { color: var(--text-heading); font-size: 1rem; }
+.ap-kind { font-size: .76rem; font-weight: 800; color: var(--text-body); opacity: .75; font-synthesis-weight: none; }
+.ap-cd { font-size: .78rem; color: var(--text-body); opacity: .75; }
+.ap-stats {
+    margin: 2px 0 0; padding: 8px 12px 8px 28px;
+    background: var(--stat-box-bg);
+    box-shadow: var(--inset-shadow);
+    border-radius: 10px;
+    font-size: .88rem; line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+}
+.ap-pvp { font-size: .74rem; font-weight: 800; color: var(--skill-pvp); margin-top: 4px; font-synthesis-weight: none; }
+.ap-global { font-size: .86rem; color: var(--aside-accent-strong); }
+[data-theme="dark"] .ap-global { color: var(--aside-accent-border); }
+.ap-aside-skill { padding-top: 6px; border-top: 1px dashed var(--border-soft); display: flex; flex-direction: column; gap: 4px; }
+
+/* ── 부가 효과 표 ── */
+.ap-table-wrap { overflow-x: auto; }
+.ap-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.ap-table th, .ap-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+.ap-table th { font-size: .76rem; color: var(--text-body); opacity: .75; font-weight: 700; }
+.ap-table td:first-child { white-space: nowrap; color: var(--text-body); opacity: .85; }
+.ap-table.is-buff td b { color: var(--buff-text); }
+.ap-table.is-debuff td b { color: var(--debuff-text); }
+
+/* ── 사도 목록 ── */
+.ap-intro { text-align: center; font-size: .9rem; }
+.ap-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 8px;
+}
+.ap-list a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    text-decoration: none;
+    color: var(--text-heading);
+    transition: background .15s;
+}
+.ap-list a:hover { background: var(--accent-soft); }
+.ap-list img { width: 40px; height: 40px; border-radius: 10px; background: var(--grid-bg); flex: none; }
+.ap-list span { display: flex; flex-direction: column; min-width: 0; }
+.ap-list small { font-size: .72rem; color: var(--text-body); opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 560px) {
+    .ap-main { padding: 16px 12px 32px; gap: 14px; }
+    .ap-hero { flex-direction: column; align-items: flex-start; padding: 16px; }
+    .ap-portrait { width: 112px; height: 112px; }
+    .ap-sec { padding: 14px 14px; }
+    .ap-cta { align-self: stretch; text-align: center; }
+    /* 네 칸 표는 폰에서 대상 칸이 한 글자씩 접혔다 — 줄마다 효과 이름을 위에, 나머지를 아래 한 줄로 쌓는다 */
+    .ap-table thead { display: none; }
+    .ap-table tr { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 8px 2px; border-bottom: 1px solid var(--border-soft); }
+    .ap-table td { border: 0; padding: 0; font-size: .8rem; }
+    .ap-table td:nth-child(2) { order: -1; width: 100%; font-size: .9rem; }
+    .ap-table td:nth-child(3)::before { content: '대상 '; opacity: .6; }
+    .ap-table td:nth-child(4)::before { content: '조건 '; opacity: .6; }
+    .ap-table td.is-empty { display: none; }
+}

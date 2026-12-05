@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>에슈르(마도) 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="에슈르(마도)(활발 · 딜러 · 중열) — 티어 성격덱 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 스스로 받는 피해량 증가 디버프를 걸 수 있는 마법 피해 평타 딜러입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ashur-magi.html">
+    <meta property="og:title" content="에슈르(마도) — 트릭컬 사도 가이드">
+    <meta property="og:description" content="에슈르(마도)(활발 · 딜러 · 중열) — 티어 성격덱 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 스스로 받는 피해량 증가 디버프를 걸 수 있는 마법 피해 평타 딜러입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EC%97%90%EC%8A%88%EB%A5%B4%28%EB%A7%88%EB%8F%84%29.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ashur-magi.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="에슈르(마도)">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>에슈르(마도)</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EC%97%90%EC%8A%88%EB%A5%B4%28%EB%A7%88%EB%8F%84%29.webp" alt="에슈르(마도)" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">언젠가 궁극의 대마법사</div>
+                <h2 class="ap-name">에슈르(마도)</h2>
+                <div class="ap-meta">활발 · 딜러 · 중열 · ★3 · 마법</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="성격덱">티어 성격덱</span><span class="ap-chip is-role">딜러</span><span class="ap-chip is-role">평타 딜러</span></div>
+                <a class="ap-cta" href="index.html#%EC%97%90%EC%8A%88%EB%A5%B4%28%EB%A7%88%EB%8F%84%29">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 공격 속도 증가 버프 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box"><div class="ap-box-h">고학년 운용 <span class="ap-chip is-pill">사용</span></div><p>공격 속도 증가 버프가 붙어있기 때문에 웬만하면 사용합니다.</p></div>
+            <div class="ap-box"><div class="ap-box-h">어사이드 <span class="ap-chip is-pill">권장</span></div><p>마법 피해량 증가 버프가 붙어 있기 때문에 어사이드 ★2 이상인 경우 피해 기댓값이 크게 상승합니다.</p></div>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>스스로 받는 피해량 증가 디버프를 걸 수 있는 마법 피해 평타 딜러입니다.</p><p>같은 중열 마법 딜러인 에르핀(왕도)에 비해 크게 피해가 특출나진 않지만, 스킬 피해 위주인 에르핀과 달리 평타 위주의 딜러라서 평타덱에서 채용해봄직합니다.</p><p>피해량 강화를 위해 두 스킬 모두 최대한 강화해 주세요.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">추천 콘텐츠</h3><ul class="ap-recs">
+            <li><a href="recommend.html#content/invasion">콘텐츠별 추천 사도 › 침략</a><p>분신을 소환하여 평타를 강화하는 컨셉의 평타 딜러입니다. 단 모모와 달리 분신은 자체적인 체력이 없고 어그로가 끌리지 않아 단순 이펙트에 가깝습니다. SP 주유에 역시너지를 받아 실비아와의 조합이 까다로워서 상위권에서 잘 쓰진 않지만, 초반 침략 돌파용으로 활용하기에는 좋습니다.</p></li>
+            <li><a href="recommend.html#newbie/clone">뉴비 선택 가이드 › 클론 팩토리</a><p>높은 피해량을 가지고 있는 평타 중심의 딜러입니다. 단 에르핀(왕도)에 밀리며 스킬과 SP 주유 위주의 덱에서는 역시너지가 활용이 어렵습니다.</p></li>
+        </ul></section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>빵타지아</b></div><p>지정된 사거리 내에서 가운데에 있는 적에게 화려한 마도술을 사용해 주변 적들에게 받는 피해량을 증가시키고, 4회 범위 마법 피해를 입힌다.</p><p>자신은 마력 증폭 상태가 된다. 마력 증폭 상태는 해제할 수 없다.</p><p>마력 증폭 : 일반 공격이 변경된다.</p>
+                <ul class="ap-stats"><li>받는 피해량 증가 : 30%</li><li>받는 피해량 증가 지속시간 : 8초</li><li>총 마법 피해 : 880→1840%</li><li>마력 증폭 지속시간 : 15초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>마도학자의 길</b><span class="ap-cd">쿨타임 30초</span></div><p>일반 공격을 함께 발사하는 거울 형상을 소환한다.</p><p>거울 형상은 일반 공격을 12회 발사하거나, 웨이브 종료 시 사라진다.</p><p>거울 형상이 소환된 동안 연구 집중 상태가 된다.</p><p>연구 집중 상태는 해제할 수 없다.</p><p>연구 집중 : 공격 속도가 증가하고 받는 스킬 피해량이 감소한다.</p>
+                <ul class="ap-stats"><li>공격 속도 증가 : 55→115%</li><li>받는 스킬 피해량 감소 : 30%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>주문을 날려 적에게 마법 피해를 입힌다.</p><p>마력 증폭 상태 시, 강력한 주문을 날려 적들에게 범위 마법 피해를 입힌다.</p><p>마력 증폭 : 일반 공격이 변경된다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 125%</li><li>마력 증폭 마법 피해 : 150%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>세 번째 공격마다 공격력이 가장 높은 적에게 마력 레이저를 발사해 마법 피해를 입힌다.</p><p>마력 증폭 상태 시, 마법 빵 2개를 추가로 발사한다.</p><p>마력 증폭 : 일반 공격이 변경된다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 250%</li><li>마력 증폭 마법 빵 총 마법 피해 : 500%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>마법의 빵 비밀 공식</b></div><p>착용자의 최대 HP, 마법 공격력, 치명타, 치명 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>마법 공격력 증가 : 6%</li><li>치명타 증가 : 6%</li><li>치명 피해 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>노력의 결실</b></div><p>고학년 스킬로 소환하는 거울 형상이 2개로 증가한다.</p><p>연구 집중 상태에 마법 공격력 증가 효과와 눈가림, 도발 면역 효과가 추가된다.</p><p>연구 집중 : 공격 속도가 증가하고 받는 스킬 피해량이 감소한다.</p><p>눈가림 : 일반 공격이 빗나간다.</p><p>도발 : 도발한 대상을 기본 공격으로 공격한다.</p>
+                <ul class="ap-stats"><li>마법 공격력 증가 : 20%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>자부심 빵빵</b></div><p>모든 아군이 적에게 주는 피해량이 증가한다. 모든 아군이 적에게 받는 피해량이 감소한다.</p>
+                <ul class="ap-stats"><li>피해량 증가 : 15%</li><li>받는 피해량 감소 : 7.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 마법 공격력, 치명타</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>마력 증폭</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>연구 집중</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>마법 공격력 증가</b></td><td>자신</td><td>A2 이상+연구 집중 중</td></tr>
+            <tr><td>고학년 스킬</td><td><b>제어 면역</b></td><td>자신</td><td>A2 이상+연구 집중 중</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>받는 피해량 증가</b></td><td>범위</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EC%97%90%EC%8A%88%EB%A5%B4%28%EB%A7%88%EB%8F%84%29">스킬 가이드에서 에슈르(마도) 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>아사나 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="아사나(우울 · 탱커 · 전열) — 티어 성격덱 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 최대 HP 버프와 자힐, 광역 기절, 고학년 쿨다운 증가 디버프를 가진 줘팸터용 탱커입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/asana.html">
+    <meta property="og:title" content="아사나 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="아사나(우울 · 탱커 · 전열) — 티어 성격덱 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 최대 HP 버프와 자힐, 광역 기절, 고학년 쿨다운 증가 디버프를 가진 줘팸터용 탱커입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EC%95%84%EC%82%AC%EB%82%98.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/asana.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="아사나">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>아사나</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EC%95%84%EC%82%AC%EB%82%98.webp" alt="아사나" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">유연한 요가 연구가</div>
+                <h2 class="ap-name">아사나</h2>
+                <div class="ap-meta">우울 · 탱커 · 전열 · ★3 · 물리</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="성격덱">티어 성격덱</span><span class="ap-chip is-role">메인탱</span><span class="ap-chip is-role">SP 감소</span><span class="ap-chip is-role">고학년 쿨다운 증가</span><span class="ap-chip is-role">스킬 피해량 버프</span></div>
+                <a class="ap-cta" href="index.html#%EC%95%84%EC%82%AC%EB%82%98">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 회복 계수 UP, 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box"><div class="ap-box-h">고학년 운용 <span class="ap-chip is-pill">봉인</span></div><p>쿨다운이 길고 저학년 스킬에 아군 버프 기능이 대부분 붙어 있기 때문에 거의 사용하지 않습니다.</p></div>
+            <div class="ap-box"><div class="ap-box-h">어사이드 <span class="ap-chip is-pill">필수</span></div><p>어사이드 ★2 발현 시 아군의 최대 HP을 강화 시켜 생존력에 기여할 뿐 아니라, 저학년에 맞은 적만큼 SP를 수급하여 대충돌 2.0, 침략 등 다수전에서 큰 활약을 할 수 있습니다.</p></div>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>최대 HP 버프와 자힐, 광역 기절, 고학년 쿨다운 증가 디버프를 가진 줘팸터용 탱커입니다.</p><p>3주년 시점에서는 메타가 에르핀으로 거의 고정되면서 잘 쓰지는 않습니다.</p><p>줘팸터에선 딜링 기대치도 높은 만큼 두 스킬 모두 강화하되 힐 계수가 올라가는 고학년을 우선 강화해 주세요.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>마력 분출</b></div><p>자신에게 보호막을 생성하고 전방으로 마력을 발사해 충돌한 적에게 물리 피해를 입힌다.</p><p>세 번째 발사마다 효과가 강화되어 충돌한 적에게 더 큰 피해를 입히고, 기절을 건다.</p><p>기절 : 행동불가 상태가 된다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 375→675%</li><li>보호막 : 최대 HP의 35%</li><li>보호막 지속시간 : 5초</li><li>강화 시 물리 피해 : 1080→2040%</li><li>기절 지속시간 : 5초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>명상 시간</b><span class="ap-cd">쿨타임 40초 · PvP 35초</span></div><p>명상에 잠겨 주변 적들에게 6회 범위 물리 피해를 입힌다.</p><p>마지막 타격에 더 큰 피해를 입히며, SP를 감소시키고 현재 고학년 스킬 재사용 대기시간을 즉시 증가시킨다.</p><p>명상하는 동안 주변 아군의 HP를 5회 회복시킨다.</p><p>고학년 스킬 사용 중에는 자신의 받는 피해량이 감소한다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 900→1800%</li><li>마지막 타격 물리 피해 : 375→675%</li><li>SP 감소량 : 200</li><li>고학년 스킬 재사용 대기시간 즉시 증가 : 5초</li><li>총 HP 회복 : 대상 최대 HP의 50→80%</li><li>받는 피해량 감소 : 50%</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>물리 피해 : 595→1190%</li><li>마지막 타격 물리 피해 : 248→446%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>명상용 진자를 휘둘러 적에게 2회 물리 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>총 물리 피해 : 150%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>직접 피해를 8회 받을 때마다 정신을 집중한다. 자신의 현재 HP 비율이 50% 이상이라면, 에너지파를 발사해 충돌한 적에게 물리 피해를 입힌다. 50% 미만이라면, HP를 회복한다.</p><p>강화 공격 실행 중에는 피격 스택이 쌓이지 않는다.</p><p>직접 피해 : 상태이상 피해, 반사 피해, 저주 피해, 분산 피해를 제외한 직접 공격에 의한 피해를 의미한다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 225%</li><li>HP 회복 : 최대 HP의 15%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>불가능은 없다</b></div><p>착용자의 최대 HP, 물리 방어력, 마법 방어력, 치명타 저항, 치명 피해 저항이 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>물리 방어력 증가 : 6%</li><li>마법 방어력 증가 : 6%</li><li>치명타 저항 증가 : 6%</li><li>치명 피해 저항 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>건강한 몸에 건강한 정신</b></div><p>저학년 스킬 사용 시 최대 4번, 적중한 적마다 자신의 SP를 회복한다.</p><p>저학년 스킬의 마력을 후방으로도 발사하며 마력 주변 아군에게 매초 스킬 피해량과 최대 HP를 증가시킨다.</p>
+                <ul class="ap-stats"><li>SP 회복량 : 75</li><li>스킬 피해량 증가 : 100%</li><li>스킬 피해량 증가 지속시간 : 8초</li><li>기본 최대 HP 증가 : 50%</li><li>기본 최대 HP 증가 지속시간 : 12초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>24시간 밀착 감시</b></div><p>전열 아군이 적에게 주는 피해량을 증가시키고, 전열 아군이 적에게 받는 피해량을 감소시킨다.</p>
+                <ul class="ap-stats"><li>피해량 증가 : 19.5%</li><li>받는 피해량 감소 : 9.75%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 치명타, 치명타 저항</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>보호막</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>SP 회복</b></td><td>자신</td><td>A2 이상</td></tr>
+            <tr><td>저학년 스킬</td><td><b>스킬 피해량 증가</b></td><td>주변</td><td>A2 이상</td></tr>
+            <tr><td>저학년 스킬</td><td><b>최대 HP 증가</b></td><td>주변</td><td>A2 이상</td></tr>
+            <tr><td>고학년 스킬</td><td><b>회복</b></td><td>주변</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>받는 피해량 감소</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>강화 공격</td><td><b>회복</b></td><td>자신</td><td>HP 50% 미만</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>기절</b></td><td>단일</td><td>3번째 사용마다</td></tr>
+            <tr><td>고학년 스킬</td><td><b>SP 감소</b></td><td>범위</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>고학년 쿨타임 증가</b></td><td>범위</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EC%95%84%EC%82%AC%EB%82%98">스킬 가이드에서 아사나 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

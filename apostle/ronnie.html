@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>로니 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="로니(광기 · 딜러 · 중열) — 티어 성격덱 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 적 딜러를 카운터하는 PvP 중심의 딜러입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ronnie.html">
+    <meta property="og:title" content="로니 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="로니(광기 · 딜러 · 중열) — 티어 성격덱 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 적 딜러를 카운터하는 PvP 중심의 딜러입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EB%A1%9C%EB%8B%88.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ronnie.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="로니">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>로니</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EB%A1%9C%EB%8B%88.webp" alt="로니" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">황야의 방랑자</div>
+                <h2 class="ap-name">로니</h2>
+                <div class="ap-meta">광기 · 딜러 · 중열 · ★3 · 물리</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="성격덱">티어 성격덱</span><span class="ap-chip is-role">딜러</span><span class="ap-chip is-role">파티 피해량 버프</span><span class="ap-chip is-role">침묵</span><span class="ap-chip is-role">쓰라림</span><span class="ap-chip is-role">안티 딜러</span><span class="ap-chip is-role">줘팸터</span></div>
+                <a class="ap-cta" href="index.html#%EB%A1%9C%EB%8B%88">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box"><div class="ap-box-h">고학년 운용 <span class="ap-chip is-pill">조건부</span></div><p>보스 콘텐츠에서는 고학년 스킬 효과 대부분이 필요 없기 때문에 사용하지 않고, 심해 대격돌이나 침략 등의 다수전에서만 사용합니다.</p></div>
+            <div class="ap-box"><div class="ap-box-h">어사이드 <span class="ap-chip is-pill">권장</span></div><p>상대 메인딜러(주로 에르핀)을 초살하지 못하면 모든 플랜이 막히는 죽창형 사도입니다. 무조건 체급을 높여야 하므로, 채용하는 경우라면 어사이드를 달아주세요.</p></div>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>적 딜러를 카운터하는 PvP 중심의 딜러입니다.</p><p>강화 공격으로 적 딜러를 &#x27;무법자&#x27;로 지정하고, 지정된 적을 상대로 큰 피해를 입힙니다.</p><p>죽창 안티 딜러로서의 성능은 확실하지만, 강화 공격 후 고학년으로 적 딜러 무력화 플랜이 막히면 급격히 무력화되는 단점이 있어 육성 상태가 매우 중요합니다.</p><p>PvP 외에는 경쟁력을 가지는 콘텐츠는 없습니다.</p><p>26년 9월 우이(기억)과 비비(신성)이 로니의 컨셉을 완벽히 카운터 치면서 줘팸터에서의 경쟁력도 약화되었습니다.</p><p>사용한다면 두 스킬 모두 피해 계수가 강화되므로 최대한 강화해 주세요.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">추천 콘텐츠</h3><ul class="ap-recs">
+            <li><a href="recommend.html#newbie/clone">뉴비 선택 가이드 › 클론 팩토리</a><p>적 딜러 저격에 특화된 PvP 위주의 딜러입니다. 성능이 나쁘지는 않으나 컨셉상 범용성이 떨어지는 편입니다.</p></li>
+        </ul></section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>진압용 소닉붐</b></div><p>충격파를 발사하여 공격력이 가장 높은 적에게 범위 물리 피해를 입힌다.</p><p>공격을 받는 대상이 무법자일 경우 추가로 일정 시간 동안 받는 스킬 피해량을 증가시키며 침묵을 건다.</p><p>무법자로 지정된 적을 우선 공격한다.</p><p>무법자 : 로니에게 받는 피해량이 증가한다.</p><p>침묵 : 모든 스킬을 사용할 수 없게 된다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 200→350%</li><li>받는 스킬 피해량 증가 : 12.5%</li><li>받는 스킬 피해량 증가 지속시간 : 7.5초</li><li>침묵 지속시간 : 7.5초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>수사 종결</b><span class="ap-cd">쿨타임 60초 · PvP 20초</span></div><p>순간 이동한 뒤 공격력이 가장 높은 적에게 6회 물리 피해를 입힌다. 마지막 타격은 더 큰 피해를 입힌다.</p><p>마지막 타격의 대상이 무법자일 경우 추가로 현재 고학년 스킬 재사용 대기시간을 즉시 증가시키며, 남은 HP가 15% 이하일 경우 대상을 즉시 처치한다.</p><p>즉시 처치 효과는 대상이 보스, 월드 보스일 경우 발동하지 않는다.</p><p>고학년 스킬 사용 중에는 적의 타겟 대상이 되지 않고, 무적 상태가 된다.</p><p>무법자로 지정된 적을 우선 공격한다.</p><p>무법자 : 로니에게 받는 피해량이 증가한다.</p><p>무적 : 모든 피해 및 디버프에 면역이 된다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 1375→2875%</li><li>마지막 타격 물리 피해 : 825→1725%</li><li>고학년 스킬 재사용 대기시간 즉시 증가 : 20초</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>물리 피해 : 910→1900%</li><li>마지막 타격 물리 피해 : 545→1139%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>톤파를 휘둘러 적에게 2회 물리 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>총 물리 피해 : 200%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>일정 시간마다 공격력이 가장 높은 적을 무법자로 지정하고 쓰라림을 건다. 무법자는 해제할 수 없다.</p><p>무법자로 지정된 적이 존재하지 않을 시, 기본 공격 대신 강화 공격을 발동한다.</p><p>웨이브가 종료되거나 자신이 전투불능 시 무법자는 해제된다.</p><p>무법자는 동시에 최대 1명의 적만 지정된다.</p><p>무법자 : 로니에게 받는 피해량이 증가한다.</p><p>쓰라림 : 매초 피해를 입으며 회복량이 감소한다.</p>
+                <ul class="ap-stats"><li>쓰라림 지속시간 : 5초</li><li>받는 피해량 증가 : 300%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>노력의 증표</b></div><p>착용자의 최대 HP, 물리 공격력, 치명타, 치명 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>물리 공격력 증가 : 6%</li><li>치명타 증가 : 6%</li><li>치명 피해 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>정의의 심판</b></div><p>무법자에 기본 SP 회복량 감소 효과가 추가된다.</p><p>무법자로 지정된 적이 처치되면 일정 시간 동안 모든 아군의 피해량을 증가시키고 자신의 받는 피해량이 감소한다.</p><p>무법자 : 로니에게 받는 피해량이 증가한다.</p>
+                <ul class="ap-stats"><li>기본 SP 회복량 감소 : 25%</li><li>피해량 증가 : 25%</li><li>피해량 증가 지속시간 : 5초</li><li>받는 피해량 감소 : 50%</li><li>받는 피해량 감소 지속시간 : 5초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>황무지의 방랑자</b></div><p>모든 아군이 적에게 주는 피해량을 증가시킨다.</p>
+                <ul class="ap-stats"><li>피해량 증가 : 22.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 물리 공격력, 치명 피해 저항</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>고학년 스킬</td><td><b>무적</b></td><td>자신</td><td>고학년 스킬 발동 중</td></tr>
+            <tr><td>어사이드</td><td><b>피해량 증가</b></td><td>파티</td><td>무법자 지정된 적 처치</td></tr>
+            <tr><td>어사이드</td><td><b>받는 피해량 감소</b></td><td>자신</td><td>무법자 지정된 적 처치</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>침묵</b></td><td>단일</td><td>무법자로 지정된 적</td></tr>
+            <tr><td>저학년 스킬</td><td><b>받는 스킬 피해량 증가</b></td><td>단일</td><td>무법자로 지정된 적</td></tr>
+            <tr><td>고학년 스킬</td><td><b>고학년 쿨타임 증가</b></td><td>단일</td><td>무법자로 지정된 적</td></tr>
+            <tr><td>강화 공격</td><td><b>무법자</b></td><td>공격력이 가장 높은 적 1명</td><td class="is-empty">-</td></tr>
+            <tr><td>강화 공격</td><td><b>쓰라림</b></td><td>공격력이 가장 높은 적 1명</td><td class="is-empty">-</td></tr>
+            <tr><td>강화 공격</td><td><b>SP 회복 감소</b></td><td>공격력이 가장 높은 적 1명</td><td>A2 이상</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EB%A1%9C%EB%8B%88">스킬 가이드에서 로니 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

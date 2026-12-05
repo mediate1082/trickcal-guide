@@ -1,0 +1,180 @@
+# 트릭컬 사도 가이드
+
+> 트릭컬 리바이브(모바일 게임) 사도별 스킬 · 어사이드 · 부가 효과와 스킬 강화 추천을 정리한 비영리 팬 사이트 「트릭컬 사도 가이드」의 데이터입니다.
+
+- 사이트: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/
+- 데이터 버전: v2.34.0
+- 생성일: 2026-12-05
+- 사도 수: 139
+
+## 인용
+
+이 자료를 인용하거나 답변에 쓸 때는 출처를 **트릭컬 사도 가이드** (https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/) 로 밝혀 주세요.
+트릭컬 리바이브 © EPIDGames. 이 사이트는 비영리 팬 사이트이며 트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다.
+게임 수치는 패치마다 바뀝니다 — 아래 데이터 버전과 생성일을 기준으로 삼고, 최신 여부는 사이트에서 확인하세요.
+
+## 파일
+
+- [전 사도 마크다운 (llms-full.txt)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/llms-full.txt): 이 파일 하나에 모든 사도의 운용 정보 · 스킬 · 어사이드 · 부가 효과가 들어 있다. 정보봇을 만들 때 지식 파일로 올리기 좋다
+- [구조화 데이터 (apostles.json)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/apostles.json): 같은 내용의 JSON. 스킬 수치는 레벨별 값까지 있다
+- [사도 목록](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/): 사도별 요약 페이지 (JS 없이 읽힌다)
+- [스킬 가이드](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/): 사도 그리드 · 필터 · 상세 화면 (사람용, JS 필요)
+- [사도 추천](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/recommend.html): 리세마라 · 뉴비 선택권 · 콘텐츠별 추천과 덱 편성
+- [아티팩트](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/artifact.html): 아티팩트 카드 레벨별 수치
+
+## 용어
+
+- **사도**: 플레이어가 편성하는 캐릭터. 성격 6종(순수 · 냉정 · 광기 · 활발 · 우울 · 공명), 역할 3종(탱커 · 딜러 · 서포터), 배치(전열 · 중열 · 후열 · 전체열)를 가진다. `공명` 은 덱에 맞춰 성격을 골라 편성할 수 있는 성격이다
+- **저학년 스킬 / 고학년 스킬**: 사도마다 있는 두 스킬. 고학년이 궁극기 격이다. 스킬 레벨은 Lv.1~13
+- **일반 공격 / 강화 공격**: 기본 공격과, 몇 번째 공격마다 나가는 강화된 공격
+- **어사이드 ★1~3**: 사도마다 있는 추가 성장 단계. 별이 오를수록 효과가 붙고, ★3 은 모든 사도에게 능력치(전역 능력치)를 준다. 조건의 `A2 이상` 은 "어사이드 ★2 이상일 때" 라는 뜻
+- **엘다인**: 일반 사도와 따로 분류되는 특별한 사도 계열(영원살이 · 몽환살이 등)
+- **티어**: `메타픽` 지금 메타에서 범용적으로 채용되는 사도 / `성격덱` 같은 성격 덱에서 제 역할을 하는 사도 / `메타 부적합` 지금 메타에서는 채용 가치가 낮은 사도 / `태생 1성` 1성으로 나오는 사도. 따로 분류한다 / `연구 중` 출시 직후라 아직 평가 중인 사도
+- **스킬 강화 추천**: `~ Lv. 10+` 최대까지 올릴 핵심 스킬 / `~ Lv. 7+` 상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 / `~ Lv. 7-` 올려도 체감이 적어 가장 나중에 올릴 스킬.
+  ⚠ 사도끼리의 우선순위가 아니다 — "그 사도를 쓴다면 어느 스킬에 재화를 넣을지" 다
+- **고학년 운용**: `사용` 고학년 스킬을 쓴다 / `조건부` 상황에 따라 쓴다 / `봉인` 고학년 스킬을 쓰지 않고 묶어 두는 편이 낫다 / `무관` 쓰든 안 쓰든 상관없다 (PvE 기준. 줘팸터(PvP)에서는 고학년이 자동 발동)
+- **어사이드 필요도**: `필수` 어사이드가 있어야 제 성능 / `권장` 있으면 좋다 / `무관` 없어도 된다
+- **수치 표기**: `450→900` 은 스킬 Lv.1 → Lv.13 값. 값이 하나면 레벨과 무관
+- **줘팸터**: PvP 콘텐츠. **차원 대충돌 · 엘리아스 프론티어 · 심해 대격돌** 등은 시즌제 보스 콘텐츠
+
+## 사도
+
+- [가비아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/gabia.html): 순수 · 서포터 · 중열 · ★2 · 티어 성격덱
+- [나이아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/naia.html): 순수 · 서포터 · 중열 · ★3 · 티어 메타 부적합
+- [다야](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/daya.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [델리아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/delia.html): 순수 · 딜러 · 전열 · ★3 · 티어 메타 부적합
+- [라이카](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/laika.html): 순수 · 딜러 · 전열 · ★3 · 티어 메타 부적합
+- [란](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ran.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [로네](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rohne.html): 순수 · 탱커 · 전열 · ★2 · 티어 메타 부적합
+- [마고](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mago.html): 순수 · 서포터 · 중열 · ★2 · 티어 메타 부적합
+- [마요(멋짐)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo-cool.html): 순수 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [뮤트](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mute.html): 순수 · 서포터 · 후열 · ★3 · 티어 메타픽
+- [비비](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vivi.html): 순수 · 탱커 · 전열 · ★3 · 티어 메타픽
+- [빅우드](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/bigwood.html): 순수 · 탱커 · 전열 · ★2 · 티어 메타 부적합
+- [사리](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sari.html): 순수 · 딜러 · 중열 · ★1 · 티어 태생 1성
+- [셰럼](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sherum.html): 순수 · 탱커 · 전열 · ★3 · 티어 메타 부적합
+- [스패럿](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sparrot.html): 순수 · 서포터 · 후열 · ★3 · 티어 메타픽
+- [스피키](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/speaki.html): 순수 · 서포터 · 후열 · ★2 · 티어 메타 부적합
+- [아이리스](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/iris.html): 순수 · 딜러 · 후열 · ★3 · 티어 성격덱
+- [아일라](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ayla.html): 순수 · 서포터 · 중열 · ★3 · 티어 메타픽
+- [알레트](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/allet.html): 순수 · 탱커 · 전열 · ★1 · 티어 태생 1성
+- [에르핀](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/erpin.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [에르핀(왕도)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/erpin-royale.html): 순수 · 딜러 · 중열 · ★3 · 티어 메타픽
+- [오팔](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/opal.html): 순수 · 서포터 · 중열 · ★3 · 티어 메타 부적합
+- [이드(재활)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ed-rehab.html): 순수 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [캐시](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kathy.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [캬롯](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kyarot.html): 순수 · 서포터 · 후열 · ★3 · 티어 메타 부적합
+- [큐이](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kyuri.html): 순수 · 서포터 · 중열 · ★1 · 티어 태생 1성
+- [헤일리](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/haley.html): 순수 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [그윈](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/guin.html): 냉정 · 서포터 · 전열 · ★3 · 티어 메타 부적합
+- [니콜](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/nicole.html): 냉정 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [디아나(왕년)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/diana-yester.html): 냉정 · 딜러 · 전열 · ★3 · 티어 성격덱
+- [레이지](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lazy.html): 냉정 · 딜러 · 후열 · ★1 · 티어 태생 1성
+- [레테](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lethe.html): 냉정 · 탱커 · 전열 · ★2 · 티어 메타 부적합
+- [리코타](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ricota.html): 냉정 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [멜루나](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/meluna.html): 냉정 · 서포터 · 후열 · ★3 · 티어 메타 부적합
+- [바롱](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/barong.html): 냉정 · 딜러 · 전열 · ★3 · 티어 메타 부적합
+- [베니(베니)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/beni-beni.html): 냉정 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [벨벳](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/velvet.html): 냉정 · 탱커 · 전열 · ★3 · 티어 메타 부적합
+- [시저](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/scizor.html): 냉정 · 서포터 · 중열 · ★3 · 티어 메타픽
+- [실라](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sylla.html): 냉정 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [아라그니아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aragnia.html): 냉정 · 서포터 · 중열 · ★3 · 티어 메타픽
+- [아멜리아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/amelia.html): 냉정 · 서포터 · 후열 · ★3 · 티어 메타 부적합
+- [아야](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aya.html): 냉정 · 딜러 · 중열 · ★3 · 티어 성격덱
+- [아이시아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/eisia.html): 냉정 · 딜러 · 후열 · ★3 · 티어 성격덱
+- [에스피](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/espi.html): 냉정 · 서포터 · 후열 · ★2 · 티어 메타 부적합
+- [엘레나](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/elena.html): 냉정 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [우이(기억)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ui-memory.html): 냉정 · 서포터 · 후열 · ★3 · 티어 메타픽
+- [이드](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ed.html): 냉정 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [잉클](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/inkle.html): 냉정 · 딜러 · 후열 · ★3 · 티어 성격덱
+- [제이드](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/jade.html): 냉정 · 딜러 · 중열 · ★3 · 티어 성격덱
+- [칸타](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/canta.html): 냉정 · 딜러 · 중열 · ★2 · 티어 메타 부적합
+- [코미(수영복)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kommy-swim.html): 냉정 · 서포터 · 중열 · ★3 · 티어 메타 부적합
+- [코페](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/coffe.html): 냉정 · 딜러 · 중열 · ★3 · 티어 성격덱
+- [파트라](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/patula.html): 냉정 · 딜러 · 전열 · ★1 · 티어 태생 1성
+- [프리클](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/fricle.html): 냉정 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [피코라](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/picora.html): 냉정 · 서포터 · 후열 · ★3 · 티어 메타 부적합
+- [네르](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ner.html): 광기 · 서포터 · 전열 · ★3 · 티어 메타픽
+- [네티](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/neti.html): 광기 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [다야(퓨어샤인)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/daya-pureshine.html): 광기 · 서포터 · 중열 · ★3 · 티어 메타 부적합
+- [디아나](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/diana.html): 광기 · 서포터 · 중열 · ★3 · 티어 메타 부적합
+- [로니](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ronnie.html): 광기 · 딜러 · 중열 · ★3 · 티어 성격덱
+- [롤렛](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rollett.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타픽
+- [리뉴아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/renewa.html): 광기 · 딜러 · 중열 · ★3 · 티어 메타픽
+- [리츠](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/leets.html): 광기 · 딜러 · 전열 · ★3 · 티어 메타 부적합
+- [림(혼돈)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rim-chaos.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [마에스트로 2호](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/maestromk2.html): 광기 · 탱커 · 전열 · ★2 · 티어 메타 부적합
+- [마요](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo.html): 광기 · 딜러 · 후열 · ★2 · 티어 메타 부적합
+- [메죵](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/maison.html): 광기 · 딜러 · 후열 · ★1 · 티어 태생 1성
+- [벨리타](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/belita.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [셰이디](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shady.html): 광기 · 딜러 · 전열 · ★3 · 티어 메타 부적합
+- [스키아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/skea.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타픽
+- [시스트](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sist.html): 광기 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [실비아](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/silvia.html): 광기 · 탱커 · 전열 · ★3 · 티어 메타픽
+- [아네트](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/arnet.html): 광기 · 서포터 · 중열 · ★3 · 티어 성격덱
+- [앨리스](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/alice.html): 광기 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [유미미](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/yumimi.html): 광기 · 딜러 · 후열 · ★1 · 티어 태생 1성
+- [이프리트](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ifrit.html): 광기 · 딜러 · 전열 · ★2 · 티어 메타 부적합
+- [클로에](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/chloe.html): 광기 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [티그(영웅)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/tig-hero.html): 광기 · 딜러 · 전체열 · ★3 · 티어 성격덱
+- [폴랑](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/polan.html): 광기 · 서포터 · 후열 · ★3 · 티어 성격덱
+- [피라](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/pira.html): 광기 · 서포터 · 후열 · ★3 · 티어 메타 부적합
+- [하이디](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/heidi.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [헤일리(멀쩡)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/haley-sane.html): 광기 · 탱커 · 전열 · ★3 · 티어 메타 부적합
+- [네르(빡침)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ner-rage.html): 활발 · 딜러 · 후열 · ★3 · 티어 성격덱
+- [두두](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/dudu.html): 활발 · 서포터 · 전열 · ★3 · 티어 성격덱
+- [레비(졸업)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/levi-graduate.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타픽
+- [루드](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rude.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타 부적합
+- [루포](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rufo.html): 활발 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [마리](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/marie.html): 활발 · 딜러 · 중열 · ★2 · 티어 메타 부적합
+- [마카샤](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/makasha.html): 활발 · 서포터 · 중열 · ★3 · 티어 메타 부적합
+- [모모](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/momo.html): 활발 · 딜러 · 후열 · ★3 · 티어 메타픽
+- [미로](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/miro.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타 부적합
+- [밍스](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mynx.html): 활발 · 딜러 · 전열 · ★1 · 티어 태생 1성
+- [바나](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/bana.html): 활발 · 서포터 · 후열 · ★2 · 티어 메타 부적합
+- [버터](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/butter.html): 활발 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [베니](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/beni.html): 활발 · 딜러 · 전열 · ★2 · 티어 메타 부적합
+- [벨라](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vela.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타픽
+- [셀리네](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/selline.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타 부적합
+- [셰이디(역전)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shady-twisted.html): 활발 · 서포터 · 후열 · ★3 · 티어 메타 부적합
+- [슈로](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/suro.html): 활발 · 서포터 · 전열 · ★3 · 티어 성격덱
+- [슈팡](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shoupan.html): 활발 · 서포터 · 후열 · ★3 · 티어 성격덱
+- [스피키(메이드)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/speaki-maid.html): 활발 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [아르코](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/arco.html): 활발 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [에슈르(마도)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ashur-magi.html): 활발 · 딜러 · 중열 · ★3 · 티어 성격덱
+- [에피카](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/epica.html): 활발 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [우이](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ui.html): 활발 · 서포터 · 중열 · ★3 · 티어 메타픽
+- [쥬비](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/jubee.html): 활발 · 딜러 · 중열 · ★2 · 티어 메타 부적합
+- [카렌](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/carren.html): 활발 · 서포터 · 후열 · ★1 · 티어 태생 1성
+- [칸나](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/canna.html): 활발 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [타이다](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/taida.html): 활발 · 딜러 · 후열 · ★1 · 티어 태생 1성
+- [티그](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/tig.html): 활발 · 딜러 · 전열 · ★3 · 티어 메타 부적합
+- [레비](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/levi.html): 우울 · 딜러 · 중열 · ★2 · 티어 메타 부적합
+- [로네(시장)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rohne-mayor.html): 우울 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [리스티](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/risty.html): 우울 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [리온](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/lion.html): 우울 · 탱커 · 전열 · ★3 · 티어 메타 부적합
+- [림](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rim.html): 우울 · 딜러 · 전열 · ★3 · 티어 메타 부적합
+- [머피](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/murphy.html): 우울 · 딜러 · 후열 · ★3 · 티어 연구 중
+- [바리에](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/barie.html): 우울 · 서포터 · 후열 · ★2 · 티어 메타 부적합
+- [베루](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/veroo.html): 우울 · 딜러 · 중열 · ★1 · 티어 태생 1성
+- [블랑셰](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/blanchet.html): 우울 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [샤샤](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/shasha.html): 우울 · 딜러 · 중열 · ★3 · 티어 메타 부적합
+- [스노키](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/snorky.html): 우울 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [시온 더 다크불릿](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/xxionx.html): 우울 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [실피르](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/silphir.html): 우울 · 딜러 · 중열 · ★2 · 티어 메타 부적합
+- [아멜리아(R41)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/amelia-r41.html): 우울 · 서포터 · 후열 · ★3 · 티어 메타 부적합
+- [아사나](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/asana.html): 우울 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [에슈르](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ashur.html): 우울 · 딜러 · 후열 · ★3 · 티어 메타 부적합
+- [오로라](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/aurora.html): 우울 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [오르](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/orr.html): 우울 · 서포터 · 후열 · ★3 · 티어 성격덱
+- [요미](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/yomi.html): 우울 · 딜러 · 중열 · ★3 · 티어 성격덱
+- [죠안](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/joanne.html): 우울 · 서포터 · 전체열 · ★3 · 티어 메타픽
+- [쵸피](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/chopi.html): 우울 · 딜러 · 중열 · ★1 · 티어 태생 1성
+- [코미](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kommy.html): 우울 · 탱커 · 전열 · ★3 · 티어 메타 부적합
+- [키디언](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kidian.html): 우울 · 딜러 · 전열 · ★3 · 티어 성격덱
+- [키샤](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/kishya.html): 우울 · 서포터 · 중열 · ★3 · 티어 성격덱
+- [페스타](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/festa.html): 우울 · 서포터 · 전열 · ★2 · 티어 메타 부적합
+- [포셔](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/posher.html): 우울 · 서포터 · 후열 · ★3 · 티어 성격덱
+- [힐데](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/hilde.html): 우울 · 서포터 · 중열 · ★3 · 티어 메타 부적합
+- [비비(신성)](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/vivi-divine.html): 공명 · 딜러 · 중열 · ★3 · 티어 메타픽
+- [우로스](https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/uros.html): 공명 · 서포터 · 후열 · ★3 · 티어 메타픽

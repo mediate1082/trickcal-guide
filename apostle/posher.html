@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>포셔 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="포셔(우울 · 서포터 · 후열) — 티어 성격덱 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 고학년에 최대 3체 변이라는 강력한 디버프를 가지고 있는 소수전 &amp; PvP용 디버퍼입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/posher.html">
+    <meta property="og:title" content="포셔 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="포셔(우울 · 서포터 · 후열) — 티어 성격덱 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 고학년에 최대 3체 변이라는 강력한 디버프를 가지고 있는 소수전 &amp; PvP용 디버퍼입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%ED%8F%AC%EC%85%94.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/posher.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="포셔">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>포셔</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%ED%8F%AC%EC%85%94.webp" alt="포셔" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">포션 제작 장인</div>
+                <h2 class="ap-name">포셔</h2>
+                <div class="ap-meta">우울 · 서포터 · 후열 · ★3 · 마법</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="성격덱">티어 성격덱</span><span class="ap-chip is-role">광역 변이</span><span class="ap-chip is-role">기절</span><span class="ap-chip is-role">어사이드 필수</span><span class="ap-chip is-role">디버퍼</span><span class="ap-chip is-role">줘팸터</span></div>
+                <a class="ap-cta" href="index.html#%ED%8F%AC%EC%85%94">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP, 회복 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 변이 상태 이상 지속시간 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box"><div class="ap-box-h">고학년 운용 <span class="ap-chip is-pill">사용</span></div><p>고학년 스킬에 달린 변이가 핵심인 사도입니다. 필수로 사용합니다.</p></div>
+            <div class="ap-box"><div class="ap-box-h">어사이드 <span class="ap-chip is-pill">필수</span></div><p>명함일 때는 변이 대상이 2명, 어사이드 ★2 발현 시 3명으로 증가하므로 어사이드 의존도가 매우 높습니다.</p></div>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>고학년에 최대 3체 변이라는 강력한 디버프를 가지고 있는 소수전 &amp; PvP용 디버퍼입니다.</p><p>줘팸터에서 특히 활약하는 사도이며, 고학년을 사용하면 50% 확률로 원하는 사도 1명을 변이를 걸어 무력화할 수 있기 때문에 특정 사도 발사대 메타에서 조커픽 카운터 역할로 기용됩니다.</p><p>변이 지속시간을 늘리는 고학년을 우선 강화하고, 서포팅 능력을 올려주는 저학년도 강화해 주세요.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">추천 콘텐츠</h3><ul class="ap-recs">
+            <li><a href="recommend.html#newbie/clone">뉴비 선택 가이드 › 클론 팩토리</a><p>변이 디버프로 적을 봉인하는데 특화된 서포터입니다. 현재에도 PvP 조커픽으로 사용되는 편이나 범용성이 떨어지는 픽입니다.</p></li>
+        </ul></section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>무슨 포션 줄까?</b></div><p>무작위 포션 3개 중 하나를 적에게 던진다.</p><p>초록 포션 : 남은 HP 비율이 가장 낮은 아군 회복.</p><p>빨간 포션 : 무작위 적에게 마법 피해.</p><p>노란 포션 : 무작위 적에게 마법 피해를 입히고 기절을 검.</p><p>기절 : 행동불가 상태가 된다.</p>
+                <ul class="ap-stats"><li>초록 포션 HP 회복 : 공격력의 3040→7160~4120→9680%</li><li>빨간 포션 마법 피해 : 760→1790~1030→2420%</li><li>노란 포션 마법 피해 : 380→895~515→1210%</li><li>노란 포션 기절 지속시간 : 2~6초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>감자 고구마!</b><span class="ap-cd">쿨타임 13초</span></div><p>수상한 포션을 던져 무작위 적 2명에게 변이를 건다.</p><p>변이 : 사물로 변경되며 행동불가 상태가 된다.</p>
+                <ul class="ap-stats"><li>변이 지속시간 : 3→5.4초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>포션을 던져 적에게 마법 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 80%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>네 번째 공격은 포션 2개를 던져 무작위 적에게 마법 피해를 입히고 중독을 건다.</p><p>중독 : 매초 피해를 입으며 공격력이 감소한다.</p>
+                <ul class="ap-stats"><li>총 마법 피해 : 96%</li><li>중독 지속시간 : 2초</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>포션 장인 포셔</b></div><p>착용자의 최대 HP, 마법 공격력, 치명타, 치명 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>마법 공격력 증가 : 6%</li><li>치명타 증가 : 6%</li><li>치명 피해 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>임상실험 대성공</b></div><p>저학년 스킬 사용 후, 후열 아군의 SP를 회복시킨다. 고학년 스킬에 변이가 1명 더 추가된다.</p>
+                <ul class="ap-stats"><li>SP 회복량 : 24</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>신약 혁명</b></div><p>모든 아군의 치명타 저항과 치명 피해 저항을 증가시킨다.</p>
+                <ul class="ap-stats"><li>치명타 저항 증가 : 7.5%</li><li>치명 피해 저항 증가 : 7.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 치명 피해, 치명 피해 저항</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>회복</b></td><td>아군 1명</td><td>랜덤</td></tr>
+            <tr><td>저학년 스킬</td><td><b>SP 회복</b></td><td>후열</td><td>A2 이상</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>기절</b></td><td>무작위 1명</td><td>랜덤</td></tr>
+            <tr><td>고학년 스킬</td><td><b>변이</b></td><td>무작위 2~3명</td><td class="is-empty">-</td></tr>
+            <tr><td>강화 공격</td><td><b>중독</b></td><td>무작위 2명</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%ED%8F%AC%EC%85%94">스킬 가이드에서 포셔 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

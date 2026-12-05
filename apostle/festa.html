@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>페스타 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="페스타(우울 · 서포터 · 전열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 7+ / 고학년 Lv. 7+. 광격 소음 디버프로 버티며 공격 속도 증가 자기 버프 스택을 쌓는 서포터입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/festa.html">
+    <meta property="og:title" content="페스타 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="페스타(우울 · 서포터 · 전열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 7+ / 고학년 Lv. 7+. 광격 소음 디버프로 버티며 공격 속도 증가 자기 버프 스택을 쌓는 서포터입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%ED%8E%98%EC%8A%A4%ED%83%80.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/festa.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="페스타">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>페스타</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%ED%8E%98%EC%8A%A4%ED%83%80.webp" alt="페스타" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">엘리아스 최고 락커</div>
+                <h2 class="ap-name">페스타</h2>
+                <div class="ap-meta">우울 · 서포터 · 전열 · ★2 · 물리</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타 부적합">티어 메타 부적합</span><span class="ap-chip is-role">서포터</span></div>
+                <a class="ap-cta" href="index.html#%ED%8E%98%EC%8A%A4%ED%83%80">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 7+">Lv. 7+</span><span class="ap-grade-t">상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 · 강화 시 적 소음 상태 이상 지속시간 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 7+">Lv. 7+</span><span class="ap-grade-t">상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 · 강화 시 본인 받는 피해량 감소 UP, 피해량 증가 UP, 공격 속도 증가 버프 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>광격 소음 디버프로 버티며 공격 속도 증가 자기 버프 스택을 쌓는 서포터입니다.</p><p>2성 사도라서 체급이 낮아 전열인데도 딜,탱 모두 애매한 편입니다.</p><p>저학년 소음, 고학년 받는 피해량 감소 버프로 어떻게든 딜 흘리며 사용해 볼 수는 있습니다. 다만 어사이드가 필수라 육성 비용이 높아 육성이 비추천되는 사도입니다.</p><p>굳이 사용한다면 7렙 정도로 타협하시길 추천합니다.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>락 앤 피스!</b></div><p>락을 연주해 범위 내 적들에게 매초 소음을 걸고 적에게 걸려 있는 모든 이로운 버프를 해제한다.</p><p>소음 : 주는 피해량이 감소한다.</p>
+                <ul class="ap-stats"><li>소음 지속시간 : 4→7.6초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>스포트라이트!</b><span class="ap-cd">쿨타임 26초</span></div><p>3개의 조명이 자신을 비추며 각 조명에 따라 효과를 받는다.</p>
+                <ul class="ap-stats"><li>빨간 조명 : 10초 동안 받는 피해량 감소 40→64%</li><li>초록 조명 : 10초 동안 피해량 증가 90→162%</li><li>파란 조명 : 10초 동안 공격 속도 증가 20→44%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>기타로 내려찍어 적에게 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 130%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>갓 오브 뮤직!</b></div><p>착용자의 최대 HP, 물리 방어력, 마법 방어력, 치명타 저항, 치명 피해 저항이 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>물리 방어력 증가 : 6%</li><li>마법 방어력 증가 : 6%</li><li>치명타 저항 증가 : 6%</li><li>치명 피해 저항 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>나락도 락이다!</b></div><p>일반 공격으로 적이 처치되지 않을 경우, 자신의 공격 속도가 증가한다. (최대 99%까지 증가)</p>
+                <ul class="ap-stats"><li>공격 속도 증가 : 9%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>역조공 이벤트!</b></div><p>모든 아군이 적에게 주는 피해량을 증가시키며, 모든 아군이 적에게 받는 피해량을 감소시킨다.</p>
+                <ul class="ap-stats"><li>피해량 증가: 7%</li><li>받는 피해량 감소 : 3.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 물리 공격력 +124, 치명타 +120</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>고학년 스킬</td><td><b>받는 피해량 감소</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>피해량 증가</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>공격 속도 증가</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>어사이드</td><td><b>공격 속도 증가</b></td><td>자신</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>소음</b></td><td>범위</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>버프 해제</b></td><td>범위</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%ED%8E%98%EC%8A%A4%ED%83%80">스킬 가이드에서 페스타 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

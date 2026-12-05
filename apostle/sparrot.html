@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>스패럿 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="스패럿(순수 · 서포터 · 후열) — 티어 메타픽 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 7-. SP 감소, 고학년 스킬 쿨다운 증가, SP 회복 방해 등 다채로운 스킬 시전 방해 효과를 가진 PvP용의 서포터입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sparrot.html">
+    <meta property="og:title" content="스패럿 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="스패럿(순수 · 서포터 · 후열) — 티어 메타픽 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 7-. SP 감소, 고학년 스킬 쿨다운 증가, SP 회복 방해 등 다채로운 스킬 시전 방해 효과를 가진 PvP용의 서포터입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EC%8A%A4%ED%8C%A8%EB%9F%BF.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/sparrot.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="스패럿">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>스패럿</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EC%8A%A4%ED%8C%A8%EB%9F%BF.webp" alt="스패럿" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">풍운의 해적</div>
+                <h2 class="ap-name">스패럿</h2>
+                <div class="ap-meta">순수 · 서포터 · 후열 · ★3 · 물리</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타픽">티어 메타픽</span><span class="ap-chip is-role">힐러</span><span class="ap-chip is-role">스킬 피해량 버프</span><span class="ap-chip is-role">보호막 파괴</span><span class="ap-chip is-role">SP 감소</span><span class="ap-chip is-role">개전</span></div>
+                <a class="ap-cta" href="index.html#%EC%8A%A4%ED%8C%A8%EB%9F%BF">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP, 회복 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 7-">Lv. 7-</span><span class="ap-grade-t">올려도 체감이 적어 가장 나중에 올릴 스킬 · 강화 시 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box"><div class="ap-box-h">고학년 운용 <span class="ap-chip is-pill">조건부</span></div><p>고학년에는 회복 효과가 없습니다. 힐러로서 PvE 콘텐츠에서 채용할 때는 보호막 파괴가 필요한 경우에만 사용해 주세요.</p></div>
+            <div class="ap-box"><div class="ap-box-h">어사이드 <span class="ap-chip is-pill">필수</span></div><p>어사이드 ★2 효과로 개전 시 SP를 100% 회복, 즉시 저학년 스킬을 시전합니다. 특히 스패럿은 시작 SP가 0인 사도라 저학년 시전이 굉장히 느리기 때문에, 주 활약처인 줘팸터에서 기용하기 위해선 어사이드는 필수입니다.</p></div>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>SP 감소, 고학년 스킬 쿨다운 증가, SP 회복 방해 등 다채로운 스킬 시전 방해 효과를 가진 PvP용의 서포터입니다.</p><p>주는 피해량 감소 효과를 가진 소음 상태이상, 최대 체력 비례 힐을 보유하여 파티의 생존력에 크게 기여해 PvE에서 회복이 필요한 경우에도 유효한 픽입니다.</p><p>특히 어사이드 ★2 이상인 경우, 개전 효과로 SP를 최대치로 충전, 전투 시작과 동시에 저학년을 시전하여 적의 탱커 혹은 스노키 어사이드 효과를 받은 메인 딜러의 SP회복을 방해하기 때문에 의존도가 높습니다.</p><p>채용한다면 회복 계수가 상승하는 저학년을 우선 강화해 주세요.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">추천 콘텐츠</h3><ul class="ap-recs">
+            <li><a href="recommend.html#reroll/reroll_support">리세마라 › 서포터</a><p>PvP 위주의 스킬셋을 가진 서포터입니다. &#x27;매초 체력 비례 회복&#x27;을 가져 회복량이 뛰어나기 때문에 초반 PvE 콘텐츠 진행에도 도움이 됩니다.</p></li>
+            <li><a href="recommend.html#content/invasion">콘텐츠별 추천 사도 › 침략</a><p>PvP 위주의 스킬셋을 가진 서포터입니다. &#x27;매초 체력 비례 회복&#x27;을 가져 힐성능이 뛰어나기 때문에 초반 PvE 콘텐츠 진행에도 도움이 됩니다.</p></li>
+            <li><a href="recommend.html#newbie/clone">뉴비 선택 가이드 › 클론 팩토리</a><p>PvP 위주의 스킬셋을 가진 서포터입니다. &#x27;매초 체력 비례 회복&#x27;을 가져 회복량이 뛰어나기 때문에 초반 PvE 콘텐츠 진행에도 도움이 됩니다.</p></li>
+        </ul></section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>오늘은 저 녀석이다!</b></div><p>최대 HP가 가장 높은 적에게 앵무새를 보내 2회 물리 피해를 입히며 해적의 낙인을 부여하고, 약탈한 전리품을 아군에게 전달한다.</p><p>전리품은 자신과 남은 HP 비율이 가장 낮은 아군 사도 5명의 HP를 매초 회복시킨다.</p><p>해적의 낙인 : SP 회복량 증가 및 추가 SP 회복 효과를 받지 않는다. 일정 시간마다 대상이 기본 공격을 실행하면 물리 피해를 입고 현재 고학년 스킬 재사용 대기시간이 즉시 증가한다.</p>
+                <ul class="ap-stats"><li>총 물리 피해 : 600→1630%</li><li>지속 HP 회복 : 대상 최대 HP의 3→15%</li><li>회복 지속시간 : 8초</li><li>해적의 낙인 물리 피해 : 100%</li><li>해적의 낙인 재사용 대기시간 즉시 증가 : 5초</li><li>해적의 낙인 지속시간 : 12초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>야아알~! 돌격!</b><span class="ap-cd">쿨타임 30초</span></div><p>집중포화를 명령해 적들에게 21회 범위 물리 피해를 입힌다.</p><p>마지막 타격은 적들의 보호막을 하나 파괴하며 더 큰 피해를 입히고 넉백시킨다.</p><p>해적의 낙인을 보유한 적을 우선 공격한다.</p><p>해적의 낙인 : SP 회복량 증가 및 추가 SP 회복 효과를 받지 않는다. 일정 시간마다 대상이 기본 공격을 실행하면 물리 피해를 입고 현재 고학년 스킬 재사용 대기시간이 즉시 증가한다.</p><p>넉백 : 행동불가 상태로 뒤로 밀린다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 600→1800%</li><li>마지막 물리 피해 : 900→1500%</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>물리 피해 : 480→1440%</li><li>마지막 물리 피해 : 720→1200%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>권총을 발사해 적에게 물리 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 100%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>일정 시간마다 최대 HP가 가장 높은 적에게 해적의 언어를 외쳐 물리 피해를 입히고, 소음을 건다.</p><p>소음 : 주는 피해량이 감소한다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 320%</li><li>소음 지속시간 : 10초</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>휘날리는 대해적의 깃발</b></div><p>착용자의 최대 HP, 물리 방어력, 마법 방어력, 치명타 저항, 치명 피해 저항이 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>물리 방어력 증가 : 6%</li><li>마법 방어력 증가 : 6%</li><li>치명타 저항 증가 : 6%</li><li>치명 피해 저항 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>진정한 해적의 길</b></div><p>웨이브 시작 시, 자신의 SP를 회복한다.</p><p>강화 공격 대상이 사도일 경우, 추가로 SP를 전부 감소시킨다.</p><p>저학년 스킬이 보물 상자를 약탈해 주변 적들의 스킬 피해량을 감소시킨다.</p><p>전리품을 받은 아군의 스킬 피해량을 증가시킨다.</p>
+                <ul class="ap-stats"><li>SP 회복 : 100%</li><li>스킬 피해량 감소 : 50%</li><li>스킬 피해량 감소 지속시간 : 8초</li><li>스킬 피해량 증가 : 50%</li><li>스킬 피해량 증가 지속시간 : 8초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>찬란한 금은보화</b></div><p>모든 아군의 치명타와 치명 피해를 증가시킨다.</p>
+                <ul class="ap-stats"><li>치명타 증가 : 7.5%</li><li>치명 피해 증가 : 7.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 치명 피해, 치명 피해 저항</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>회복</b></td><td>자신+HP 비율이 가장 낮은 아군 5명</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>스킬 피해량 증가</b></td><td>범위</td><td>A2 이상</td></tr>
+            <tr><td>어사이드</td><td><b>SP 전체 회복</b></td><td>자신</td><td>개전 시</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>해적의 낙인</b></td><td>최대 HP가 가장 높은 적 1명</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>해적의 낙인</b></td><td>최대 HP가 가장 높은 적 1명</td><td>A2 이상+개전</td></tr>
+            <tr><td>저학년 스킬</td><td><b>주는 스킬 피해량 감소</b></td><td>범위</td><td>A2 이상</td></tr>
+            <tr><td>고학년 스킬</td><td><b>보호막 파괴</b></td><td>단일</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>넉백</b></td><td>범위</td><td>마지막 공격만</td></tr>
+            <tr><td>강화 공격</td><td><b>소음</b></td><td>최대 HP가 가장 높은 적 1명</td><td class="is-empty">-</td></tr>
+            <tr><td>강화 공격</td><td><b>SP 감소</b></td><td>최대 HP가 가장 높은 적 1명</td><td>A2 이상+사도 대상</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EC%8A%A4%ED%8C%A8%EB%9F%BF">스킬 가이드에서 스패럿 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

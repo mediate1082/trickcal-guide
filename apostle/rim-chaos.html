@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>림(혼돈) 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="림(혼돈)(광기 · 딜러 · 후열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 후열 저격에 특화된 일반 공격 + 스킬 하이브리드 딜러입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rim-chaos.html">
+    <meta property="og:title" content="림(혼돈) — 트릭컬 사도 가이드">
+    <meta property="og:description" content="림(혼돈)(광기 · 딜러 · 후열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 후열 저격에 특화된 일반 공격 + 스킬 하이브리드 딜러입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EB%A6%BC%28%ED%98%BC%EB%8F%88%29.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/rim-chaos.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="림(혼돈)">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>림(혼돈)</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EB%A6%BC%28%ED%98%BC%EB%8F%88%29.webp" alt="림(혼돈)" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">대체된 혼돈</div>
+                <h2 class="ap-name">림(혼돈)</h2>
+                <div class="ap-meta">광기 · 딜러 · 후열 · ★3 · 물리</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타 부적합">티어 메타 부적합</span><span class="ap-chip is-role">평타 딜러</span><span class="ap-chip is-role">기절</span></div>
+                <a class="ap-cta" href="index.html#%EB%A6%BC%28%ED%98%BC%EB%8F%88%29">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>후열 저격에 특화된 일반 공격 + 스킬 하이브리드 딜러입니다.</p><p>순간 화력이 좋고 적 딜러를 우선 타격하는 특징이 있습니다. 현재는 후열 자리 경쟁에 밀려서 잘 사용되지 않습니다.</p><p>후열 딜러가 부족하거나 후열 저격이 필용한 경우라면 채용을 고려해볼 수 있습니다. 사용한다면 두 스킬 모두 강화하길 권장합니다.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">추천 콘텐츠</h3><ul class="ap-recs">
+            <li><a href="recommend.html#newbie/sprout">뉴비 선택 가이드 › 새싹 교주용 사도 선택권</a><p>적 후열을 저격하는 퓨어 딜러입니다. 현재는 인플레에 밀려 잘 쓰지 않습니다. 광기 성격 시너지 채우기 위한 목적으로 사용해주세요.</p></li>
+        </ul></section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>혼돈에 이끌림</b></div><p>적들에게 순간적으로 이동해 범위 물리 피해를 입히고, 다시 돌아오며 피해를 입힌다. 마지막 타격으로 피해를 입힌 대상 수만큼 일정 시간 동안 자신의 공격 속도와 피해량이 증가한다.</p><p>해당 효과는 스킬 시전당 최대 6명까지 적용되며 중첩될 수 있다.</p><p>대상이 월드 보스 몬스터일 경우, 피해를 입힌 대상 수는 3명으로 적용된다.</p>
+                <ul class="ap-stats"><li>총 물리 피해 : 600→1200%</li><li>적 1명당 공격 속도 증가 : 30%</li><li>공격 속도 증가 지속시간 : 12초</li><li>적 1명당 피해량 증가 : 10%</li><li>피해량 증가 지속시간 : 12초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>차원의 눈</b><span class="ap-cd">쿨타임 22초 · PvP 17초</span></div><p>차원의 눈을 통해 공격력이 가장 높은 적에게 이동하며 자신에게 눈속임을 건다. 이동 후 적에게 물리 피해를 입히고 기절을 건다. 그리고 일정 시간 동안 기본 공격 발동이 강화 공격으로 대체된다. 스킬이 종료되면 일정 시간 뒤 아군 진영 후방으로 귀환한다.</p><p>기절 : 행동불가 상태가 된다.</p><p>눈속임 : 적의 타겟 대상이 되지 않는다. 아군이 없을 때는 발동하지 않는다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 840→1920%</li><li>눈속임 지속시간 : 10.5초</li><li>기절 지속시간 : 4초</li><li>강화 공격 발동 지속시간 : 10.5초</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>물리 피해 : 714→1632%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>낫을 던져 적에게 물리 피해를 2회 입힌다.</p>
+                <ul class="ap-stats"><li>총 물리 피해 : 100%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>일정 확률로 낫의 잔상을 날려 적에게 물리 피해를 입힌다.</p><p>자신 주변의 적에게는 강화 공격이 차원 베기로 발동한다. 차원 베기는 더 큰 물리 피해를 입히고, 일정 확률로 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 200%</li><li>차원 베기 물리 피해 : 325%</li><li>차원 베기 피해 증가 : 100%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>재잘거리는 림</b></div><p>착용자의 최대 HP, 물리 공격력, 치명타, 치명 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>물리 공격력 증가 : 6%</li><li>치명타 증가 : 6%</li><li>치명 피해 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>잘못 찾아온 손님</b></div><p>직접 피해로 피격되면 현재 고학년 스킬 재사용 대기시간이 즉시 감소한다. 고학년 스킬 사용 후, 림의 환영이 남은 HP 비율이 가장 낮은 적에게 고학년 스킬을 사용한다. 고학년 스킬로 피격된 적은 공격 대상에서 제외된다.</p><p>직접 피해 : 상태이상 피해, 반사 피해, 저주 피해, 분산 피해를 제외한 직접 공격에 의한 피해를 의미한다.</p>
+                <ul class="ap-stats"><li>재사용 대기시간 즉시 감소 : 1초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>소천사의 대변인</b></div><p>후열 아군이 적에게 주는 피해량을 증가시킨다.</p>
+                <ul class="ap-stats"><li>피해량 증가: 26%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 물리 공격력, 물리 방어력</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>공격 속도 증가</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>저학년 스킬</td><td><b>피해량 증가</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>눈속임</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>어사이드</td><td><b>고학년 쿨타임 감소</b></td><td>자신</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>고학년 스킬</td><td><b>기절</b></td><td>단일</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EB%A6%BC%28%ED%98%BC%EB%8F%88%29">스킬 가이드에서 림(혼돈) 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

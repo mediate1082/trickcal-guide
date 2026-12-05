@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>스피키(메이드) 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="스피키(메이드)(활발 · 딜러 · 후열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 7+ / 고학년 Lv. 10+. 모든 스킬에 랜덤성이 짙은 로또형 스킬 딜러입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/speaki-maid.html">
+    <meta property="og:title" content="스피키(메이드) — 트릭컬 사도 가이드">
+    <meta property="og:description" content="스피키(메이드)(활발 · 딜러 · 후열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 7+ / 고학년 Lv. 10+. 모든 스킬에 랜덤성이 짙은 로또형 스킬 딜러입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EC%8A%A4%ED%94%BC%ED%82%A4%28%EB%A9%94%EC%9D%B4%EB%93%9C%29.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/speaki-maid.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="스피키(메이드)">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>스피키(메이드)</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EC%8A%A4%ED%94%BC%ED%82%A4%28%EB%A9%94%EC%9D%B4%EB%93%9C%29.webp" alt="스피키(메이드)" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">펌킨 파티 메이드</div>
+                <h2 class="ap-name">스피키(메이드)</h2>
+                <div class="ap-meta">활발 · 딜러 · 후열 · ★3 · 마법</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타 부적합">티어 메타 부적합</span><span class="ap-chip is-role">딜포터</span><span class="ap-chip is-role">스킬 딜러</span><span class="ap-chip is-role">힐러</span><span class="ap-chip is-role">파티 피해량 버프</span><span class="ap-chip is-role">광역 SP 감소</span></div>
+                <a class="ap-cta" href="index.html#%EC%8A%A4%ED%94%BC%ED%82%A4%28%EB%A9%94%EC%9D%B4%EB%93%9C%29">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 7+">Lv. 7+</span><span class="ap-grade-t">상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>모든 스킬에 랜덤성이 짙은 로또형 스킬 딜러입니다.</p><p>저학년은 SP 감소 디버프, 공격 속도 감소, 그냥 높은 깡딜, 효과 3중 하나를 무작위로 가하고, 고학년은 무작위 적을 5회 공격하는 구성입니다.</p><p>어사이드 ★2 발현 시 아군 대상 버프가 추가되는데, 대상이 &#x27;무작위 9명&#x27;이기 때문에 9명한테 균등하게 들어갈 수도 있지만 한 명에게만 버프가 몰빵될 가능성도 존재합니다.</p><p>또한 저학년 시전 시 타겟이 되는 적 쪽으로 이동하는데, 내구가 낮은 메피키가 적에게 노출되는 문제점이 있습니다.</p><p>종합하자면 높은 고학년 계수로 누킹이 가능하지만, 그외에는 랜덤성이 짙은 구성 때문에 애매한 입지의 사도입니다.</p><p>굳이 사용하자면 고학년을 우선 강화해 주세요.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>깨끗하면 할 일이 없어!</b></div><p>고장난 청소기로 잡동사니 세 가지 중 하나를 전방의 적들에게 날린다. 잡동사니 종류에 따라 다른 효과를 발동한다.</p><p>전단지는 범위 마법 피해를 입히고, SP를 감소시킨다.</p><p>사탕은 범위 마법 피해를 입히고, 공격 속도를 감소시킨다.</p><p>호박은 하늘에 발사되고 전방에 떨어져 범위 마법 피해를 입힌다. 떨어진 호박은 폭발하며 더 큰 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>전단지 마법 피해 : 153→242%</li><li>사탕 마법 피해 : 153→242%</li><li>호박 낙하 마법 피해 : 46→68%</li><li>호박 폭발 마법 피해 : 153→242%</li><li>SP 감소량 : 50</li><li>공격 속도 감소 : 15%</li><li>공격 속도 감소 지속시간 : 6초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>터보 클린 모드으으!</b><span class="ap-cd">쿨타임 30초</span></div><p>폭주하는 청소기에 끌려다니며 무작위 적들에게 5회 마법 피해를 입힌다. 적에게 부딪힐 때마다 자신의 마법 피해량이 증가한다. 마법 피해량 증가 효과는 최대 5회까지 중첩될 수 있다. 스킬 시전으로 적에게 진입한 후 적의 타겟 대상이 되지 않고, 무적 상태가 된다.</p><p>무적 : 모든 피해 및 디버프에 면역이 된다.</p>
+                <ul class="ap-stats"><li>총 마법 피해 : 2085→4965%</li><li>마법 피해량 증가 : 10%</li><li>마법 피해량 증가 지속시간 : 8초</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>총 마법 피해 : 1380→3275%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>고장난 청소기로 잡동사니를 날려 적에게 마법 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 75%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>일정 확률로 청소기를 작동하여 전방의 적들에게 범위 마법 피해를 3회 입힌다.</p>
+                <ul class="ap-stats"><li>총 마법 피해 : 200%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>세상 가장 청결한 호박</b></div><p>착용자의 최대 HP, 마법 공격력, 치명타, 치명 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>마법 공격력 증가 : 6%</li><li>치명타 증가 : 6%</li><li>치명 피해 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>자동 청소 모드에요오!</b></div><p>고학년 스킬 피해량이 증가한다.</p><p>저학년 스킬 발동 시, 일정 시간 동안 매초 무작위 아군 9명의 HP를 회복시키고, 치명타 저항을 증가시킨다. 고학년 스킬 발동 시, 일정 시간동안 무작위 아군 9명의 피해량을 증가시킨다.</p>
+                <ul class="ap-stats"><li>고학년 스킬 피해량 증가 : 25%</li><li>지속 HP 회복 : 대상 최대 HP의 4%</li><li>치명타 저항 증가 : 12.5%</li><li>회복 및 치명타 저항 증가 지속시간 : 6초</li><li>피해량 증가 : 36%</li><li>피해량 증가 지속 시간 : 12초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>대청소의 날</b></div><p>모든 아군의 치명타 저항과 치명 피해 저항을 증가시킨다.</p>
+                <ul class="ap-stats"><li>치명타 저항 증가 : 7.5%</li><li>치명 피해 저항 증가 : 7.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 마법 공격력, 치명 피해 저항</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>회복</b></td><td>파티</td><td>A2 이상</td></tr>
+            <tr><td>저학년 스킬</td><td><b>치명타 저항 증가</b></td><td>파티</td><td>A2 이상</td></tr>
+            <tr><td>고학년 스킬</td><td><b>마법 피해량 증가</b></td><td>자신</td><td>최대 5중첩</td></tr>
+            <tr><td>고학년 스킬</td><td><b>무적</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>피해량 증가</b></td><td>파티</td><td>A2 이상</td></tr>
+            <tr><td>어사이드</td><td><b>고학년 스킬 피해량 증가</b></td><td>자신</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>SP 감소</b></td><td>범위</td><td>랜덤</td></tr>
+            <tr><td>저학년 스킬</td><td><b>공격 속도 감소</b></td><td>범위</td><td>랜덤</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EC%8A%A4%ED%94%BC%ED%82%A4%28%EB%A9%94%EC%9D%B4%EB%93%9C%29">스킬 가이드에서 스피키(메이드) 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

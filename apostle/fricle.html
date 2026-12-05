@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>프리클 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="프리클(냉정 · 딜러 · 중열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 소환수인 &#x27;가시촉수 &#x27;중심의 딜러입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/fricle.html">
+    <meta property="og:title" content="프리클 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="프리클(냉정 · 딜러 · 중열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 소환수인 &#x27;가시촉수 &#x27;중심의 딜러입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%ED%94%84%EB%A6%AC%ED%81%B4.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/fricle.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="프리클">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>프리클</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%ED%94%84%EB%A6%AC%ED%81%B4.webp" alt="프리클" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">벨리타의 보좌관</div>
+                <h2 class="ap-name">프리클</h2>
+                <div class="ap-meta">냉정 · 딜러 · 중열 · ★3 · 마법</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타 부적합">티어 메타 부적합</span><span class="ap-chip is-role">딜러</span><span class="ap-chip is-role">침묵</span></div>
+                <a class="ap-cta" href="index.html#%ED%94%84%EB%A6%AC%ED%81%B4">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>소환수인 &#x27;가시촉수 &#x27;중심의 딜러입니다.</p><p>어사이드 ★2 효과와 애착 아티팩트 모두 소환수 소환량, 소환 확률에 영향을 주기 때문에 둘 다 의존도가 높습니다.</p><p>한 때 프론티어, 광기 대충돌 등에서 기용되었으나 현재는 중열 자리 경쟁에 밀려 잘 사용하지 않습니다.</p><p>굳이 사용한다면 두 스킬 모두 최대로 강화하길 권장합니다.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>따끔한 문지기</b></div><p>적들에게 범위 마법 피해를 입히고 소환된 가시 촉수를 모두 소멸시킨다. 해당 스킬로 소멸한 가시 촉수는 적에게 더 큰 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 420→780%</li><li>소환수 소멸 피해 : 60%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>조여오는 경비병</b><span class="ap-cd">쿨타임 32초</span></div><p>가시 덩굴로 감싸 5초 간 적에게 마법 피해를 입히고 발저림, 침묵을 건다. 가시 덩굴은 소멸 시, 적에게 가시 촉수를 한 마리 소환한다.</p><p>발저림 : 걸어서 이동할 수 없게 된다.</p><p>침묵 : 모든 스킬을 사용할 수 없게 된다.</p>
+                <ul class="ap-stats"><li>초당 마법 피해 : 190→310%</li><li>발저림 지속시간 : 7초</li><li>침묵 지속시간 : 7초</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>초당 마법 피해 : 125→205%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>추적하는 덩굴을 보내 적에게 마법 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 60%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>일정 확률로 가시 촉수를 소환한다. 가시 촉수는 소멸 전까지 근처의 적을 공격한다. 가시 촉수는 소멸 시, 앞 뒤로 범위 공격을 실행한다.</p>
+                <ul class="ap-stats"><li>소환수 마법 피해 : 15%</li><li>소환수 소멸 피해 : 30%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>나의 애제자 피코라</b></div><p>착용자의 최대 HP, 마법 공격력, 치명타, 치명 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>마법 공격력 증가 : 6%</li><li>치명타 증가 : 6%</li><li>치명 피해 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>마녀의 힘은 대단했다!</b></div><p>강화 공격으로 소환한 촉수의 피해가 2배 증가하고, 시전 확률이 증가한다. 고학년 스킬에 방어력 감소 효과가 추가된다.</p>
+                <ul class="ap-stats"><li>강화 공격 시전 확률 증가 : 7.5%</li><li>모든 방어력 감소량 : 3250</li><li>모든 방어력 감소 지속시간 : 7초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>스승 프리클의 가르침</b></div><p>모든 아군이 적에게 주는 피해량이 증가한다.</p>
+                <ul class="ap-stats"><li>피해량 증가: 22.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 치명 피해, 치명타 저항</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>강화 공격</td><td><b>소환수</b></td><td>자신</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>고학년 스킬</td><td><b>발저림</b></td><td>단일</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>침묵</b></td><td>단일</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>모든 방어력 감소</b></td><td>범위</td><td>A2 이상</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%ED%94%84%EB%A6%AC%ED%81%B4">스킬 가이드에서 프리클 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

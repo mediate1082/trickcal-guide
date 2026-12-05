@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>마요(멋짐) 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="마요(멋짐)(순수 · 딜러 · 중열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 7+. 여러 번 튕기는 저학년 중심의 물리 스킬 딜러입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo-cool.html">
+    <meta property="og:title" content="마요(멋짐) — 트릭컬 사도 가이드">
+    <meta property="og:description" content="마요(멋짐)(순수 · 딜러 · 중열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 7+. 여러 번 튕기는 저학년 중심의 물리 스킬 딜러입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EB%A7%88%EC%9A%94%28%EB%A9%8B%EC%A7%90%29.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo-cool.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="마요(멋짐)">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>마요(멋짐)</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EB%A7%88%EC%9A%94%28%EB%A9%8B%EC%A7%90%29.webp" alt="마요(멋짐)" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">컬렉터의 근본</div>
+                <h2 class="ap-name">마요(멋짐)</h2>
+                <div class="ap-meta">순수 · 딜러 · 중열 · ★3 · 물리</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타 부적합">티어 메타 부적합</span><span class="ap-chip is-role">스킬 딜러</span><span class="ap-chip is-role">광역 기절</span><span class="ap-chip is-role">기절 해제</span></div>
+                <a class="ap-cta" href="index.html#%EB%A7%88%EC%9A%94%28%EB%A9%8B%EC%A7%90%29">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 7+">Lv. 7+</span><span class="ap-grade-t">상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 · 강화 시 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box"><div class="ap-box-h">고학년 운용 <span class="ap-chip is-pill">봉인</span></div><p>광역 기절 범위가 좁아서 범용성이 떨어지며, 저학년 순환을 방해하기 때문에 봉인합니다.</p></div>
+            <div class="ap-box"><div class="ap-box-h">어사이드 <span class="ap-chip is-pill">권장</span></div><p>아군 피격 20회마다 파티 기절 해제, HP 회복이 추가되며, 본인은 &#x27;최고로 멋진 요정&#x27; 상태가 됩니다. 해당 상태에서는 피해량이 크게 증가합니다.</p></div>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>여러 번 튕기는 저학년 중심의 물리 스킬 딜러입니다.</p><p>제법 준수한 성능의 사도지만, 에르핀(왕도)와 &#x27;순수 중열 스킬 딜러&#x27;라는 포지션이 완벽히 겹치기 때문에 사실상 채용할 이유가 거의 없는 사도입니다.</p><p>어사이드 ★2에 아군 20회 피격마다 전체 기절 해제가 있기 때문에 추후 기절 해제 기믹이 필요한 경우에는 고려해볼 만합니다.</p><p>고학년 강화 시 피해 계수 증가폭이 극도로 작으니 저학년만 강화하고 사용하셔도 괜찮습니다.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">추천 콘텐츠</h3><ul class="ap-recs">
+            <li><a href="recommend.html#newbie/sprout">뉴비 선택 가이드 › 새싹 교주용 사도 선택권</a><p>중열 스킬 딜러입니다. 에르핀(왕도)와 포지션이 완전히 겹치기 때문에 현재는 잘 쓰지 않습니다. 순수 성격 시너지 채우기 위한 목적으로 사용해주세요.</p></li>
+        </ul></section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>최강의 수집품임.</b></div><p>5번 튕기는 방패를 던져 적에게 물리 피해를 입힌다. 방패는 튕길 때마다 다른 적을 공격하며, 주변에 다른 적이 없다면 같은 적을 공격한다. 방패를 회수하면 일정 시간 동안 이동속도가 증가한다.</p><p>자신을 제외한 아군이 저학년 스킬을 사용할 때마다 자랑하고 싶음을 1중첩 획득한다. 자랑하고 싶음 10중첩 보유 시, SP 소모 없이 10번 튕기는 방패를 던지고 자랑하고 싶음을 모두 잃는다.</p><p>자랑하고 싶음은 해제할 수 없다.</p>
+                <ul class="ap-stats"><li>타수당 물리 피해 : 250→430%</li><li>이동속도 증가 : 60%</li><li>이동속도 증가 지속시간 : 8초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>비장의 수단임.</b><span class="ap-cd">쿨타임 22초</span></div><p>커다란 종으로 소리를 증폭시켜 적에게 범위 물리 피해를 입히고 소음을 건다. 가까운 적에게는 추가로 기절을 건다.</p><p>소음 : 주는 피해량이 감소한다.</p><p>기절 : 행동불가 상태가 된다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 1000→1360%</li><li>소음 지속시간 : 6초</li><li>기절 지속시간 : 3초</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>물리 피해 : 660→898%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>종을 울려 적에게 물리 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>물리 피해 : 110%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>일정 시간마다 뿌듯해하며 중열 아군의 스킬 피해량을 증가시킨다.</p><p>스킬 피해량 증가 효과는 최대 3회까지 중첩될 수 있다.</p>
+                <ul class="ap-stats"><li>1중첩시 스킬 피해량 증가 : 15%</li><li>스킬 피해량 증가 지속시간 : 20초</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>마요꺼임.</b></div><p>착용자의 최대 HP, 물리 공격력, 치명타, 치명 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>물리 공격력 증가 : 6%</li><li>치명타 증가 : 6%</li><li>치명 피해 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>훌륭한 수집품임.</b></div><p>일정 시간마다 아군이 직접 피해를 20회 받으면, 수집품을 뽐내며 모든 아군의 기절을 해제하고 HP를 회복시킨다. 일정 시간 동안 최고로 멋진 요정 상태가 된다.</p><p>최고로 멋진 요정 상태는 해제할 수 없다.</p><p>직접 피해 : 상태이상 피해, 반사 피해, 저주 피해, 분산 피해를 제외한 직접 공격에 의한 피해를 의미한다.</p><p>최고로 멋진 요정 : 일반 공격, 저학년 스킬, 고학년 스킬 적중 시 공격한 적에게 추가로 물리 피해를 입히고, 받는 피해량을 증가시킨다.</p>
+                <ul class="ap-stats"><li>HP 회복 : 대상 최대 HP의 25%</li><li>최고로 멋진 요정 지속시간 : 8초</li><li>물리 피해 : 325%</li><li>받는 피해량 증가 : 35%</li><li>받는 피해량 증가 지속시간 : 4초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>빨리 나 칭찬해줌.</b></div><p>모든 아군의 스킬 피해량을 증가시킨다.</p>
+                <ul class="ap-stats"><li>스킬 피해량 증가 : 33%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — 물리 공격력, 물리 방어력</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>이동 속도 증가</b></td><td>자신</td><td class="is-empty">-</td></tr>
+            <tr><td>강화 공격</td><td><b>스킬 피해량 증가</b></td><td>중열</td><td>최대 3중첩</td></tr>
+            <tr><td>어사이드</td><td><b>기절 해제</b></td><td>파티</td><td>아군 20회 피격</td></tr>
+            <tr><td>어사이드</td><td><b>회복</b></td><td>파티</td><td>아군 20회 피격</td></tr>
+            <tr><td>어사이드</td><td><b>최고로 멋진 요정</b></td><td>자신</td><td>아군 20회 피격</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>고학년 스킬</td><td><b>소음</b></td><td>범위</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>기절</b></td><td>범위</td><td class="is-empty">-</td></tr>
+            <tr><td>어사이드</td><td><b>받는 피해량 증가</b></td><td>범위</td><td>아군 20회 피격</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EB%A7%88%EC%9A%94%28%EB%A9%8B%EC%A7%90%29">스킬 가이드에서 마요(멋짐) 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

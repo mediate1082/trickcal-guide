@@ -478,6 +478,10 @@ html:has(.modal-overlay:not(.hidden), .tg-modal-overlay:not(.hidden)) { overflow
     word-break: keep-all;
 }
 
+/* 푸터 링크 (사도 목록 · AI용 데이터) — 글자색 그대로, 밑줄로만 */
+.tg-footer a { color: inherit; text-underline-offset: 2px; }
+.tg-footer a:hover { color: var(--text-heading); }
+
 /* span 사이 CSS 구분선 */
 .tg-footer span + span::before {
     content: '';

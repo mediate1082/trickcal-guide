@@ -250,6 +250,15 @@ async function loadExternalData() {
             };
         }
 
+        /* 사도 페이지(apostle/*.html)에서 모달을 닫고 넘어왔으면 그 사도의 카드로 데려간다 (js/apostle.js) */
+        let from = '';
+        try { from = sessionStorage.getItem('tgFromApostle') || ''; sessionStorage.removeItem('tgFromApostle'); } catch (e) {}
+        const fromCard = from && document.querySelector(`#main-grid [data-apostle="${CSS.escape(from)}"]`);
+        if (fromCard) {
+            fromCard.scrollIntoView({ block: 'center' });
+            fromCard.focus({ preventScroll: true });
+        }
+
         // 주소 해시로 바로 열기 — 새 소식(news.js)의 바로가기가 쓴다
         openFromHash();
         window.addEventListener('hashchange', openFromHash);

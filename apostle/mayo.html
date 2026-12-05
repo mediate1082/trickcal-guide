@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>마요 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="마요(광기 · 딜러 · 후열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 7+ / 고학년 Lv. 7+. 모든 스킬에 중독이 붙어있는 디버퍼입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo.html">
+    <meta property="og:title" content="마요 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="마요(광기 · 딜러 · 후열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 7+ / 고학년 Lv. 7+. 모든 스킬에 중독이 붙어있는 디버퍼입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EB%A7%88%EC%9A%94.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/mayo.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="마요">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>마요</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EB%A7%88%EC%9A%94.webp" alt="마요" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">최고의 장물 수집가</div>
+                <h2 class="ap-name">마요</h2>
+                <div class="ap-meta">광기 · 딜러 · 후열 · ★2 · 물리</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타 부적합">티어 메타 부적합</span><span class="ap-chip is-role">딜러</span><span class="ap-chip is-role">중독</span></div>
+                <a class="ap-cta" href="index.html#%EB%A7%88%EC%9A%94">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 7+">Lv. 7+</span><span class="ap-grade-t">상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 7+">Lv. 7+</span><span class="ap-grade-t">상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 · 강화 시 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>모든 스킬에 중독이 붙어있는 디버퍼입니다.</p><p>중독 상태이상에 달린 도트 피해와 피해 감소 디버프가 핵심이며, 어사이드도 없고 2성이라 체급이 낮아 딜 능력보다는 중독만 보고 채용합니다.</p><p>초반에만 잠깐 쓰시길 추천드립니다.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>수집의 법칙임.</b></div><p>독침을 발사해 공격력이 가장 높은 적에게 3회 물리 피해를 입히고 중독을 건다.</p><p>중독 : 매초 피해를 입으며 공격력이 감소한다.</p>
+                <ul class="ap-stats"><li>총 물리 피해 : 370→715%</li><li>중독 지속시간 : 4초</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>그 수집품 내꺼임.</b><span class="ap-cd">쿨타임 36초</span></div><p>독침을 발사해 무작위 적에게 8회 물리 피해를 입히고 중독을 건다.</p><p>중독 : 매초 피해를 입으며 공격력이 감소한다.</p>
+                <ul class="ap-stats"><li>총 물리 피해 : 560→1075%</li><li>중독 지속시간 : 4초</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>총 물리 피해 : 370→710%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>침을 날려 적에게 물리 피해를 입힌다. 학년이 올라갈수록 물리 피해량이 증가한다.</p>
+                <ul class="ap-stats"><li>1학년 물리 피해 : 42~84%</li><li>2학년 물리 피해 : 44~88%</li><li>3학년 물리 피해 : 46~92%</li><li>4학년 물리 피해 : 48~96%</li><li>5학년 물리 피해 : 50~100%</li><li>6학년 물리 피해 : 52~104%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>일정 확률로 독침을 날려 적에게 물리 피해를 입히고 중독을 건다. 학년이 오를수록 물리 피해량이 증가한다.</p><p>중독 : 매초 피해를 입으며 공격력이 감소한다.</p>
+                <ul class="ap-stats"><li>1학년 물리 피해 : 57~99%</li><li>2학년 물리 피해 : 59~103%</li><li>3학년 물리 피해 : 61~107%</li><li>4학년 물리 피해 : 63~111%</li><li>5학년 물리 피해 : 65~115%</li><li>6학년 물리 피해 : 67~119%</li><li>중독 지속시간 : 2초</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>중독</b></td><td>단일</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>중독</b></td><td>단일</td><td class="is-empty">-</td></tr>
+            <tr><td>강화 공격</td><td><b>중독</b></td><td>단일</td><td class="is-empty">-</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EB%A7%88%EC%9A%94">스킬 가이드에서 마요 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

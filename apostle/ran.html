@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tools/export/build.py 가 CSV 에서 만든 파일이다. 손으로 고치지 말 것 — 데이터를 고치고 다시 돌린다 -->
+    <base href="../">
+    <title>란 스킬 · 어사이드 · 강화 추천 — 트릭컬 사도 가이드</title>
+    <meta name="description" content="란(순수 · 딜러 · 후열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 고유 디버프 &#x27;늑대 표식&#x27;를 통해 고학년을 재사용하는 컨셉의 마법 피해 스킬 딜러입니다.">
+    <link rel="canonical" href="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ran.html">
+    <meta property="og:title" content="란 — 트릭컬 사도 가이드">
+    <meta property="og:description" content="란(순수 · 딜러 · 후열) — 티어 메타 부적합 · 강화 추천 저학년 Lv. 10+ / 고학년 Lv. 10+. 고유 디버프 &#x27;늑대 표식&#x27;를 통해 고학년을 재사용하는 컨셉의 마법 피해 스킬 딜러입니다.">
+    <meta property="og:image" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/assets/images/%EB%9E%80.webp">
+    <meta property="og:url" content="https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/ran.html">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="assets/icons/common_icons/NerIcon.webp" type="image/webp">
+    <script>document.write('<script src="js/version.js?t=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/theme.js?v=' + APP_VERSION + '"><\/script>');</script>
+    <script>
+        ['base', 'cards', 'modal', 'artifact', 'apostle'].forEach(function (f) {
+            document.write('<link rel="stylesheet" href="css/' + f + '.css?v=' + APP_VERSION + '">');
+        });
+    </script>
+    <script>
+        document.documentElement.classList.add('ap-live');
+        window.apReveal = function () { if (!window.__apOpened) document.documentElement.classList.remove('ap-live'); };
+        setTimeout(window.apReveal, 20000);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js" integrity="sha512-SGWgwwRA8xZgEoKiex3UubkSkV1zSE1BS6O4pXcaxcNtUlQsOmOmhVnDwIvqGRfEmuz83tIGL13cXMZn6upPyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>document.write('<script src="js/tooltip.js?v=' + APP_VERSION + '"><\/script>');</script>
+</head>
+
+<body data-apostle="란">
+    <header class="tg-header">
+        <div class="tg-accent-strip"></div>
+        <div class="tg-header-inner">
+            <div class="tg-header-logo">
+                <img src="assets/icons/common_icons/NerIcon2.webp" alt="" class="tg-logo-img">
+                <div class="tg-title-wrap">
+                    <div class="tg-eyebrow">트릭컬 사도 가이드</div>
+                    <h1 class="tg-title main-title"><em>란</em></h1>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button id="theme-toggle" class="tg-theme-toggle" aria-label="테마 전환" title="테마 전환" onclick="window.toggleTheme()"></button>
+            </div>
+        </div>
+    </header>
+    <nav class="tg-sitenav" data-page="apostle"></nav>
+    <script>document.write('<script src="js/sitenav.js?v=' + APP_VERSION + '"><\/script>');</script>
+
+    <p class="ap-loading" aria-hidden="true">사도 정보를 불러오는 중…</p>
+    <main class="ap-main">
+        <section class="ap-hero">
+            <img class="ap-portrait" src="assets/images/%EB%9E%80.webp" alt="란" width="150" height="150" loading="eager">
+            <div class="ap-hero-text">
+                <div class="ap-title">고독한 늑대</div>
+                <h2 class="ap-name">란</h2>
+                <div class="ap-meta">순수 · 딜러 · 후열 · ★3 · 마법 · 엘다인 몽환살이</div>
+                <div class="ap-chips"><span class="ap-chip is-tier" data-tier="메타 부적합">티어 메타 부적합</span><span class="ap-chip is-role">평타 딜러</span><span class="ap-chip is-role">광역 쓰라림</span></div>
+                <a class="ap-cta" href="index.html#%EB%9E%80">스킬 가이드에서 자세히 보기 →</a>
+            </div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">운용 정보</h3>
+            <div class="ap-grades"><div class="ap-grade"><span class="ap-grade-k">저학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div><div class="ap-grade"><span class="ap-grade-k">고학년 스킬</span><span class="ap-grade-v" data-g="~ Lv. 10+">Lv. 10+</span><span class="ap-grade-t">최대까지 올릴 핵심 스킬 · 강화 시 피해 계수 UP</span></div></div>
+            <p class="ap-note">강화 추천은 사도끼리의 우선순위가 아니라, 이 사도를 쓴다면 어느 스킬에 재화를 넣을지예요.</p>
+            <div class="ap-box"><div class="ap-box-h">고학년 운용 <span class="ap-chip is-pill">사용</span></div></div>
+            <div class="ap-box"><div class="ap-box-h">어사이드 <span class="ap-chip is-pill">필수</span></div><p>란의 전반적인 피해 기댓값을 크게 강화합니다. 같은 순수 마법 스킬 딜러인 뮤트에 비해서 경쟁력이 거의 없기 때문에, 란의 어사이드 ★2가 없다면 뮤트를 쓰는 편이 낫습니다.</p></div>
+            <div class="ap-box ap-overall"><div class="ap-box-h">종합 평가</div><p>고유 디버프 &#x27;늑대 표식&#x27;를 통해 고학년을 재사용하는 컨셉의 마법 피해 스킬 딜러입니다.</p><p>늑대 표식을 가진 적을 공격하면 고학년 스킬이 다시 발동되기 때문에 줘팸터, 대충돌 2.0 등의 다수 전에 유리하나 대충돌, 프론티어 등 보스전에서는 딜 잠재력이 떨어집니다.</p><p>어사이드 ★2 발현 시 피해량 감소 디버프로 아군의 유지력에도 기여할 수 있습니다.</p><p>굳이 쓴다면 두 스킬 모두 10레벨을 권장 드립니다.</p><p>+) 강력한 고학년 쿨다운 감소 기능을 가진 실비아가 출시되면서 시너지가 생겼습니다. 조건 하에 썩 괜찮은 딜을 뽑아내지만, 마찬가지로 엘다인 특유의 비용으로 인해 육성이 추천되지는 않습니다.</p></div>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">추천 콘텐츠</h3><ul class="ap-recs">
+            <li><a href="recommend.html#newbie/dream_echo">뉴비 선택 가이드 › 몽환의 메아리 선택권</a><p>스킬을 연속 사용하여 폭발적인 피해를 입힐 수 있는 후열 딜러입니다...만 어딘가 부족한 성능으로 거의 사용되지 않습니다. 단, 모험회에서는 엘리프+사도 모집권이나 엘리프+빛을 파밍할 수 있어 연구를 마친 볼청년~볼할배들이 애용합니다.</p></li>
+            <li><a href="recommend.html#content/adventure_club">콘텐츠별 추천 사도 › 모험회</a><span class="ap-chip is-pick">강추</span><p>최고의 빛 파밍 요원 — 연구 14단계 이후, 고유 모험회 아르바이트를 통해 내실 콘텐츠용 재화 &#x27;빛&#x27;을 파밍할 수 있습니다. &#x27;빛&#x27;만 파밍할 수 있는 비비(신성)보다도 파밍 효율이 좋습니다.</p></li>
+            <li><a href="recommend.html#newbie/gyoju">뉴비 선택 가이드 › 교주의 빛무리 선택권</a><p>스킬을 연속 사용하여 폭발적인 피해를 입힐 수 있는 후열 딜러입니다...만 어딘가 부족한 성능으로 거의 사용되지 않습니다. 단, 모험회에서는 엘리프+사도 모집권이나 엘리프+빛을 파밍할 수 있어 연구를 마친 볼청년~볼할배들이 애용합니다. 다른 엘다인이 모두 있는 경우 선택하세요.</p></li>
+        </ul></section>
+        <section class="ap-sec"><h3 class="ap-h">스킬</h3>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">저학년 스킬</span><b>아랑의 여유</b></div><p>요도의 힘으로 칼바람을 일으켜 적들에게 범위 마법 피해를 입히고, 일정 시간 동안 늑대 표식을 부여한다. 늑대 표식이 아래 조건 중 하나를 만족할 때마다 대상에게 마법 피해를 입히고, 늑대 표식을 다시 부여한다.</p><p>- 란의 저학년 스킬, 고학년 스킬 적중 시</p><p>- 해제되거나 지속시간이 다할 때, 공격 대상의 남은 HP가 75% 미만일 경우</p><p>늑대 표식 : 매초 마법 피해를 입히고 피해량을 감소시킨다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 460→604%</li><li>늑대 표식 지속 시간 : 10초</li><li>늑대 표식 마법 피해 : 380→476%</li><li>늑대 표식 마법 지속 피해 : 128%</li><li>늑대 표식 피해량 감소 : 20%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">고학년 스킬</span><b>몰이 사냥</b><span class="ap-cd">쿨타임 40초 · PvP 32초</span></div><p>약점을 노려 지정된 사거리 내에서 남은 HP 비율이 가장 낮은 적에게 4회 마법 피해를 입힌다. 마지막 타격은 더 큰 피해를 입힌다.</p><p>늑대 표식을 보유한 적을 우선 공격한다.</p><p>스킬 시전 도중 적을 처치했거나 공격 대상이 늑대 표식 상태면 고학년 스킬을 추가로 사용한다. 스킬을 추가로 사용할 경우 공격하지 않은 적을 우선 공격한다.</p><p>늑대 표식 : 매초 마법 피해를 입히고 피해량을 감소시킨다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 579→1140%</li><li>마지막 타격 마법 피해 : 288→413%</li><li>추가 사용 횟수 : 3회</li></ul>
+                <div class="ap-pvp">PvP</div><ul class="ap-stats"><li>마법 피해 : 384→753%</li><li>마지막 타격 마법 피해 : 190→272%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">일반 공격</span></div><p>요도를 휘둘러 적들에게 범위 마법 피해를 입힌다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 80%</li></ul>
+            </article>
+            <article class="ap-skill"><div class="ap-skill-h"><span class="ap-kind">강화 공격</span></div><p>네 번째 공격마다 허공을 가르는 참격으로 적들에게 범위 마법 피해를 입힌다. 공격을 받는 대상이 늑대 표식 상태면 확정 치명타 마법 피해로 입힌다.</p><p>늑대 표식 : 매초 마법 피해를 입히고 피해량을 감소시킨다.</p>
+                <ul class="ap-stats"><li>마법 피해 : 240%</li></ul>
+            </article>
+            <p class="ap-note">수치의 <code>450→900</code> 은 스킬 Lv.1 → Lv.13 값이에요. 레벨별 값은 스킬 가이드의 슬라이더로 볼 수 있어요.</p>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">어사이드</h3>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★1</span><b>아기 늑대의 기억</b></div><p>착용자의 최대 HP, 마법 공격력, 치명타, 치명 피해가 증가한다.</p>
+                <ul class="ap-stats"><li>최대 HP 증가 : 6%</li><li>마법 공격력 증가 : 6%</li><li>치명타 증가 : 6%</li><li>치명 피해 증가 : 6%</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★2</span><b>늑대 야수의 발톱</b></div><p>웨이브 시작 시, 자신의 첫 일반 공격은 강화 공격으로 시전된다.</p><p>기본 공격 적중 시 늑대의 발톱 효과가 발동해 적들에게 범위 마법 피해를 입히고, 쓰라림을 건다. 강화 공격 적중 시 날선 늑대의 발톱 효과가 발동해 적들에게 범위 마법 피해를 입히고, 일정 시간 동안 란의 공포 효과를 부여한다. 란의 공포에 걸린 적에게 란이 직접 피해를 입히면 현재 고학년 스킬 재사용 대기시간이 즉시 감소한다.</p><p>쓰라림 : 매초 피해를 입으며 회복량이 감소한다.</p><p>직접 피해 : 상태이상 피해, 반사 피해, 저주 피해, 분산 피해를 제외한 직접 공격에 의한 피해를 의미한다.</p>
+                <ul class="ap-stats"><li>늑대의 발톱 재사용 대기시간 : 2초</li><li>늑대의 발톱 마법 피해 : 250%</li><li>쓰라림 지속시간 : 3초</li><li>날선 늑대의 발톱 재사용 대기시간 : 2초</li><li>날선 늑대의 발톱 마법 피해 : 400%</li><li>란의 공포 지속시간 : 4초</li><li>재사용 대기시간 즉시 감소 : 1초</li></ul>
+            </article>
+            <article class="ap-skill is-aside"><div class="ap-skill-h"><span class="ap-kind">★3</span><b>란과 벗님들</b></div><p>모든 아군이 적에게 주는 피해량을 증가시키며, 모든 아군이 적에게 받는 피해량을 감소시킨다.</p>
+                <ul class="ap-stats"><li>피해량 증가: 15%</li><li>받는 피해량 감소 : 7.5%</li></ul>
+                <p class="ap-global">★3 전역 능력치 — HP, 마법 방어력</p>
+            </article>
+        </section>
+        <section class="ap-sec"><h3 class="ap-h">버프</h3><div class="ap-table-wrap"><table class="ap-table is-buff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>강화 공격</td><td><b>고학년 쿨타임 감소</b></td><td>자신</td><td>A2 이상</td></tr>
+        </tbody></table></div></section>
+        <section class="ap-sec"><h3 class="ap-h">디버프</h3><div class="ap-table-wrap"><table class="ap-table is-debuff"><thead><tr><th>출처</th><th>효과</th><th>대상</th><th>조건</th></tr></thead><tbody>
+            <tr><td>저학년 스킬</td><td><b>늑대 표식</b></td><td>범위</td><td class="is-empty">-</td></tr>
+            <tr><td>고학년 스킬</td><td><b>늑대 표식</b></td><td>범위</td><td>이미 늑대 표식 상태인 적</td></tr>
+            <tr><td>일반 공격</td><td><b>쓰라림</b></td><td>범위</td><td>A2 이상</td></tr>
+        </tbody></table></div></section>
+        <p class="ap-bottom"><a class="ap-cta" href="index.html#%EB%9E%80">스킬 가이드에서 란 자세히 보기 →</a></p>
+    </main>
+
+<div id="modal-detail" class="modal-overlay hidden"></div>
+<script>
+    (function () {
+        var s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'js/apostle.js?v=' + APP_VERSION;
+        s.onerror = function () { window.apReveal(); };
+        document.body.appendChild(s);
+    })();
+</script>
+
+    <footer class="tg-footer">
+        <span>트릭컬 리바이브 © EPIDGames · 사도 가이드 제작 by mediate1082</span>
+        <span>트릭컬 커뮤니티 공동 연구를 기반으로 작성됩니다</span>
+        <span>비영리 팬 사이트 · 권리자 요청 시 해당 자료를 내립니다</span>
+        <span><a href="apostle/">사도 목록</a> · <a href="llms.txt">AI용 데이터</a></span>
+    </footer>
+</body>
+</html>

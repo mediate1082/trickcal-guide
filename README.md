@@ -1,9 +1,9 @@
-# 트릭컬 스킬 가이드
+# 트릭컬 사도 가이드
 
 모바일 게임 **트릭컬 리바이브**의 사도별 스킬·어사이드 정보와 강화 레벨 추천을 모아 둔
 팬 사이트입니다. 디시인사이드 트릭컬 갤러리에서 유지·배포 중입니다.
 
-**▶ https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/**
+**▶ https://mediate1082.github.io/trickcal-guide/**
 
 ## 무엇을 볼 수 있나
 

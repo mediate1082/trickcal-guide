@@ -5897,7 +5897,7 @@ PvP 에서 다른 수치:
 
 ## 디아나 — 세월이 준 현명함
 
-- 기본: 광기 · 서포터 · 중열 · ★3 · 물리
+- 기본: 광기 · 서포터 · 중열 · ★3 · 마법
 - 티어: 메타 부적합 (지금 메타에서는 채용 가치가 낮은 사도)
 - 세부 역할: 힐러, 광역 기절, 광역 넉백, 광역 SP 감소
 - 상세 페이지: https://mediate1082.github.io/Trickal-Revive-Skill-Guide-Beta-0.8/apostle/diana.html

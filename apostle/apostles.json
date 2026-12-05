@@ -9712,7 +9712,7 @@
    "role": "서포터",
    "line": "중열",
    "star": "3",
-   "attack_type": "물리",
+   "attack_type": "마법",
    "eldyne": "",
    "tier": "메타 부적합",
    "detail_roles": ["힐러", "광역 기절", "광역 넉백", "광역 SP 감소"],

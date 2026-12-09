@@ -3,8 +3,8 @@
 > 트릭컬 리바이브(모바일 게임) 사도별 스킬 · 어사이드 · 부가 효과와 스킬 강화 추천을 정리한 비영리 팬 사이트 「트릭컬 사도 가이드」의 데이터입니다.
 
 - 사이트: https://mediate1082.github.io/trickcal-guide/
-- 데이터 버전: v2.34.3
-- 생성일: 2026-12-06
+- 데이터 버전: v2.34.5
+- 생성일: 2026-12-09
 - 사도 수: 139
 
 ## 인용
@@ -154,7 +154,7 @@
 - [리스티](https://mediate1082.github.io/trickcal-guide/apostle/risty.html): 우울 · 딜러 · 후열 · ★3 · 티어 메타 부적합
 - [리온](https://mediate1082.github.io/trickcal-guide/apostle/lion.html): 우울 · 탱커 · 전열 · ★3 · 티어 메타 부적합
 - [림](https://mediate1082.github.io/trickcal-guide/apostle/rim.html): 우울 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [머피](https://mediate1082.github.io/trickcal-guide/apostle/murphy.html): 우울 · 딜러 · 후열 · ★3 · 티어 연구 중
+- [머피](https://mediate1082.github.io/trickcal-guide/apostle/murphy.html): 우울 · 딜러 · 후열 · ★3 · 티어 성격덱
 - [바리에](https://mediate1082.github.io/trickcal-guide/apostle/barie.html): 우울 · 서포터 · 후열 · ★2 · 티어 메타 부적합
 - [베루](https://mediate1082.github.io/trickcal-guide/apostle/veroo.html): 우울 · 딜러 · 중열 · ★1 · 티어 태생 1성
 - [블랑셰](https://mediate1082.github.io/trickcal-guide/apostle/blanchet.html): 우울 · 딜러 · 중열 · ★3 · 티어 메타 부적합

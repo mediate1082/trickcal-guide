@@ -251,16 +251,30 @@ function badgeHTML(info) {
    ⚠ `info` 가 없으면(후보 줄의 타일) 빈 문자열을 돌려준다 — 거긴 편성이 아니라
      고학년을 쓰네 마네 할 맥락이 없다. 그때는 **왼쪽 위에 성격 아이콘**이 돌아온다
      (학사모가 그 자리를 비켜 주던 것이므로 빈 채로 둘 이유가 없다). */
-function gradeMarkHTML(info) {
+/* 이름 뒤 은/는 — 마지막 한글 글자의 받침으로 고른다 (`로네(시장)` 은 `장` 을 본다) */
+function topicJosa(name) {
+    const h = [...String(name || '')].reverse().find(c => c >= '가' && c <= '힣');
+    return h && (h.charCodeAt(0) - 0xAC00) % 28 ? '은' : '는';
+}
+
+function gradeMarkHTML(info, name) {
     if (!info || info.seal === undefined) return '';
-    const seal = (info.seal || '').trim();
-    const tip = seal ? `고학년 봉인 — ${esc(seal)}` : '고학년 스킬을 사용합니다';
-    return `<span class="rc-dtile-grade${seal ? ' is-off' : ''}" data-tooltip="${tip}">
-        ${seal
-            /* 봉인 — 사용 아이콘(말풍선 + 학사모)에 빨간 X 를 올린 한 장 (2026-12-05, `Graduate_Skill_Icon_Off.webp`).
-               X 는 트릭컬 노트(공식)의 `ult-off.webp` 를 본떴다. 그쪽은 말풍선이 없어 사용 아이콘과 꼴이 달랐다 (방문자 제보) */
-            ? '<img src="./assets/icons/common_icons/Graduate_Skill_Icon_Off.webp" class="g-cap" alt="고학년 봉인">'
-            : '<img src="./assets/icons/common_icons/Graduate_Skill_Icon.webp" class="g-cap" alt="고학년">'}
+    /* 세 상태 — 빈칸(사용) · `선택` · `봉인` (2026-12-09). 예전엔 값이 곧 봉인 사유였는데 `봉인` 만 적힌 35건이
+       「고학년 봉인 — 봉인」 으로 같은 말을 두 번 했다. 그 밖의 값은 db_check 가 잡는다 (모르는 값은 봉인으로 그린다).
+       ⚠ 말풍선 앞에 이름을 둔다 — 쐐기 배치라 핀이 겹쳐 마우스가 두 핀에 걸치면 어느 사도의 말풍선인지 헷갈린다 */
+    const v = (info.seal || '').trim();
+    const st = !v ? 'use' : v === '선택' ? 'select' : 'off';
+    const who = name ? `${name}${topicJosa(name)} ` : '';
+    const G = {
+        use:    ['Graduate_Skill_Icon.webp',        '고학년',      '고학년 스킬을 사용합니다'],
+        /* 선택 — 사용 아이콘에 속 빈 주황 삼각형(프로젝트의 「주의」 관습)을 학사모 위로, 말풍선 안에 들어가게 (2026-12-09 시안 G) */
+        select: ['Graduate_Skill_Icon_Select.webp', '고학년 선택', '고학년 스킬을 상황에 따라 사용합니다'],
+        /* 봉인 — 사용 아이콘에 빨간 X 를 올린 한 장 (2026-12-05). X 는 트릭컬 노트(공식)의 `ult-off.webp` 를 본떴다.
+           그쪽은 말풍선이 없어 사용 아이콘과 꼴이 달랐다 (방문자 제보) */
+        off:    ['Graduate_Skill_Icon_Off.webp',    '고학년 봉인', '고학년 스킬을 사용하지 않습니다'],
+    }[st];
+    return `<span class="rc-dtile-grade${st === 'use' ? '' : ' is-' + st}" data-tooltip="${esc(who) + G[2]}">
+        <img src="./assets/icons/common_icons/${G[0]}" class="g-cap" alt="${G[1]}">
     </span>`;
 }
 
@@ -285,7 +299,7 @@ function buildDeckTile(char, info, noGrade) {
                      loading="lazy" decoding="async" alt=""
                      style="width:100%;height:100%;object-fit:cover;"
                      onerror="this.onerror=null;this.src='./assets/icons/chara_image/default.webp'">
-                ${(noGrade ? '' : gradeMarkHTML(info)) || `<img src="./assets/icons/personality/${encodeURIComponent(char.personality || '')}.webp"
+                ${(noGrade ? '' : gradeMarkHTML(info, char.name)) || `<img src="./assets/icons/personality/${encodeURIComponent(char.personality || '')}.webp"
                      class="rc-dtile-pers" onerror="this.remove()">`}
                 <div class="rc-dtile-row">
                     <img src="./assets/icons/role/${encodeURIComponent(char.role || '')}.webp"
@@ -474,7 +488,7 @@ function buildBoard(members, pick, freeCount, freeLabel, noGrade, bg, shardRows)
         }
         el.style.cssText = `left:${x}%;top:${y}%`;
         if (ch && !noGrade) el.classList.add('has-grade');
-        if (ch && !noGrade) el.insertAdjacentHTML('afterbegin', gradeMarkHTML(m));
+        if (ch && !noGrade) el.insertAdjacentHTML('afterbegin', gradeMarkHTML(m, ch.name));
         board.appendChild(el);
     }));
 
@@ -653,10 +667,10 @@ function groupMembers(rows, deckKey) {
             name:  (r.chara_name || '').trim(),
             col:   (r.col || '').trim(),
             row:   (r.row || '').trim(),
-            seal:  (r.high_skill || '').trim(),   // 값이 있으면 고학년 봉인 + 그 사유
+            seal:  (r.high_skill || '').trim(),   // 비면 고학년 사용 · `선택` · `봉인`
             aside: (r.aside || '').trim(),        // 필수 · 권장 · 무관 (비면 안 그림)
             /* 비면 자유, 값이 있으면 **그 자리에 고정**이고 그 값이 곧 사유다
-               (`high_skill` 과 같은 관례 — 사유가 있어야 "왜 못 옮기지" 가 안 생긴다) */
+               (사유가 있어야 "왜 못 옮기지" 가 안 생긴다) */
             fixed: (r.fixed || '').trim(),
             /* 자리가 상대에 따라 바뀌는 사도. 값이 곧 그 규칙이다 */
             move: (r.move || '').trim(),

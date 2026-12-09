@@ -12,14 +12,14 @@
   "preset": "",
   "members": [
     {"col": "후열", "row": "상", "chara_name": "뮤트", "aside": "권장"},
-    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "저학년 Only", "aside": "무관", "fixed": "4번 자리에서 버프 범위 최대"},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "무관", "fixed": "4번 자리에서 버프 범위 최대"},
     {"col": "후열", "row": "하", "chara_name": "우이(기억)", "aside": "필수", "note": "어사이드 ★2 미만이면 모모 덱"},
-    {"col": "중열", "row": "상", "chara_name": "에르핀(왕도)", "high_skill": "저학년 Only", "aside": "무관"},
+    {"col": "중열", "row": "상", "chara_name": "에르핀(왕도)", "high_skill": "봉인", "aside": "무관"},
     {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "무관", "fixed": "5번 자리에서 버프 범위 최대"},
     {"col": "중열", "row": "하", "chara_name": "리뉴아", "aside": "무관"},
     {"col": "전열", "row": "상", "chara_name": "죠안", "aside": "권장"},
     {"col": "전열", "row": "중", "chara_name": "실비아", "aside": "권장"},
-    {"col": "전열", "row": "하", "chara_name": "벨라", "high_skill": "저학년 Only", "aside": "권장"}
+    {"col": "전열", "row": "하", "chara_name": "벨라", "high_skill": "봉인", "aside": "권장"}
   ],
   "spells": [
     {"spell_name": "멋진 선배님", "count": 1},

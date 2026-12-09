@@ -11,14 +11,14 @@
   "authority": "",
   "preset": "",
   "members": [
-    {"col": "후열", "row": "중", "chara_name": "모모", "high_skill": "저학년 Only", "fixed": "가운데 배치"},
-    {"col": "후열", "row": "상", "chara_name": "우로스", "high_skill": "저학년 Only"},
+    {"col": "후열", "row": "중", "chara_name": "모모", "high_skill": "봉인", "fixed": "가운데 배치"},
+    {"col": "후열", "row": "상", "chara_name": "우로스", "high_skill": "봉인"},
     {"col": "후열", "row": "하", "chara_name": "뮤트"},
     {"col": "중열", "row": "상", "chara_name": "리뉴아"},
     {"col": "중열", "row": "중", "chara_name": "비비(신성)", "fixed": "가운데 배치"},
-    {"col": "중열", "row": "하", "chara_name": "에르핀(왕도)", "high_skill": "저학년 Only"},
+    {"col": "중열", "row": "하", "chara_name": "에르핀(왕도)", "high_skill": "봉인"},
     {"col": "전열", "row": "상", "chara_name": "디아나(왕년)"},
-    {"col": "전열", "row": "중", "chara_name": "벨라", "high_skill": "저학년 Only", "fixed": "가운데 배치"},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "high_skill": "봉인", "fixed": "가운데 배치"},
     {"col": "전열", "row": "하", "chara_name": "실비아"}
   ],
   "spells": [

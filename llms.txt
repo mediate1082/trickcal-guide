@@ -3,8 +3,8 @@
 > 트릭컬 리바이브(모바일 게임) 사도별 스킬 · 어사이드 · 부가 효과와 스킬 강화 추천을 정리한 비영리 팬 사이트 「트릭컬 사도 가이드」의 데이터입니다.
 
 - 사이트: https://mediate1082.github.io/trickcal-guide/
-- 데이터 버전: v2.34.5
-- 생성일: 2026-12-09
+- 데이터 버전: v2.34.6
+- 생성일: 2026-12-11
 - 사도 수: 139
 
 ## 인용
@@ -71,7 +71,7 @@
 - [디아나(왕년)](https://mediate1082.github.io/trickcal-guide/apostle/diana-yester.html): 냉정 · 딜러 · 전열 · ★3 · 티어 성격덱
 - [레이지](https://mediate1082.github.io/trickcal-guide/apostle/lazy.html): 냉정 · 딜러 · 후열 · ★1 · 티어 태생 1성
 - [레테](https://mediate1082.github.io/trickcal-guide/apostle/lethe.html): 냉정 · 탱커 · 전열 · ★2 · 티어 메타 부적합
-- [리코타](https://mediate1082.github.io/trickcal-guide/apostle/ricota.html): 냉정 · 탱커 · 전열 · ★3 · 티어 성격덱
+- [리코타](https://mediate1082.github.io/trickcal-guide/apostle/ricota.html): 냉정 · 탱커 · 전열 · ★3 · 티어 메타픽
 - [멜루나](https://mediate1082.github.io/trickcal-guide/apostle/meluna.html): 냉정 · 서포터 · 후열 · ★3 · 티어 메타 부적합
 - [바롱](https://mediate1082.github.io/trickcal-guide/apostle/barong.html): 냉정 · 딜러 · 전열 · ★3 · 티어 메타 부적합
 - [베니(베니)](https://mediate1082.github.io/trickcal-guide/apostle/beni-beni.html): 냉정 · 딜러 · 후열 · ★3 · 티어 메타 부적합

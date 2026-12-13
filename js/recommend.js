@@ -516,18 +516,19 @@ function buildBoard(members, pick, freeCount, freeLabel, noGrade, bg, shardRows)
         zone.appendChild(ul);
     }
 
-    /* 사도별 메모는 **접어 둔다.** 보드에서 핀에 띄울 자리가 없어 여태 어디에도
-       안 나왔는데(레졸의 배치 4분기가 그랬다), 그렇다고 펼쳐 두면 보드보다 글이 길어진다. */
+    /* 사도별 메모는 **펼쳐 둔다** (2026-12-14). 보드에서 핀에 띄울 자리가 없어 여태 어디에도
+       안 나왔는데(레졸의 배치 4분기가 그랬다), 예전엔 보드보다 글이 길어진다고 접어 뒀다 —
+       접혀 있으면 아무도 안 열어 봐서 기본을 바꿨다. 버튼으로 접을 수는 있다. */
     const noted = members.filter(m => (m.note || '').trim() && !isFreeSlot(m.name));
     if (noted.length) {
         const wrapN = document.createElement('div');
         wrapN.className = 'rc-board-notes';
         const id = 'bn' + Math.random().toString(36).slice(2, 8);
         wrapN.innerHTML =
-            `<button type="button" class="rc-notes-btn" aria-expanded="false" aria-controls="${id}">
+            `<button type="button" class="rc-notes-btn" aria-expanded="true" aria-controls="${id}">
                  사도별 배치 메모 <span class="rc-notes-caret" aria-hidden="true">▾</span>
              </button>
-             <div class="rc-notes-body" id="${id}" hidden></div>`;
+             <div class="rc-notes-body" id="${id}"></div>`;
         /* ⚠ **후보 줄(`.rc-alt`)을 그대로 쓴다.** 같은 페이지에서 "사도 + 딸린 설명" 이
              두 가지 꼴로 보이면 안 된다 — 카드도 음각 박스도 저쪽 양식을 빌린다. */
         const bodyN = wrapN.querySelector('.rc-notes-body');

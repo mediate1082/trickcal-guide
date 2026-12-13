@@ -6,11 +6,13 @@
      이 파일은 **그리기만** 한다 — 여기서 CSV 를 따로 읽으면 요청이 한 번에 안 나간다 (CLAUDE.md 「다음 페이지 미리 받기」)
    ⚠ 대충돌 1.0(`crash`)도 같은 상자를 쓴다 (`buildCrash2Panel` 의 `is2`) */
 
-let esc, iconUrl, BOSS_STATES, SHARD_ART, CC_PICKER, STATE_INFO;
+let esc, iconUrl, BOSS_STATES, SHARD_ART, CC_PICKER, STATE_INFO, PATTERN_ED;
 /* 지금 그리는 분류의 보스 상태 (이름 → 상태). `BOSS_STATES` 는 보스 키 → 이 맵 두 겹이다 */
 let STATES = new Map();
 export function setup(ctx) {
     ({ esc, iconUrl, bossStates: BOSS_STATES, shardArt: SHARD_ART, ccPicker: CC_PICKER, stateInfo: STATE_INFO } = ctx);
+    /* 패턴 카드 편집 갈고리 — 시안 편집기(`tools/crash1/crash1-preview.html`)만 준다. 사이트는 안 준다 */
+    PATTERN_ED = ctx.patternEd || null;
 }
 
 /* 덱 편성판 **오른쪽**에 서는 파편 레벨 스트립.
@@ -122,6 +124,9 @@ export function buildCrash2Panel(sec) {
     const box = document.createElement('div');
     box.className = 'rc-crash2';
     if (boss && boss.personality) box.dataset.personality = boss.personality;
+    /* 대충돌 1.0 은 초상화 뒤에 **인게임 전투 배경**(성격별 다섯 장)을 깐다 (2026-12-13 사용자).
+       2.0 은 예전 로비 밤하늘 그대로 — 그쪽은 `.rc-boss-portrait` 기본값이다 */
+    if (boss && !sec.key.startsWith('crash2')) box.dataset.c1 = '';
     wrap.appendChild(box);
 
     /* ── 머리 — 초상화 + 서술 줄들 ───────────────────────────
@@ -215,6 +220,18 @@ export function buildCrash2Panel(sec) {
         });
         r.querySelector('.rc-crash2-rowhead').appendChild(vs);
         applyView();
+        /* 접기 — 프론티어 머리 줄의 「접기」(`.fp-allfold`)와 같은 부품 (2026-12-13 사용자).
+           대충돌은 패턴이 적어 전부 「주요 패턴」 한 묶음이라, 프론티어의 「일반 패턴」 접기 자리가 없었다.
+           펼친 채로 시작한다. 접힌 동안 영상은 화면에 안 들어오므로 IntersectionObserver 가 알아서 멈춘다 */
+        const fold = document.createElement('button');
+        fold.type = 'button'; fold.className = 'fp-fold fp-allfold';
+        fold.setAttribute('aria-expanded', 'true'); fold.textContent = '접기';
+        fold.addEventListener('click', () => {
+            const open = fold.getAttribute('aria-expanded') !== 'true';
+            fold.setAttribute('aria-expanded', String(open)); fold.textContent = open ? '접기' : '펼치기';
+            g.hidden = !open; r.classList.toggle('is-folded', !open);
+        });
+        r.querySelector('.rc-crash2-rowhead').appendChild(fold);
         /* 크게 보기 — 프론티어의 라이트박스(`openLb`)를 그대로 쓴다. frontier.js 는 **누를 때** 받는다
            (대충돌만 보는 사람에게 30KB 를 미리 싣지 않으려고) */
         g.addEventListener('click', e => {
@@ -266,7 +283,9 @@ const CHIP_ICON = {
     first: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.3 1.5"/></svg>',
     cycle: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 6.2A5.4 5.4 0 0 0 3.4 5"/><path d="M3.2 2.6V5.2h2.6"/><path d="M2.8 9.8A5.4 5.4 0 0 0 12.6 11"/><path d="M12.8 13.4v-2.6h-2.6"/></svg>',
 };
-const CHIP_TIP = { first: '첫 사용', cycle: '주기' };
+CHIP_ICON.cond = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 1.8 3.6 9h4l-.8 5.2L12.4 7h-4z"/></svg>';
+CHIP_ICON.target = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/><circle cx="8" cy="8" r=".6" fill="currentColor"/></svg>';
+const CHIP_TIP = { first: '첫 사용', cycle: '주기', cond: '발동 조건', target: '범위' };
 const chipHtml = (k, v) => `<span class="fp-chip" data-k="${k}" data-tooltip="${CHIP_TIP[k]}">${CHIP_ICON[k]}<b>${v}</b></span>`;
 
 /* 왼쪽 위 종류 칩 — 프론티어 `KIND` 와 같은 값. `label` 칸에 키를 적는다 (비면 스킬) */
@@ -276,6 +295,14 @@ const PATTERN_KIND = {
     mark:   { label: '표식', c: 'var(--neutral)' },
     sp:     { label: 'SP',   c: 'var(--term-accent)' },
 };
+/* 카드의 글 칸 하나. 편집기가 갈고리(`PATTERN_ED`)를 주면 그쪽이 칸을 만든다 — 빈 칸도 자리를 낸다 */
+const pfield = (p, col, tag, cls, html) => PATTERN_ED ? PATTERN_ED(p, col, tag, cls, html)
+    : (html ? `<${tag}${cls ? ` class="${cls}"` : ''}>${html}</${tag}>` : '');
+const val = (p, col) => String(p[col] || '').trim();
+
+/* 패턴 카드 — 영상 · 이름 · 칩 · 설명 · 피해 · 부가 효과 · 대처 (2026-12-13, 대충돌 1.0 크르브르스부터).
+   ⚠ 칸이 비면 그 줄은 안 낸다 — 냥만 타워처럼 이름 · 설명만 있는 옛 카드는 예전 모습 그대로다.
+   열은 `Crash2_Boss_Skills` 의 `cond` · `target` · `dmg` · `eff`(` | ` 로 가름) · `counter` (CRASH2.md) */
 function bossPatternCard(p) {
     const vurl = v => new URL('assets/video/crash2/' + v + '.webm', document.baseURI).href;
     const src = vurl((p.icon || '').trim());
@@ -287,12 +314,21 @@ function bossPatternCard(p) {
             <button type="button" aria-pressed="true" data-src="${esc(src)}">${esc(names[0])}</button>
             <button type="button" aria-pressed="false" data-src="${esc(vurl(alt))}">${esc(names[1] || '')}</button></div>` : '';
     const k = PATTERN_KIND[kindKey || ''] || PATTERN_KIND.skill;
-    /* 첫 사용 · 주기 칩 — 프론티어 패턴 카드의 칩(`.fp-chip`)과 같은 꼴·문구. 값은 `first` · `cycle` 열 (초, 게임 시간) */
+    /* 칩 — 첫 사용 · 주기(초, 게임 시간) · 발동 조건 · 범위. 프론티어 패턴 카드의 칩(`.fp-chip`)과 같은 꼴 */
     const chips = [];
-    const first = (p.first || '').trim(), cycle = (p.cycle || '').trim();
-    if (first) chips.push(chipHtml('first', first === '0' ? '개전 즉시' : `${esc(first)}초에 첫 사용`));
-    if (cycle) chips.push(chipHtml('cycle', `${esc(cycle)}초마다`));
-    return `<article class="fp-card">
+    const first = val(p, 'first'), cycle = val(p, 'cycle');
+    const chip = (key, html) => `<span class="fp-chip" data-k="${key}" data-tooltip="${CHIP_TIP[key]}">${CHIP_ICON[key]}${html}</span>`;
+    const edChip = (key, show) => (val(p, key) || PATTERN_ED) ? chip(key, pfield(p, key, 'b', '', show)) : '';
+    if (first || PATTERN_ED) chips.push(edChip('first', first === '0' ? '개전 즉시' : first ? `${esc(first)}초에 첫 사용` : ''));
+    if (cycle || PATTERN_ED) chips.push(edChip('cycle', cycle ? `${esc(cycle)}초마다` : ''));
+    chips.push(edChip('cond', bossMark(val(p, 'cond'))));
+    chips.push(edChip('target', bossMark(val(p, 'target'))));
+    const effs = val(p, 'eff').split('|').map(e => e.trim()).filter(Boolean)
+        .map(e => `<span class="fp-eff">${bossMark(e)}</span>`).join('');
+    const dmg = pfield(p, 'dmg', 'dd', '', bossMark(val(p, 'dmg')));
+    const eff = pfield(p, 'eff', 'dd', 'fp-effs', effs);
+    const counter = pfield(p, 'counter', 'span', '', bossMark(val(p, 'counter')));
+    return `<article class="fp-card"${p._i != null ? ` data-prow="${p._i}"` : ''}>
         <div class="fp-stage">
             <span class="fp-kind" style="--c:${k.c}">${k.label}</span><span class="fp-load">불러오는 중</span>
             <video data-src="${esc(src)}" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -301,9 +337,14 @@ function bossPatternCard(p) {
             ${swap}
         </div>
         <div class="fp-body">
-            <h4 class="fp-name">${esc(p.name)}</h4>
-            ${chips.length ? `<div class="fp-chips">${chips.join('')}</div>` : ''}
-            ${(p.desc || '').trim() ? `<p class="fp-desc">${bossMark(p.desc)}</p>` : ''}
+            ${pfield(p, 'name', 'h4', 'fp-name', esc(val(p, 'name')))}
+            ${chips.filter(Boolean).length ? `<div class="fp-chips">${chips.join('')}</div>` : ''}
+            ${pfield(p, 'desc', 'p', 'fp-desc', bossMark(val(p, 'desc')))}
+            ${dmg || eff ? `<dl class="fp-rows">
+                ${dmg ? `<div class="fp-row"><dt>피해</dt>${dmg}</div>` : ''}
+                ${eff ? `<div class="fp-row"><dt>부가 효과</dt>${eff}</div>` : ''}
+            </dl>` : ''}
+            ${counter ? `<div class="fp-counter"><strong>대처</strong>${counter}</div>` : ''}
         </div>
     </article>`;
 }

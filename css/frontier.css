@@ -91,6 +91,9 @@ html.fp-lb-open { overflow: hidden; }
 .fp-chip[data-k="first"]  { --pale: var(--neutral-pale); --soft: var(--neutral-soft); --txt: var(--neutral-text); }
 .fp-chip[data-k="cycle"]  { --pale: var(--buff-pale);    --soft: var(--buff-soft);    --txt: var(--buff-text); }
 .fp-chip[data-k="target"] { --pale: var(--debuff-pale);  --soft: var(--debuff-soft);  --txt: var(--debuff-text); }
+/* 발동 조건 (대충돌 패턴 카드 — `HP 50%` · `일반 공격 3회마다`). 따로 토큰이 없어 호박색을 카드 바탕에 섞는다 */
+.fp-chip[data-k="cond"]   { --pale: color-mix(in srgb, #F0A020 16%, var(--modal-card-bg)); --soft: color-mix(in srgb, #F0A020 50%, var(--modal-card-bg));
+                            --txt: color-mix(in srgb, #B86A00 75%, var(--text-heading)); }
 .fp-desc { font-size: .88rem; line-height: 1.6; color: var(--text-body); margin: 0; word-break: keep-all; }
 .fp-desc b { color: var(--text-heading); }
 

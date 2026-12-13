@@ -325,6 +325,15 @@
                 35% 26% / 420% no-repeat;
     border: 2px solid var(--p-edge, var(--border-soft));
 }
+/* 대충돌 1.0 — 성격별 인게임 전투 배경(`Dimension_BG_*`, 원본 `rawsprites/dimensionalclash/bg_*`).
+   통째로 높이에 맞춰 가운데를 쓴다 (구슬 · 바닥 불꽃이 다 보이게, 2026-12-13 사용자 선택).
+   ⚠ 밝은 배경이라 초상화가 조금 묻힌다 — 사용자가 감수하기로 함 */
+.rc-crash2[data-c1] .rc-boss-portrait { background: #1a1a2e center / cover no-repeat; }
+.rc-crash2[data-c1][data-personality="활발"] .rc-boss-portrait { background-image: url('../assets/icons/dimension/Dimension_BG_Jolly.webp'); }
+.rc-crash2[data-c1][data-personality="냉정"] .rc-boss-portrait { background-image: url('../assets/icons/dimension/Dimension_BG_Cool.webp'); }
+.rc-crash2[data-c1][data-personality="광기"] .rc-boss-portrait { background-image: url('../assets/icons/dimension/Dimension_BG_Mad.webp'); }
+.rc-crash2[data-c1][data-personality="순수"] .rc-boss-portrait { background-image: url('../assets/icons/dimension/Dimension_BG_Naive.webp'); }
+.rc-crash2[data-c1][data-personality="우울"] .rc-boss-portrait { background-image: url('../assets/icons/dimension/Dimension_BG_Gloomy.webp'); }
 /* ⚠⚠ 그림을 **레이아웃에서 뺀다**. 흐름에 두면 202px 짜리 원본이 줄 높이를 거꾸로
      밀어올려, 맞추려던 높이가 오히려 초상화 쪽에 끌려간다. */
 .rc-boss-portrait img {
@@ -381,6 +390,8 @@
 /* 주요 패턴 머리글 오른쪽 끝 — 보기 방식 전환 (`.fp-viewsw`, frontier.css). 구분선(::after) 뒤로 보내고 머리글 크기에 맞춰 줄인다 */
 .rc-crash2-rowhead .fp-viewsw { order: 1; margin-left: 0; letter-spacing: 0; }
 .rc-crash2-rowhead .fp-view-btn { padding: 4px 12px; font-size: .78rem; }
+/* 그 뒤 — 접기 (`.fp-fold`, frontier.css). 보기 전환보다 오른쪽. 프론티어의 `order: 0` 을 덮는다 */
+.rc-crash2-rowhead .fp-allfold { order: 2; padding: 4px 12px; font-size: .78rem; letter-spacing: 0; }
 
 /* 시즌 규칙 행 — **제 상자를 쓴다.** 블롭 그림 하나와 규칙 한 줄뿐이라 상자가 없으면
    앞뒤 행 사이에 덩그러니 떠 보인다 (다른 둘은 카드가 바탕을 만들어 준다). */

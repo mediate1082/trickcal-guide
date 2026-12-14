@@ -1,0 +1,29 @@
+{
+  "deck_key": "crash_curburus_2",
+  "sec_key": "crash_curburus",
+  "deck_name": "볼할배용 덱",
+  "deck_sub": "치명 저항 혹은 치명 피해 저항 컷을 넘겨서 생존에 신경이 덜 쓰이는 상위권용 덱입니다. \n이상적인 상황에만 사용할 수 있는 덱이므로, 필요에 따라서 하단 후보들을 딜러대신 투입하세요.\n참고:https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=4004710",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "BG_Jolly",
+  "personality": "",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "전열", "row": "상", "chara_name": "실비아", "aside": "필수", "artifact": ["{버프 지원}", "자유", "자유"]},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "high_skill": "봉인", "aside": "필수", "artifact": ["나이아의 돌고래 물총", "힐데의 간호복"]},
+    {"col": "전열", "row": "하", "chara_name": "리코타", "aside": "필수", "artifact": ["30KG 케틀벨", "힐데의 간호복"]},
+    {"col": "중열", "row": "상", "chara_name": "에르핀(왕도)", "high_skill": "봉인", "aside": "무관", "artifact": ["에르핀의 지팡이", "다야의 다이아몬드 커터", "블랑셰의 유리 파랑새"], "note": "치명타 컷을 넘기지 못했다면 다이아몬드 커터를 섞고, 넘겼다면 파랑새를 몰아줍니다."},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "aside": "무관", "artifact": ["제이드의 비싼 만년필", "프리클의 여왕 대리 인장", "{마법딜}"]},
+    {"col": "중열", "row": "하", "chara_name": "아일라", "aside": "권장", "artifact": ["제이드의 비싼 만년필", "프리클의 여왕 대리 인장", "볼케니카 특산 과일 주스"]},
+    {"col": "후열", "row": "상", "chara_name": "뮤트", "aside": "필수", "artifact": ["{마법딜}"]},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "aside": "권장", "artifact": ["{물리딜}"]},
+    {"col": "후열", "row": "하", "chara_name": "우이(기억)", "aside": "필수", "artifact": ["{마법딜}"]}
+  ],
+  "swaps": [
+    {"from": "벨라", "chara_name": "네티", "note": "벨라 대신 투입하여 조금 더 생존에 방점을 두는 경우에 투입합니다. 고학년 사용하지 않습니다."},
+    {"from": "뮤트", "chara_name": "롤렛", "note": "뮤트 대신 투입하여 리코타 고학년 쿨다운 감소를 노립니다. 어사이드 필수입니다. 고학년은 사용하지 않습니다."},
+    {"from": "에르핀(왕도)", "chara_name": "우이", "note": "에르핀(왕도)를 제외하고서라도 3분 풀딜을 목표로 할 때 투입합니다. 우이를 넣는 경우 메인딜은 리코타와 우이(기억) 혹은 뮤트가 맡습니다."}
+  ]
+}

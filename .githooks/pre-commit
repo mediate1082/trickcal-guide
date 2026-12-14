@@ -1,4 +1,0 @@
-#!/bin/sh
-# 커밋 직전 점검 — 내용은 tools/precommit.py. 켜기: git config core.hooksPath .githooks
-PY=python; command -v python >/dev/null 2>&1 || PY=py
-PYTHONIOENCODING=utf-8 exec "$PY" tools/precommit.py

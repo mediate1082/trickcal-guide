@@ -1,5 +1,8 @@
-const { openDetailModal, switchTab, updateLowSkillLv, updateHighSkillLv, toggleQuickFilter, updateSegmentedIndicator, uniqueDebuffs }
-    = await import('./ui.js?v=' + (window.APP_VERSION || ''));
+/* ui.js(상세 모달)와 detail-data.js(모달 데이터 묶음)를 같이 받는다 — 묶음은 사도 추천 · 사도 페이지 · 편집기와 공용 */
+const [{ openDetailModal, switchTab, updateLowSkillLv, updateHighSkillLv, toggleQuickFilter, updateSegmentedIndicator, uniqueDebuffs },
+       { DETAIL_FILES, DETAIL_OPTIONAL, buildDetailCtx }]
+    = await Promise.all([import('./ui.js?v=' + (window.APP_VERSION || '')),
+                         import('./detail-data.js?v=' + (window.APP_VERSION || ''))]);
 
 /* 테마 로직은 theme.js 로 분리됨 (window.toggleTheme) */
 
@@ -39,24 +42,9 @@ let db = [],
 let isAscending = true, selectedStatees = new Set(), pendingStatees = new Set(), currentFilterTab = 'all';
 
 // [3] HTML onclick 이벤트와 연결하기
-window.openDetailModal = (char) => {
-    // ui.js로 모든 DB 뭉치를 전달.
-    openDetailModal(char, {
-        debuffDB,
-        buffDB,
-        lowSkillDB,
-        highSkillDB,
-        allStateDB,
-        debuffDescDB,
-        normalAtkDB,
-        asideDB,
-        spDB,
-        battleItemDB,
-        immunityDB,
-        artifactDB,
-        attachDB
-    });
-};
+/* 묶음은 `detail-data.js` 의 `buildDetailCtx` 가 만든다 (loadExternalData) */
+let detailCtx = null;
+window.openDetailModal = (char) => openDetailModal(char, detailCtx);
 
 /* `navigateApostle` 은 ui.js 가 단다 (사도 추천과 공용). 순서는 `window.currentDisplayedList` */
 
@@ -119,62 +107,25 @@ function makeStarHTML(rarity) {
 
 // [4] 데이터 로직 및 필터 함수들
 
-/* 운용 정보 탭 데이터(`Usage_DB.csv`)를 사도 행에 붙인다.
-   강화 추천 레벨(`low/high_grade`) · 변경점 · 종합 평가(`note`) · 세부 역할 · 고학년/어사이드 판단이
-   `DB.csv` 에서 이 파일로 옮겨 갔다 — 붙여 두면 `char.low_grade` 를 읽던 코드는 그대로 돈다.
-   ⚠ 사도 추천(`recommend.js`)에도 같은 함수가 있다. 둘 다 고칠 것 */
-function mergeUsage(db, usage) {
-    const U = new Map(usage.map(r => [(r.name || '').trim(), r]));
-    db.forEach(c => { const u = U.get((c.name || '').trim()); if (u) Object.assign(c, u); });
-}
-
 async function loadExternalData() {
     try {
         const v = window.APP_VERSION || '';
-        // info.txt 는 도움말 모달이 HTML 로 옮겨가면서 폐기됨 (v1.4.13)
-        const [res1, res2, res3, res4, res6, res7, res8, res9, res10, res11, res12, res13, res14, res15, res16, res17] = await Promise.all([
-            fetch(`./data/DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/debuff_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/debuff_desc_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/high_skill_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/buff_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/buff_desc_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/normal_Atk_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/low_skill_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/aside_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/sp_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/battle_item_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/Immunity_DB.csv?v=${v}`).then(res => res.text()),
-            fetch(`./data/Usage_DB.csv?v=${v}`).then(res => res.text()),
+        /* ⚠ 한 번에 요청한다 — 모달 표(`DETAIL_FILES`, detail-data.js) + 이 페이지만 쓰는 별명 표 */
+        const get = f => fetch(`./data/${f}.csv?v=${v}`).then(r => r.ok ? r.text() : (DETAIL_OPTIONAL.has(f) ? '' : r.text()));
+        const opt = (f, p) => DETAIL_OPTIONAL.has(f) ? p.catch(() => '') : p;
+        const [texts, aliasT] = await Promise.all([
+            Promise.all(DETAIL_FILES.map(f => opt(f, get(f)))),
             // 별명 표는 없어도 검색만 본명으로 돌아가면 된다 — 실패해도 페이지를 세우지 않는다
             fetch(`./data/alias_DB.csv?v=${v}`).then(res => res.ok ? res.text() : '').catch(() => ''),
-            // 부가 효과 수치 — 조건이 `애착 아티팩트` 인 효과는 애착 아티팩트 표에서 찾는다 (effect-values.js). 없어도 띠만 안 그린다
-            fetch(`./data/artifact_DB.csv?v=${v}`).then(res => res.ok ? res.text() : '').catch(() => ''),
-            fetch(`./data/Artifact_Attach.csv?v=${v}`).then(res => res.ok ? res.text() : '').catch(() => ''),
         ]);
 
         const cfg = { header: true, skipEmptyLines: true, transformHeader: h => h.trim() };
-        db = Papa.parse(res1, cfg).data;
-        mergeUsage(db, Papa.parse(res14, cfg).data);
-        debuffDB = Papa.parse(res2, cfg).data;
-        debuffDescDB = Papa.parse(res3, cfg).data;
-        highSkillDB = Papa.parse(res4, cfg).data;
-        buffDB = Papa.parse(res6, cfg).data;
-        buffDescDB = Papa.parse(res7, cfg).data;
-        normalAtkDB = Papa.parse(res8, cfg).data;
-        lowSkillDB = Papa.parse(res9, cfg).data;
-        asideDB = Papa.parse(res10, cfg).data;
-        spDB = Papa.parse(res11, cfg).data;
-        battleItemDB = Papa.parse(res12, cfg).data;
-        immunityDB = Papa.parse(res13, cfg).data;
-        if (res15) aliasMap = buildAliasMap(Papa.parse(res15, cfg).data, '사도');
-        artifactDB = res16 ? Papa.parse(res16, cfg).data : [];
-        attachDB = res17 ? Papa.parse(res17, cfg).data : [];
-
-        allStateDB = [...buffDescDB, ...debuffDescDB];
-        window._battleItemDB = battleItemDB;
-        window._immunityDB = immunityDB;
-        syncBattleItemTags();
+        const T = Object.fromEntries(DETAIL_FILES.map((f, i) => [f, texts[i] ? Papa.parse(texts[i], cfg).data : []]));
+        ({ db, ctx: detailCtx } = buildDetailCtx(T));
+        /* 필터 · 정렬이 쓰는 이름들 — 묶음과 **같은 배열**을 가리킨다 */
+        ({ debuffDB, buffDB, lowSkillDB, highSkillDB, allStateDB, buffDescDB, debuffDescDB,
+           normalAtkDB, asideDB, spDB, battleItemDB, immunityDB, artifactDB, attachDB } = detailCtx);
+        if (aliasT) aliasMap = buildAliasMap(Papa.parse(aliasT, cfg).data, '사도');
 
         window._tmDB = db;
 
@@ -428,9 +379,6 @@ window.clearAttrFilter = function () {
     _updateAttrFilterCount();
 };
 
-/* 배틀 아이템 태그 → '무작위 배틀 아이템 생성' 상태 태그로 동기화.
- * battle_item_DB.csv 를 단일 출처로 삼아, 아이템이 추가/수정돼도
- * 부가 효과 필터가 자동으로 따라오게 한다. (수기 관리 시 어긋나는 것을 방지) */
 /* ── 제어 면역 ────────────────────────────────────────────────────────────
  * `Immunity_DB.csv` 가 "누가 어느 스킬로 무엇을 막는가" 의 단일 출처다.
  * 막는 대상이 사도마다 달라서(우이(기억)은 도발만) `buff_desc_DB` 의 설명 한 줄로는
@@ -464,7 +412,7 @@ function immunityTargets(charName, type, buffName) {
 }
 
 /* 부가 효과 필터에 낼 선택지. 표에 쓰인 대상에서 `{상태} 면역` 을 만들어 낸다 —
- * 표에 사도를 더하면 필터가 알아서 따라온다 (`syncBattleItemTags` 와 같은 뜻). */
+ * 표에 사도를 더하면 필터가 알아서 따라온다 (detail-data.js 의 `syncBattleItemTags` 와 같은 뜻). */
 /* 고유 디버프 — 거는 사도가 1명뿐인 디버프를 가진 사도 (2026-12-05, 냥냥 타워의 디버프 종류 세기 기믹).
  * `개전` 처럼 상태 마스터에 없는 선택지라 여기서 만든다. 셈은 부가 효과 탭의 「고유」 칩과 같은 `uniqueDebuffs`(ui.js).
  * ⚠ 마스터의 `tag` 로 넣지 말 것 — 누가 고유인지는 사도를 더할 때마다 바뀌어 손으로 적으면 어긋난다 */
@@ -479,19 +427,6 @@ function immunityFilterTags() {
         }));
     if (out.size) out.add('제어 면역');   // 세부를 안 가리고 통째로 찾는 길
     return out;
-}
-
-function syncBattleItemTags() {
-    const st = allStateDB.find(d => d.state_name === '무작위 배틀 아이템 생성');
-    if (!st || !battleItemDB.length) return;
-
-    const tags = new Set();
-    battleItemDB.forEach(r => (r.tag || '').split(',').forEach(t => {
-        const v = t.trim();
-        if (v) tags.add(v);
-    }));
-    tags.add('배틀 아이템 생성');          // 생성 효과 자체로도 검색되도록
-    st.tag = [...tags].join(',');
 }
 
 function setupFilterModal() { refreshFilterList(); }

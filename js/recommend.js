@@ -6,8 +6,11 @@
    복제해 쓰다가 떼어냈습니다 — 저/고 강화 게이지는 여기서 답할 질문이 아닙니다.  */
 
 /* ui.js 는 상세 모달 전용. closeDetailModal·toggleSkillMode 등은 import 시 자동 등록됩니다. */
-const { openDetailModal, switchTab, updateLowSkillLv, updateHighSkillLv, toggleQuickFilter, deckTagBoxes }
-    = await import('./ui.js?v=' + (window.APP_VERSION || ''));
+/* 모달 데이터 묶음(detail-data.js)도 같이 받는다 — 스킬 가이드 · 사도 페이지 · 편집기와 공용 */
+const [{ openDetailModal, switchTab, updateLowSkillLv, updateHighSkillLv, toggleQuickFilter, deckTagBoxes },
+       { DETAIL_FILES, buildDetailCtx }]
+    = await Promise.all([import('./ui.js?v=' + (window.APP_VERSION || '')),
+                         import('./detail-data.js?v=' + (window.APP_VERSION || ''))]);
 /* 프론티어 보스 패턴 섹션 — 편집기(`tools/frontier/`)와 같이 쓰는 모듈 (`FRONTIER.md`).
    ⚠ 미리 싣지 않는다 — 살아 있는 프론티어 분류가 있을 때만 `loadMod('frontier')` 가 채운다 (아래 「시즌 콘텐츠 모듈」) */
 let buildFrontier, frontierFrom, buildAuthority, authorityButton, authorityPlain;
@@ -2261,30 +2264,16 @@ function render(secDefs, recs, dbMap, chipDefs, deckDefs, swapRows, memberRows,
     }
 }
 
-/* ── 상세 모달용 데이터 컨텍스트 ────────────────────────────────
-   main.js 와 동일한 DB 묶음을 만들어 ui.js 에 넘깁니다.            */
+/* ── 상세 모달 연결 — 묶음은 `detail-data.js` 의 `buildDetailCtx` 가 만든다 ── */
 function wireDetailModal(ctx) {
     window.openDetailModal = (char) => openDetailModal(char, ctx);
     window.switchTab = switchTab;
     window.updateLowSkillLv = (lv, name) => updateLowSkillLv(lv, name, ctx.lowSkillDB);
     window.updateHighSkillLv = (lv, name) => updateHighSkillLv(lv, name, ctx.highSkillDB);
     window.toggleQuickFilter = (type) => toggleQuickFilter(type);
-    window._battleItemDB = ctx.battleItemDB;
 
     /* `navigateApostle`·Esc·스와이프는 ui.js 가 단다 (스킬 가이드와 공용).
        순서는 `activateTab` 이 채우는 `window.currentDisplayedList` */
-}
-
-/* '무작위 배틀 아이템 생성' 상태에 배틀 아이템 태그를 합쳐 넣는다 (main.js 와 동일) */
-function syncBattleItemTags(allStateDB, battleItemDB) {
-    const st = allStateDB.find(d => d.state_name === '무작위 배틀 아이템 생성');
-    if (!st || !battleItemDB.length) return;
-    const tags = new Set();
-    battleItemDB.forEach(r => (r.tag || '').split(',').forEach(t => {
-        const v = t.trim(); if (v) tags.add(v);
-    }));
-    tags.add('배틀 아이템 생성');
-    st.tag = [...tags].join(',');
 }
 
 (async function init() {
@@ -2293,16 +2282,13 @@ function syncBattleItemTags(allStateDB, battleItemDB) {
     const get = f => fetch(`./data/${f}?v=${v}`).then(r => r.text());
     try {
         /* ⚠ CSV 는 **한 번에** 요청한다 (CLAUDE.md 「다음 페이지 미리 받기」) */
-        const files = ['Recommend_Sections.csv', 'Recommend_Chara.csv', 'Recommend_Chips.csv',
-                'DB.csv', 'debuff_DB.csv', 'debuff_desc_DB.csv',
-                'high_skill_DB.csv', 'buff_DB.csv', 'buff_desc_DB.csv', 'normal_Atk_DB.csv',
-                'low_skill_DB.csv', 'aside_DB.csv', 'sp_DB.csv', 'battle_item_DB.csv',
-                'artifact_DB.csv', 'Immunity_DB.csv',
+        /* 이 페이지 표 + 상세 모달 표(`DETAIL_FILES`, detail-data.js — 모달이 새 표를 읽으면 거기만 고친다) */
+        const own = ['Recommend_Sections.csv', 'Recommend_Chara.csv', 'Recommend_Chips.csv',
                 'Crash2_Boss.csv', 'Crash2_Boss_Skills.csv', 'Crash2_Lines.csv',
-                'Crash2_Shards.csv', 'Usage_DB.csv', 'Artifact_Tags.csv',
+                'Crash2_Shards.csv', 'Artifact_Tags.csv',
                 'spell_DB.csv',
-                'Frontier_Patterns.csv', 'Frontier_Gimmicks.csv', 'Frontier_States.csv',
-                'Artifact_Attach.csv'];   // 부가 효과 수치의 애착 아티팩트 출처 (effect-values.js)
+                'Frontier_Patterns.csv', 'Frontier_Gimmicks.csv', 'Frontier_States.csv'];
+        const files = [...own, ...DETAIL_FILES.map(f => f + '.csv')];
         const reqs = files.map(get);
         /* 추천 덱 — 덱 하나당 JSON 한 장 (`js/decks.js`, 2026-12-03). CSV 와 **같이** 받기 시작한다.
            돌려받는 건 예전 CSV 다섯 장(Decks · Deck_Members · Deck_Swaps · Deck_Spells · Crash2_Deck_Shards)과 같은 행 */
@@ -2319,41 +2305,21 @@ function syncBattleItemTags(allStateDB, battleItemDB) {
                 return used ? loadMod('frontier') : null;
             })
             .catch(() => null);
-        const [secT, rec, chipT, dbT, debuffT, debuffDescT, highT, buffT, buffDescT, normalT, lowT, asideT, spT, itemT, artT, immT,
-               bossT, bossPartT, lineT, shardT, usageT, artTagT, spellT,
-               frPatT, frGimT, frStT, attachT] =
-            await Promise.all(reqs);
+        const texts = await Promise.all(reqs);
+        const [secT, rec, chipT, bossT, bossPartT, lineT, shardT, artTagT, spellT, frPatT, frGimT, frStT] = texts;
         const DK = await deckReq;
         /* 프론티어 모듈을 다 받을 때까지 기다린다 — render 의 `frontierFrom` 이 쓴다 */
         await frWait;
         const P = t => Papa.parse(t, cfg).data;
 
-        const db = P(dbT);
-        /* 운용 정보 탭 데이터 — `main.js` 의 `mergeUsage` 와 같은 일 (거기 주석 참조) */
-        const usage = new Map(P(usageT).map(r => [(r.name || '').trim(), r]));
-        db.forEach(c => { const u = usage.get((c.name || '').trim()); if (u) Object.assign(c, u); });
-        const buffDescDB = P(buffDescT), debuffDescDB = P(debuffDescT);
-        const allStateDB = [...buffDescDB, ...debuffDescDB];
-        const battleItemDB = P(itemT);
-        syncBattleItemTags(allStateDB, battleItemDB);
-
-        /* 제어 면역 — `ui.js` 의 효과 박스가 `window._immunityDB` 로 직접 읽는다.
-           (스킬 가이드 쪽은 `main.js` 가 같은 이름으로 심는다) */
-        window._immunityDB = P(immT);
-
-        const debuffRows = P(debuffT), buffRows = P(buffT);
-        FR_EFFECT.debuff = debuffRows; FR_EFFECT.buff = buffRows; FR_EFFECT.states = allStateDB;
-        wireDetailModal({
-            debuffDB: debuffRows, buffDB: buffRows,
-            lowSkillDB: P(lowT), highSkillDB: P(highT),
-            allStateDB, debuffDescDB,
-            normalAtkDB: P(normalT), asideDB: P(asideT),
-            spDB: P(spT), battleItemDB,
-            artifactDB: P(artT), attachDB: P(attachT)
-        });
+        /* 상세 모달 묶음 — 운용 정보 붙이기 · 상태 합치기 · 배틀 아이템 태그 · 전역(`_battleItemDB` · `_immunityDB`)까지 */
+        const { db, ctx } = buildDetailCtx(Object.fromEntries(DETAIL_FILES.map((f, i) => [f, P(texts[own.length + i])])));
+        const { allStateDB } = ctx;
+        FR_EFFECT.debuff = ctx.debuffDB; FR_EFFECT.buff = ctx.buffDB; FR_EFFECT.states = allStateDB;
+        wireDetailModal(ctx);
 
         /* 아티팩트 표 — 이름이 키다 (`art_*` 도 한글 이름으로 가리킨다) */
-        P(artT).forEach(r => {
+        ctx.artifactDB.forEach(r => {
             const n = (r.name || '').trim();
             if (n) ARTIFACTS.set(n, { icon_no: (r.icon_no || '').trim(),
                                       grade: (r.grade || '').trim(),

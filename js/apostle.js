@@ -12,46 +12,21 @@
      ⚠ 모달 안 링크(추천 콘텐츠 칩)를 눌러 닫힌 것이면 그 링크를 따라가게 둔다
    - 다른 페이지에 갔다 뒤로 오면(bfcache) 모달이 닫힌 채 복원된다 — `pageshow` 에서 다시 연다
 
-   ⚠⚠ 데이터 묶음(ctx)은 `main.js` · `recommend.js` 와 **같은 것**이다. 상세 모달이 새 표를 읽게 되면 셋 다 고칠 것 */
+   - 데이터 묶음(ctx)은 `detail-data.js` 의 `buildDetailCtx` 가 만든다 (네 곳 공용, 2026-12-14) */
 try {
     const v = window.APP_VERSION || '';
     const cfg = { header: true, skipEmptyLines: true, transformHeader: h => h.trim() };
 
-    /* ⚠ CSV 는 한 번에 요청한다 — ui.js 를 받는 동안 같이 받기 시작한다 (CLAUDE.md 「다음 페이지 미리 받기」) */
-    const FILES = ['DB', 'Usage_DB', 'debuff_DB', 'debuff_desc_DB', 'high_skill_DB', 'buff_DB', 'buff_desc_DB',
-        'normal_Atk_DB', 'low_skill_DB', 'aside_DB', 'sp_DB', 'battle_item_DB', 'Immunity_DB',
-        'artifact_DB', 'Artifact_Attach'];
-    const reqs = FILES.map(f => fetch(`./data/${f}.csv?v=${v}`).then(r => r.ok ? r.text() : ''));
+    /* ⚠ CSV 는 한 번에 요청한다 — ui.js 를 받는 동안 같이 받기 시작한다 (CLAUDE.md 「다음 페이지 미리 받기」).
+       표 목록은 `detail-data.js` 의 `DETAIL_FILES` (스킬 가이드 · 사도 추천 · 편집기와 공용). 작은 파일이라 그것만 먼저 받는다 */
+    const uiReq = import('./ui.js?v=' + v);
+    const { DETAIL_FILES, DETAIL_OPTIONAL, buildDetailCtx } = await import('./detail-data.js?v=' + v);
+    const reqs = DETAIL_FILES.map(f => fetch(`./data/${f}.csv?v=${v}`)
+        .then(r => r.ok ? r.text() : '').catch(e => { if (DETAIL_OPTIONAL.has(f)) return ''; throw e; }));
 
-    const ui = await import('./ui.js?v=' + v);
-    const T = Object.fromEntries((await Promise.all(reqs)).map((t, i) => [FILES[i], Papa.parse(t, cfg).data]));
-
-    const db = T.DB;
-    /* 운용 정보 — main.js 의 mergeUsage 와 같은 일 */
-    const usage = new Map(T.Usage_DB.map(r => [(r.name || '').trim(), r]));
-    db.forEach(c => { const u = usage.get((c.name || '').trim()); if (u) Object.assign(c, u); });
-
-    const allStateDB = [...T.buff_desc_DB, ...T.debuff_desc_DB];
-    /* '무작위 배틀 아이템 생성' 에 배틀 아이템 태그를 합친다 — main.js · recommend.js 와 같은 일 */
-    const st = allStateDB.find(d => d.state_name === '무작위 배틀 아이템 생성');
-    if (st && T.battle_item_DB.length) {
-        const tags = new Set();
-        T.battle_item_DB.forEach(r => (r.tag || '').split(',').forEach(t => { const s = t.trim(); if (s) tags.add(s); }));
-        tags.add('배틀 아이템 생성');
-        st.tag = [...tags].join(',');
-    }
-    window._battleItemDB = T.battle_item_DB;
-    window._immunityDB = T.Immunity_DB;
-
-    const ctx = {
-        debuffDB: T.debuff_DB, buffDB: T.buff_DB,
-        lowSkillDB: T.low_skill_DB, highSkillDB: T.high_skill_DB,
-        allStateDB, debuffDescDB: T.debuff_desc_DB,
-        normalAtkDB: T.normal_Atk_DB, asideDB: T.aside_DB,
-        spDB: T.sp_DB, battleItemDB: T.battle_item_DB,
-        immunityDB: T.Immunity_DB,
-        artifactDB: T.artifact_DB, attachDB: T.Artifact_Attach,
-    };
+    const ui = await uiReq;
+    const texts = await Promise.all(reqs);
+    const { db, ctx } = buildDetailCtx(Object.fromEntries(DETAIL_FILES.map((f, i) => [f, Papa.parse(texts[i], cfg).data])));
 
     /* 페이지 주소 — tools/export/build.py 의 slug_of 와 같은 규칙 */
     const slugOf = c => (c.en_name || '').trim().toLowerCase().replace(/[()\s]+/g, '-').replace(/^-+|-+$/g, '')

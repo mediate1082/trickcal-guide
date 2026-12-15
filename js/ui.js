@@ -767,7 +767,7 @@ function loadGrowthData() {
     /* 덱 · 편성은 덱 하나당 JSON 한 장 (`js/decks.js`, 2026-12-03) — 예전 CSV 와 같은 행으로 돌려받는다 */
     const deckReq = import('./decks.js?v=' + v).then(m => m.loadDeckTables(v));
     _growthData = Promise.all([...['Recommend_Sections', 'Recommend_Chara', 'artifact_DB', 'Artifact_Tags', 'Artifact_Tag_Rank'].map(get), deckReq])
-        .then(([secs, chara, arts, tags, ranks, { decks, members }]) => {
+        .then(([secs, chara, arts, tags, ranks, { decks, members, swaps }]) => {
             const by = (rows, k) => new Map(rows.map(r => [(r[k] || '').trim(), r]));
             // 덱 채용 수 — 태그 아이콘 줄의 순서. 사도 구분 없이 전체 덱에서 센다
             const USED = new Map();
@@ -775,7 +775,7 @@ function loadGrowthData() {
             // 태그 안 순위 — `Artifact_Tag_Rank` 에 적은 것만. 키는 `태그|이름`
             const RANK = new Map();
             ranks.forEach(r => { const n = parseFloat(r.rank); if (!isNaN(n)) RANK.set(`${(r.tag_key || '').trim()}|${(r.name || '').trim()}`, n); });
-            return { SEC: by(secs, 'sec_key'), chara, DECK: by(decks, 'deck_key'), members, ART: by(arts, 'name'), arts, TAG: by(tags, 'tag_key'), USED, RANK };
+            return { SEC: by(secs, 'sec_key'), chara, DECK: by(decks, 'deck_key'), members, swaps, ART: by(arts, 'name'), arts, TAG: by(tags, 'tag_key'), USED, RANK };
         })
         .catch(() => { _growthData = null; return null; });
     return _growthData;
@@ -888,37 +888,112 @@ export async function deckTagBoxes(keys) {
 
 const recIcon = (v, base) => './assets/icons/' + (String(v).includes('/') ? '' : base + '/') + v + '.webp';
 
+/* ── 추천 콘텐츠 격자 (시안, 2026-12-15) ─────────────────────────
+   칸 = 콘텐츠, 칸 안 = 보스별 추천도. 평소엔 대표 표시 하나, 호버 · 누름에 보스별 말풍선.
+   추천도 — 2 필수(★메타픽 · 덱 절반 이상) / 1 추천(덱 · 추천 카드) / 0 조건부 추천 ◇(교체 후보만) / -1 비추천 · 데이터 없음
+   대표 = 최빈값, 동률이면 동률 값 평균을 내림 (★·✕ → ◇). 단 쓰이는 보스가 하나라도 있으면 ✕ 가 아니라 최소 ◇.
+   데이터가 없는 분류는 칸째로 뺀다 */
+const CONTENT_GRID = [
+    { label: '침략', full: '침략', icon: '침략', cells: [{ sec: 'invasion' }] },
+    { label: '대충돌', full: '차원 대충돌', icon: '차원 대충돌', cells: [{ sec: 'crash_curburus', boss: '크르브르스', img: 'boss/CommonIcon_MonsterWorldBoss_Curburus' }, { sec: 'crash', boss: '릴1리', img: 'boss/릴1리' }] },
+    { label: '이면세계', full: '림의 이면세계', icon: '차원 대충돌_림', cells: [{ sec: 'crash2_rim' }] },
+    { label: '대충돌 2.0', full: '차원 대충돌 2.0', icon: '차원 대충돌_셰이디', cells: [{ sec: 'crash2_shady_s10', boss: '냥만 타워', img: 'boss/CommonIcon_MonsterWorldBoss_NT00' }, { sec: 'crash2_shady', boss: '흑화 영춘', img: 'boss/CommonIcon_MonsterWorldBoss_YC00_Mad' }] },
+    { label: '심해', full: '심해 대격돌', icon: '심해 대격돌', cells: [{ sec: 'deepsea', boss: '해역', img: 'content/심해 대격돌' }, { sec: 'deepsea_boss', boss: '고래', img: 'boss/고래' }] },
+    { label: '줘팸터', full: '줘팸터', icon: '줘팸터', cells: [{ sec: 'pvp' }] },
+    { label: '프론티어', full: '엘리아스 프론티어', icon: '엘리아스 프론티어', cells: [{ sec: 'frontier', boss: '초죽음', img: 'boss/초죽음' }] },
+];
+const CG_MARK = { 2: ['r2', '필수'], 1: ['r1', '추천'], 0: ['r0', '조건부 추천'], [-1]: ['no', '비추천'] };
+function contentGrade(name, sec, D) {
+    const decks = [...D.DECK.values()].filter(d => (d.sec_key || '').trim() === sec);
+    const keys = new Set(decks.map(d => d.deck_key));
+    const inN = new Set(D.members.filter(m => keys.has(m.deck_key) && (m.chara_name || '').trim() === name).map(m => m.deck_key)).size;
+    const swap = (D.swaps || []).some(s => keys.has(s.deck_key) && (s.chara_name || '').trim() === name);
+    const row = D.chara.find(x => (x.sec_key || '').trim() === sec && (x.chara_name || '').trim() === name);
+    const dim = !!(row && (row.dim || '').trim());
+    let g = -1;
+    if (row) g = (row.pick || '').trim() ? 2 : dim ? -1 : 1;
+    if (inN) g = Math.max(g, inN * 2 >= decks.length ? 2 : 1);
+    else if (swap) g = Math.max(g, 0);
+    return { g, dim };
+}
+function contentGrid(name, D) {
+    const has = sec => [...D.DECK.values()].some(d => (d.sec_key || '').trim() === sec) || D.chara.some(x => (x.sec_key || '').trim() === sec);
+    const rep = gs => { const n = new Map(); gs.forEach(g => n.set(g, (n.get(g) || 0) + 1));
+        const top = Math.max(...n.values()), tied = [...n].filter(([, k]) => k === top).map(([g]) => g);
+        const r = Math.floor(tied.reduce((a, b) => a + b, 0) / tied.length);
+        return r < 0 && gs.some(g => g >= 0) ? 0 : r; };   // 쓰이는 보스가 하나라도 있으면 ✕ 로 내리지 않는다 (최소 ◇)
+    const cols = CONTENT_GRID.map(col => ({ ...col, cells: col.cells.filter(c => has(c.sec)) })).filter(col => col.cells.length);
+    if (!cols.length) return '';
+    const mark = g => `<i class="tg-cg-m ${CG_MARK[g][0]}"></i>`;
+    const body = cols.map(col => {
+        const cells = col.cells.map(c => ({ ...c, ...contentGrade(name, c.sec, D) }));
+        const g = rep(cells.map(c => c.g)), diff = new Set(cells.map(c => c.g)).size > 1;
+        const rows = cells.map(c => {
+            const word = c.g < 0 && !c.dim ? '데이터 없음' : CG_MARK[c.g][1];
+            const face = c.img ? `<img class="tg-cg-boss" src="./assets/icons/${c.img}.webp" alt="">` : c.boss ? `<span class="tg-cg-boss txt">${escA(c.boss.slice(0, 3))}</span>` : '';
+            return `<div class="tg-cg-row${c.g < 0 ? ' is-no' : ''}${c.g === 2 ? ' is-r2' : ''}">${face}<span class="nm">${escA(c.boss || col.full)}</span>${mark(c.g)}<span class="w">${word}</span></div>`;
+        }).join('');
+        return `<div class="tg-cg-col${g < 0 ? ' is-no' : ''}" tabindex="0" role="button" aria-label="${escA(col.full)} — ${CG_MARK[g][1]}">
+            <div class="tg-cg-head"><img src="./assets/icons/content/${col.icon}.webp" alt="" onerror="this.remove()">${escA(col.label)}</div>
+            <div class="tg-cg-body">${mark(g)}${diff ? '<span class="tg-cg-diff"></span>' : ''}</div>
+            <div class="tg-cg-pop"><button type="button" class="x" aria-label="닫기">✕</button>${cells.length > 1 ? `<b>${escA(col.full)}</b>` : ''}${rows}</div></div>`;
+    }).join('');
+    // 범례는 제목 바로 옆 `?` 의 말풍선으로 (사도를 넘길 때마다 같은 줄이 반복되던 것)
+    const LEGEND = [[2, '메타픽이거나 그 보스 덱 절반 이상에 들어감'], [1, '덱이나 추천 사도에 있음'],
+        [0, '교체 후보로만 나오거나, 보스에 따라 갈림'], [-1, '비추천 표시가 있거나 사용 데이터가 없음']];
+    const help = `<span class="tg-cg-help" tabindex="0" role="button" aria-label="추천도 보는 법"><span class="q">?</span>
+        <div class="tg-cg-pop"><button type="button" class="x" aria-label="닫기">✕</button>
+        ${LEGEND.map(([g, t]) => `<div class="tg-cg-row">${mark(g)}<span class="nm">${g < 0 ? '비추천 · 데이터 없음' : CG_MARK[g][1]}</span><small>${t}</small></div>`).join('')}
+        <div class="tg-cg-row"><i class="tg-cg-diff"></i><span class="nm">자세히</span><small>칸을 누르면 콘텐츠별로</small></div>
+        <p class="tg-cg-note">본 데이터는 추천 조합을 기반으로 산정됩니다. 이전 메타 데이터가 포함되거나, 데이터가 누락될 수 있습니다.</p></div></span>`;
+    return `<div class="tg-usage-sub"><div class="tg-usage-title">추천 콘텐츠${help}</div>
+        <div class="tg-cg">${body}</div></div>`;
+}
+/* 누르면 고정 · 바깥이나 ✕ 면 닫힘 (호버 기기는 올리기만 해도 보인다) 
+   말풍선은 칸 가운데에 서되, 격자(= 모달 내용 칸) 밖으로 나가면 안쪽으로 민다 (--dx). 첫 · 끝 칸에서 잘렸다 */
+function placeCgPop(col) {
+    const pop = col.querySelector('.tg-cg-pop'), box = col.closest('.tg-usage-sub');
+    if (!pop || !box) return;
+    // 변형(열릴 때 튀는 애니메이션)의 영향을 안 받게 offsetWidth/Height 와 칸 자리로 잰다
+    const g = box.getBoundingClientRect();
+    pop.style.maxWidth = g.width + 'px';   // 폰에서 범례 판이 내용 칸보다 넓어 오른쪽이 넘쳤다
+    const w = pop.offsetWidth, h = pop.offsetHeight, c = col.getBoundingClientRect();
+    if (!w) return;
+    // 가로 — 내용 칸(.tg-usage-sub) 밖으로 나가면 안쪽으로 민다. `?` 는 제목 바로 옆이라 왼쪽 기준
+    const help = col.classList.contains('tg-cg-help');
+    const left = help ? c.left - 6 : c.left + c.width / 2 - w / 2, right = left + w;
+    const dx = left < g.left ? g.left - left : right > g.right ? g.right - right : 0;
+    pop.style.setProperty('--dx', dx + 'px');
+    // 세로 — 위가 모자라면(스크롤 칸 위 끝에 잘림) 아래로 뒤집는다. 폰에서 범례 윗줄이 잘렸다
+    const sc = col.closest('.tg-scroll-area')?.getBoundingClientRect();
+    col.classList.toggle('pop-below', !!sc && c.top - sc.top < h + 10);
+}
+document.addEventListener('mouseover', e => { const col = e.target.closest?.('.tg-cg-col, .tg-cg-help'); if (col && !col.contains(e.relatedTarget)) placeCgPop(col); });
+
+document.addEventListener('click', e => {
+    const col = e.target.closest('.tg-cg-col, .tg-cg-help');
+    document.querySelectorAll('.tg-cg-col.open, .tg-cg-help.open').forEach(x => { if (x !== col) x.classList.remove('open'); });
+    if (!col) return;
+    if (e.target.closest('.tg-cg-pop .x')) { col.classList.remove('open'); return; }
+    if (!e.target.closest('.tg-cg-pop')) { col.classList.toggle('open'); placeCgPop(col); }
+});
+document.addEventListener('keydown', e => {
+    const col = e.target.closest?.('.tg-cg-col, .tg-cg-help');
+    if (col && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); col.classList.toggle('open'); placeCgPop(col); }
+});
+
 async function fillGrowthExtras(c) {
     const D = await loadGrowthData();
     const host = document.querySelector(`.tg-usage-extra[data-name="${CSS.escape(c.name)}"]`);
+    // 추천 콘텐츠 — 콘텐츠 × 보스 격자. 「어디에 쓰나」 는 평가라 종합 평가 카드 맨 위에 (육성 포인트는 「무엇을 해 주나」)
+    //   ⚠ 시안: 짝은 아직 CONTENT_GRID 에 손으로. 확정되면 Recommend_Sections 의 content · boss 열로
+    const cgHost = document.querySelector(`.tg-usage-cg[data-name="${CSS.escape(c.name)}"]`);
+    if (cgHost && D) cgHost.innerHTML = contentGrid(c.name, D);
+    const overall = document.getElementById('usage-overall');
+    if (overall && !overall.querySelector('.tg-usage-sub, .tg-recommend-note')) overall.remove();
     if (!host) return;
     let html = '';
     if (D) {
-        // 추천 콘텐츠 — `콘텐츠별 추천 사도` 탭만. 뉴비 선택 가이드 · 리세마라는 "처음에 무엇을 고를까" 라
-        // 이 사도를 어디에 쓰나와 결이 다르다. 한 분류에 덱이 여럿이면 칩 하나 (덱 이름은 말풍선)
-        const groups = new Map();
-        const add = (secKey, u) => {
-            const s = D.SEC.get((secKey || '').trim()); if (!s || (s.sec_hide || '').trim() || s.group_key !== 'content') return;
-            const g = groups.get(s.group_key) || groups.set(s.group_key, { s, items: new Map() }).get(s.group_key);
-            const it = g.items.get(secKey) || g.items.set(secKey, { s, sec: secKey, decks: [], tips: [] }).get(secKey);
-            if (u.deck) it.decks.push(u.deck);
-            if ((u.pick || '').trim()) it.pick = 1;
-            if ((u.dim || '').trim()) it.dim = u.dim.trim();
-            if ((u.tip || '').trim()) it.tips.push(u.deck ? `${u.deck} — ${u.tip.trim()}` : u.tip.trim());
-        };
-        D.chara.filter(x => (x.chara_name || '').trim() === c.name).forEach(x => add(x.sec_key, { pick: x.pick, dim: x.dim, tip: x.reason }));
-        D.members.filter(m => (m.chara_name || '').trim() === c.name).forEach(m => {
-            const d = D.DECK.get((m.deck_key || '').trim()); if (d) add(d.sec_key, { deck: d.deck_name, tip: m.note });
-        });
-        if (groups.size) html += `<div class="tg-usage-sub"><div class="tg-usage-title">추천 콘텐츠<i>누르면 사도 추천의 그 분류로</i></div>
-            ${[...groups.values()].map(g => `<div class="tg-usage-group">
-            <div class="tg-usage-chips">${[...g.items.values()].map(u => {
-                const stale = (u.s.sec_stale || '').trim();
-                const tip = [u.dim && '지금은 비추천 — ' + u.dim, stale, ...u.tips].filter(Boolean).join('\n');
-                return `<a class="tg-usage-chip${u.dim ? ' is-dim' : ''}${stale ? ' is-stale' : ''}" href="./recommend.html#${escA(u.s.group_key)}/${escA(u.sec)}"
-                    onclick="window.closeDetailModal && window.closeDetailModal()"${tip ? ` data-tooltip="${escA(tip)}"` : ''}>
-                    ${u.s.sec_icon ? `<img src="${recIcon(u.s.sec_icon, 'content')}" alt="" onerror="this.remove()">` : ''}${u.pick ? '<span class="star">★</span>' : ''}${escA(u.s.sec_label)}${u.decks.length > 1 ? ` <span class="deck">· 덱 ${u.decks.length}개</span>` : u.decks.length ? ' <span class="deck">· 덱</span>' : ''}</a>`;
-            }).join('')}</div></div>`).join('')}</div>`;
 
         // 추천 아티팩트 — 덱 편성에서 모은다. 3개 이하면 3칸, 4~6 이면 6칸, 모자란 칸은 빈 상자
         const got = new Map();
@@ -1474,7 +1549,7 @@ export function openDetailModal(char, dataContext) {
                             ${renderEffectCard('low', lowSkillData, null, null, null, dataContext, lowRecContent, false, true)}
                             ${renderEffectCard('high', skillData, null, null, null, dataContext, highRecContent, false, true)}
                             ${usageCard('육성 포인트', buildGrowthBody(char), char.name, 'usage-growth')}
-                            ${char.note ? usageCard('종합 평가', `<div class="tg-recommend-note">${noteParagraphs(char.note)}</div>`, char.name) : ''}
+                            ${usageCard('종합 평가', `<div class="tg-usage-cg" data-name="${_escAttr(char.name)}"></div>${char.note ? `<div class="tg-recommend-note">${noteParagraphs(char.note)}</div>` : ''}`, char.name, 'usage-overall')}
                         </div>
 
                         <div id="tab-1" class="tab-content hidden">${tab1HTML}</div>

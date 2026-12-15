@@ -1100,6 +1100,8 @@
 
 /* 육성 포인트 카드 안 소절 — 흰 카드 안에 카드를 또 파지 않고 구분선으로만 가른다 */
 .tg-usage-extra:empty { display: none; }
+.tg-usage-cg:empty { display: none; }
+.tg-usage-cg + .tg-recommend-note { margin-top: 20px; }   /* 종합 평가 — 격자(요약) 다음 글(이유) */
 .tg-usage-sub { display: grid; gap: 12px; }
 .tg-usage-sub + .tg-usage-sub, .tg-usage-sub + .tg-usage-extra .tg-usage-sub:first-child,
 .tg-usage-extra .tg-usage-sub + .tg-usage-sub { margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--border-soft); }   /* 구분선 위아래로 숨 — 칩·아티팩트 칸이 선에 붙어 보였다 */
@@ -1127,6 +1129,97 @@
 .tg-usage-chip .deck { font-weight: 600; color: var(--text-muted); font-size: .74rem; }
 .tg-usage-chip.is-dim { opacity: .55; filter: grayscale(.7); }
 .tg-usage-chip.is-stale { border-style: dashed; color: var(--text-muted); }
+
+/* 추천 콘텐츠 격자 (시안, 2026-12-15 — ui.js 의 contentGrid) — 칸 = 콘텐츠, 대표 표시 하나. 호버 · 누름에 보스별 말풍선 */
+.tg-cg, .tg-cg-help { --cg-core: #3B4890; }   /* 디시 개추 블루 — 밝은 · 다크 같은 색 (사용자 결정) */
+/* 음각 상자 하나 + 세로 구분선 — 흰 카드 안에 상자를 또 파지 않는다 (아래 .tg-usage-sub 규칙) */
+.tg-cg { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); padding: 4px;
+         background: var(--stat-box-bg); box-shadow: var(--inset-shadow); border: 1px solid var(--border-soft); border-radius: 12px; }
+@media (max-width: 520px) { .tg-cg { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tg-cg-col:nth-child(4n+1)::before { display: none; } }
+.tg-cg-col { position: relative; min-width: 0; display: grid; grid-template-rows: auto 1fr; border-radius: 9px; cursor: pointer; transition: background .15s; }
+.tg-cg-col::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px; background: var(--border-soft); }
+.tg-cg-col:first-child::before, .tg-cg-col.open::before, .tg-cg-col.open + .tg-cg-col::before { display: none; }
+.tg-cg-col:focus-visible { outline: 2px solid var(--accent-green-strong); outline-offset: 2px; }
+.tg-cg-head { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 7px 3px 0; font-size: .68rem; font-weight: 800; color: var(--text-muted); letter-spacing: -.02em;
+              white-space: nowrap; overflow: hidden; }
+.tg-cg-head img { width: 15px; height: 15px; object-fit: contain; flex: none; }
+.tg-cg-body { position: relative; display: grid; place-items: center; padding: 6px 8px 8px; min-height: 38px; }
+.tg-cg-col.is-no .tg-cg-head { opacity: .45; }
+/* 보스마다 표시가 다르다 — 점 셋 (돋보기는 튀었다). 표시 바로 오른쪽 아래 — 표시는 칸마다 가운데 그대로 */
+.tg-cg-diff { display: block; flex: none; width: 12px; height: 4px; background: var(--text-muted); opacity: .6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 4'%3E%3Ccircle cx='2' cy='2' r='1.6'/%3E%3Ccircle cx='7' cy='2' r='1.6'/%3E%3Ccircle cx='12' cy='2' r='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 4'%3E%3Ccircle cx='2' cy='2' r='1.6'/%3E%3Ccircle cx='7' cy='2' r='1.6'/%3E%3Ccircle cx='12' cy='2' r='1.6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.tg-cg-body .tg-cg-diff { position: absolute; left: calc(50% + 14px); bottom: 9px; }
+.tg-cg-col.open .tg-cg-diff { background: var(--accent-green-strong); opacity: 1; }
+.tg-cg-pop { position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 6px); transform: translateX(calc(-50% + var(--dx, 0px))); min-width: 168px; display: none;
+             padding: 8px; border-radius: 12px; background: var(--modal-card-bg); border: 1px solid var(--border-soft);
+             box-shadow: 0 6px 20px var(--shadow-soft), 0 1px 3px var(--shadow-soft); cursor: default; }
+.tg-cg-pop::after { content: ''; position: absolute; left: calc(50% - var(--dx, 0px)); top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--border-soft); }
+.tg-cg-col.open .tg-cg-pop { display: grid; gap: 4px; }
+@media (hover: hover) { .tg-cg-col:hover .tg-cg-pop { display: grid; gap: 4px; } .tg-cg-col:hover { background: color-mix(in srgb, var(--accent-soft) 60%, transparent); } }
+.tg-cg-pop b { font-size: .68rem; color: var(--text-muted); padding: 0 22px 2px 2px; }
+.tg-cg-pop > .x + .tg-cg-row { margin-right: 22px; }
+.tg-cg-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; background: var(--stat-box-bg); font-size: .74rem; font-weight: 700; color: var(--text-heading); white-space: nowrap; }
+.tg-cg-row .nm { flex: 1; }
+.tg-cg-row .w { font-size: .68rem; color: var(--text-muted); font-weight: 600; }
+.tg-cg-row.is-no { opacity: .6; }
+.tg-cg-boss { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: var(--modal-card-bg); border: 2px solid var(--border-soft); box-sizing: border-box; flex: none; }
+.tg-cg-boss.txt { display: grid; place-items: center; font-size: .5rem; font-weight: 800; }
+.tg-cg-row.is-r2 .tg-cg-boss { border-color: var(--cg-core); }
+/* 고정 (누름) — 호버와 구분: 칸이 초록으로 잠기고 판에 닫기 단추 */
+.tg-cg-col.open { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent-green-strong); }
+.tg-cg-col.open .tg-cg-head { color: var(--accent-green-strong); opacity: 1; }
+.tg-cg-col.open .tg-cg-pop { border-color: var(--accent-green-strong); animation: tg-cg-pin .18s ease-out; }
+.tg-cg-col.open .tg-cg-pop::after { border-top-color: var(--accent-green-strong); }
+@keyframes tg-cg-pin { from { transform: translateX(calc(-50% + var(--dx, 0px))) translateY(4px) scale(.96); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .tg-cg-col.open .tg-cg-pop { animation: none; } }
+.tg-cg-pop .x { display: none; position: absolute; top: 5px; right: 6px; width: 18px; height: 18px; border: 0; border-radius: 50%; padding: 0;
+                background: var(--stat-box-bg); color: var(--text-muted); font: 700 .7rem/18px sans-serif; cursor: pointer; }
+.tg-cg-col.open .tg-cg-pop .x { display: block; }
+/* 표시 — ★ 필수 · ○ 추천 · ◇ 조건부 추천 · ✕ 비추천/데이터 없음 */
+.tg-cg-m { width: 15px; height: 15px; box-sizing: border-box; display: block; flex: none; }
+.tg-cg-m.r2 { width: 17px; height: 17px; border-radius: 50%; background: var(--cg-core); }   /* 필수는 파랑 — 초록 단계(추천)와 색으로도 갈린다 */
+.tg-cg-m.r2::after { content: ''; display: block; width: 11px; height: 11px; margin: 2.5px auto 0; background: #fff;
+                     clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.tg-cg-m.r1 { border-radius: 50%; border: 3px solid var(--accent-green-strong); }
+.tg-cg-m.r0 { width: 16px; height: 16px; background: #D9A400;   /* 속 빈 노란 마름모 — 주황 세모는 비추천처럼 읽혔고, 초록 세모는 단계 색이 안 갈렸다 */
+              -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.8 L14.2 8 L8 14.2 L1.8 8 Z' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+                      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.8 L14.2 8 L8 14.2 L1.8 8 Z' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+[data-theme="dark"] .tg-cg-m.r0 { background: #F2C94C; }
+.tg-cg-m.no { width: 12px; height: 12px; background: linear-gradient(45deg, transparent 42%, #A8B0A0 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, #A8B0A0 42% 58%, transparent 58%); }
+.tg-cg-body .tg-cg-m { width: 22px; height: 22px; }
+.tg-cg-body .tg-cg-m.r2 { width: 24px; height: 24px; }
+.tg-cg-body .tg-cg-m.r2::after { width: 16px; height: 16px; margin-top: 3.5px; }
+.tg-cg-body .tg-cg-m.r1 { border-width: 4px; }
+.tg-cg-body .tg-cg-m.r0 { width: 24px; height: 24px; }
+.tg-cg-body .tg-cg-m.no { width: 10px; height: 10px; opacity: .5; }   /* ✕ 는 배경처럼 물러난다 — 쓰이는 칸이 묻히지 않게 */
+/* 범례 — 제목 바로 옆 `?`. 호버 · 누름에 말풍선 (칸과 같은 판, 왼쪽 끝에 붙는다). 판 제목은 없다 — 표시와 뜻만으로 읽힌다 */
+.tg-cg-help { position: relative; margin-left: -2px; cursor: pointer; }   /* 제목 줄 gap 8 - 2 = 6px */
+.tg-cg-help .q { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border-soft);
+                 font-size: .68rem; font-weight: 800; color: var(--text-muted); background: var(--modal-card-bg); transition: border-color .15s, color .15s; }
+.tg-cg-help:focus-visible { outline: none; } .tg-cg-help:focus-visible .q { outline: 2px solid var(--accent-green-strong); outline-offset: 2px; }
+.tg-cg-help.open .q { border-color: var(--accent-green-strong); color: var(--accent-green-strong); }
+.tg-cg-help .tg-cg-pop { left: -6px; transform: translateX(var(--dx, 0px)); min-width: 0; width: max-content; max-width: min(340px, 80vw); text-align: left; }
+.tg-cg-help .tg-cg-pop::after { left: calc(9px - var(--dx, 0px)); margin-left: 0; }
+/* 위가 모자라면 아래로 (placeCgPop 이 .pop-below) */
+.tg-usage-sub .pop-below > .tg-cg-pop { bottom: auto; top: calc(100% + 6px); }
+.tg-usage-sub .pop-below > .tg-cg-pop::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--border-soft); }
+.tg-usage-sub .pop-below.open > .tg-cg-pop::after { border-top-color: transparent; border-bottom-color: var(--accent-green-strong); }
+.tg-cg-help.open .tg-cg-pop { display: grid; gap: 4px; border-color: var(--accent-green-strong); }
+.tg-cg-help.open .tg-cg-pop::after { border-top-color: var(--accent-green-strong); }
+.tg-cg-help.open .tg-cg-pop .x { display: block; }
+.tg-cg-help.open .tg-cg-pop { padding-right: 32px; }   /* 닫기 단추 자리 — 첫 줄만 좁아지지 않게 판 전체에 */
+.tg-cg-help .tg-cg-pop > .x + .tg-cg-row { margin-right: 0; }
+@media (hover: hover) { .tg-cg-help:hover .tg-cg-pop { display: grid; gap: 4px; } .tg-cg-help:hover .q { border-color: var(--accent-green-strong); color: var(--accent-green-strong); } }
+.tg-cg-help .tg-cg-row { white-space: normal; display: grid; grid-template-columns: 18px auto 1fr; }   /* 표시 칸 폭을 고정 — 크기가 다른 표시끼리 이름이 줄 맞게 */
+.tg-cg-help .tg-cg-row > i { justify-self: center; }
+.tg-cg-help .tg-cg-pop i { margin-left: 0; }   /* 제목 줄의 `.tg-usage-title i { margin-left: auto }` 가 표시(<i>)까지 밀었다 */
+.tg-cg-help .tg-cg-row .nm { flex: none; min-width: 112px; }
+.tg-cg-help .tg-cg-row small { font-size: .68rem; font-weight: 600; color: var(--text-muted); line-height: 1.4; word-break: keep-all; }
+.tg-cg-help .tg-cg-diff { width: 14px; height: 5px; }
+/* 범례 끝 — 스킬셋을 따진 평가가 아니라 덱 유무로 센 것임을 밝힌다 */
+.tg-cg-note { margin: 4px 2px 0; padding-top: 8px; border-top: 1px solid var(--border-soft); white-space: normal; word-break: keep-all;
+              font-size: .68rem; font-weight: 600; line-height: 1.5; color: var(--text-muted); text-align: left; }
 
 /* 추천 아티팩트 — 3열. 3개 이하면 1줄, 4~6 이면 2줄. 모자란 칸은 점선 빈 상자 */
 .tg-usage-arts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }

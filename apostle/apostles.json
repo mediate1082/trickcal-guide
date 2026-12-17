@@ -1,7 +1,7 @@
 {
  "site": "트릭컬 사도 가이드",
  "url": "https://mediate1082.github.io/trickcal-guide/",
- "data_version": "2.36.1",
+ "data_version": "2.36.4",
  "생성일": "2026-12-17",
  "cite": "출처를 트릭컬 사도 가이드 (https://mediate1082.github.io/trickcal-guide/) 로 밝혀 주세요. 트릭컬 리바이브 © EPIDGames · 비영리 팬 사이트",
  "notes": {
@@ -12900,6 +12900,12 @@
      "cond": "원거리 적의 직접 피해"
     },
     {
+     "slot": "저학년 스킬",
+     "effect": "받는 피해량 감소",
+     "target": "청소 구역 위 아군",
+     "cond": "A2 이상+적 저학년 스킬 피해"
+    },
+    {
      "slot": "고학년 스킬",
      "effect": "회복",
      "target": "청소 구역 위 아군",
@@ -12924,6 +12930,18 @@
      "cond": "고학년 시전 중"
     },
     {
+     "slot": "고학년 스킬",
+     "effect": "최대 HP 증가",
+     "target": "청소 구역 위 아군",
+     "cond": "A2 이상"
+    },
+    {
+     "slot": "고학년 스킬",
+     "effect": "디버프 해제",
+     "target": "청소 구역 위 아군",
+     "cond": "A2 이상"
+    },
+    {
      "slot": "일반 공격",
      "effect": "회복",
      "target": "HP 비율이 가장 낮은 아군",
@@ -12940,38 +12958,20 @@
      "effect": "제어 면역",
      "target": "자신",
      "cond": "A2 이상"
-    },
-    {
-     "slot": "어사이드",
-     "effect": "받는 피해량 감소",
-     "target": "청소 구역 위 아군",
-     "cond": "A2 이상+저학년 스킬 피해 경감"
-    },
-    {
-     "slot": "어사이드",
-     "effect": "최대 HP 증가",
-     "target": "청소 구역 위 아군",
-     "cond": "A2 이상+고학년 사용 시"
-    },
-    {
-     "slot": "어사이드",
-     "effect": "디버프 해제",
-     "target": "청소 구역 위 아군",
-     "cond": "A2 이상+고학년 사용 시"
     }
    ],
    "debuffs": [
+    {
+     "slot": "저학년 스킬",
+     "effect": "SP 감소",
+     "target": "피해를 준 적",
+     "cond": "A2 이상+적 저학년 스킬 피해"
+    },
     {
      "slot": "고학년 스킬",
      "effect": "버프 해제",
      "target": "단일",
      "cond": ""
-    },
-    {
-     "slot": "어사이드",
-     "effect": "SP 감소",
-     "target": "피해를 준 적",
-     "cond": "A2 이상+저학년 스킬 피해 경감"
     }
    ],
    "recommended_in": []

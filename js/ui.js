@@ -1484,6 +1484,7 @@ export function openDetailModal(char, dataContext) {
         : '';
 
     const iconX = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>`;
+    const iconLink = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>`;
     const iconChevL = `<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="19 7 11 16 19 25"/><polyline points="25 7 17 16 25 25"/></svg>`;
     const iconChevR = `<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 7 21 16 13 25"/><polyline points="7 7 15 16 7 25"/></svg>`;
 
@@ -1516,6 +1517,7 @@ export function openDetailModal(char, dataContext) {
                     </div>
                 </div>
                 <button class="tg-modal-close" onclick="window.closeDetailModal()" aria-label="닫기">${iconX}</button>
+                ${window.__editorMode ? '' : `<button class="tg-modal-link" onclick="window.copyApostleLink(this)" data-href="${_escAttr(apostleUrl(char))}" aria-label="이 사도 링크 복사" data-tooltip="링크 복사">${iconLink}</button>`}
             </div>
 
             <div class="tg-detail-tabs-wrap">
@@ -1960,6 +1962,35 @@ window.addEventListener('click', (e) => {
         window.closeDetailModal();
     }
 });
+
+/* 사도 링크 복사 (2026-12-19) — 모달을 열면 주소창 해시를 지우므로(main.js openFromHash) 주소창으로는 퍼 갈 수 없다.
+   사도 페이지(apostle/{slug}.html)를 준다 — 영문 주소라 붙여 넣어도 안 깨지고, 열면 같은 모달이 뜬다.
+   slug 규칙은 tools/export/build.py 의 slug_of 와 같아야 한다 */
+function apostleUrl(char) {
+    const s = String(char.en_name || '').trim().toLowerCase().replace(/[()\s]+/g, '-').replace(/^-+|-+$/g, '');
+    const path = s ? `apostle/${s}.html` : `index.html#${encodeURIComponent(char.name)}`;
+    return new URL(path, document.baseURI).href;
+}
+window.copyApostleLink = async (btn) => {
+    const url = btn.dataset.href;
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {
+        const ta = Object.assign(document.createElement('textarea'), { value: url });
+        ta.style.cssText = 'position:fixed;opacity:0;';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+    }
+    if (!btn._icon) btn._icon = btn.innerHTML;
+    btn.innerHTML = ok
+        ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>'
+        : btn._icon;
+    btn.classList.toggle('is-copied', ok);
+    btn.classList.toggle('is-failed', !ok);
+    btn.setAttribute('aria-label', ok ? '링크를 복사했어요' : '복사하지 못했어요');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.innerHTML = btn._icon; btn.classList.remove('is-copied', 'is-failed'); btn.setAttribute('aria-label', '이 사도 링크 복사'); }, 1600);
+};
 
 window.closeDetailModal = () => {
     const overlay = document.getElementById('modal-detail');

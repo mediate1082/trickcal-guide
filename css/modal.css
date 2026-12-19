@@ -123,6 +123,8 @@
 .tg-segmented-btn { appearance: none; flex: 1; background: transparent; border: none; padding: 8px 14px; border-radius: 10px; font-family: 'OneMobilePop', sans-serif; font-size: 0.85rem; font-weight: 800; color: var(--text-muted); cursor: pointer; transition: color 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; position: relative; z-index: 1; }
 .tg-segmented-btn:hover { color: var(--text-dark); }
 .tg-segmented-btn.is-active { color: var(--text-dark); }
+/* 밝은 모드에서 고르지 않은 탭이 3.8:1 로 작은 글자 기준(4.5:1)에 못 미쳤다 (2026-12-19 측정). --text-muted 자체는 사이트 전체라 두고 여기만 진하게 */
+html:not([data-theme="dark"]) .tg-segmented-btn:not(.is-active):not(:hover) { color: #61674F; }
 .tg-segmented-btn .tg-seg-icon { display: inline-flex; width: 12px; height: 12px; flex-shrink: 0; }
 .tg-segmented-btn.is-active.is-buff   { color: var(--buff-text); }
 .tg-segmented-btn.is-active.is-debuff { color: var(--debuff-text); }
@@ -384,6 +386,22 @@
 }
 .tg-modal-close:hover { background: #FEE2E2; border-color: #FCA5A5; color: #DC2626; }
 .tg-modal-close svg { pointer-events: none; }
+
+/* 사도 링크 복사 — 닫기 버튼 바로 아래. 헤더 줄이 닫기 몫으로 비워 둔 오른쪽 칸에 들어가 짜임이 안 바뀐다.
+   복사되면 아이콘이 체크로 바뀐다 (ui.js copyApostleLink). ⚠ 옆에 글자 말풍선을 띄우지 말 것 — 폰에서 이름을 덮었다 */
+.tg-modal-link {
+    position: absolute; top: 60px; right: 18px;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--border-soft); background: var(--modal-card-bg);
+    color: var(--text-muted); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.tg-modal-link svg { pointer-events: none; }
+.tg-modal-link:hover { background: var(--accent-soft); color: var(--text-dark); }
+.tg-modal-link.is-copied { background: #DCFCE7; border-color: #86EFAC; color: #16A34A; }
+.tg-modal-link.is-failed { background: #FEE2E2; border-color: #FCA5A5; color: #DC2626; }
+[data-theme="dark"] .tg-modal-link.is-copied { background: rgba(22, 163, 74, 0.18); border-color: #166534; color: #4ADE80; }
+[data-theme="dark"] .tg-modal-link.is-failed { background: rgba(220, 38, 38, 0.18); border-color: #7F1D1D; color: #F87171; }
 
 /* ── 세그멘티드 탭 래퍼 ─────────────────── */
 .tg-detail-tabs-wrap {
@@ -872,6 +890,15 @@
 @media (max-width: 560px) {
     .tg-detail-header { padding: 18px 18px 14px; }
     .tg-detail-header-row { padding-right: 40px; gap: 14px; }
+    /* 폰 머리 줄 (2026-12-19) — 세부 역할 칩이 초상화 옆 좁은 칸에 갇혀 네댓 줄로 쌓였고, 머리가 280px 넘게 본문을 밀었다.
+       초상화 옆에는 칭호 · 이름 · 속성만 두고 칩 줄은 아래로 내려 전체 폭을 쓴다. 메타 상자를 `display: contents` 로 풀어 격자에 바로 얹는다 */
+    .tg-detail-header-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; row-gap: 0; align-items: center; }
+    .tg-detail-meta { display: contents; }
+    .tg-detail-portrait { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
+    .tg-detail-eyebrow, .tg-detail-name-row, .tg-detail-attrs { grid-column: 2; }
+    .tg-detail-eyebrow { align-self: end; }
+    .tg-detail-attrs { align-self: start; }
+    .tg-detail-roles { grid-column: 1 / -1; margin-right: -40px; }   /* 위 여백은 아래 기본 규칙(6px) 그대로 */
     .tg-detail-portrait { width: 72px; height: 72px; border-radius: 16px; }
     .tg-detail-name { font-size: 1.25rem; }
     .tg-modal-body { padding: 14px 18px 0; }

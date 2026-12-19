@@ -892,6 +892,19 @@ const searchInput = document.getElementById('search-input');
 const clearBtn = document.getElementById('search-clear-btn');
 
 if (searchInput) {
+    /* Enter 로 바로 열기 (2026-12-19) — 결과가 한 명이면 그 사도, 여럿이어도 이름이 똑같은 사도가 있으면 그 사도
+       (`크레페` → 크레페 · 크레페(맛들림) 중 크레페). ⚠ 한글 조합 중의 Enter(isComposing · 229)는 글자 확정이라 건너뛴다 */
+    searchInput.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+        const q = searchInput.value.trim();
+        if (!q) return;
+        const cards = [...document.querySelectorAll('.char-card[data-apostle]')].filter(c => c.offsetParent !== null);
+        const hit = cards.find(c => c.dataset.apostle === q) || (cards.length === 1 ? cards[0] : null);
+        if (!hit) return;
+        e.preventDefault();
+        searchInput.blur();   // 폰 키보드를 내린다
+        hit.click();
+    });
     searchInput.addEventListener('input', () => {
         if (searchInput.value.length > 0) {
             clearBtn.classList.remove('hidden');

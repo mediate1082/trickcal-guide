@@ -111,7 +111,7 @@
       <div class="tg-nav">
         <div class="tg-nav-left">
           <div class="sg-seg" id="kind" role="group"><span class="sg-ind" aria-hidden="true"></span><button type="button" class="sg-seg-btn is-active" data-k="dmg" aria-pressed="true">피해 계수<span class="c"></span></button><button type="button" class="sg-seg-btn" data-k="buff" aria-pressed="false">버프 · 디버프<span class="c"></span></button><button type="button" class="sg-seg-btn" data-k="heal" aria-pressed="false">회복 · 보호막<span class="c"></span></button></div>
-          <div class="sg-seg" id="metric" role="group"><span class="sg-ind" aria-hidden="true"></span><button type="button" class="sg-seg-btn is-active" data-m="d" aria-pressed="true">상승량</button><button type="button" class="sg-seg-btn" data-m="r" aria-pressed="false">상승률</button></div>
+          <div class="sg-seg" id="metric" role="group"><span class="sg-ind" aria-hidden="true"></span><button type="button" class="sg-seg-btn" data-m="d" aria-pressed="false">상승량</button><button type="button" class="sg-seg-btn is-active" data-m="r" aria-pressed="true">상승률</button></div>
           <div class="sg-seg" id="dir" role="group"><span class="sg-ind" aria-hidden="true"></span><button type="button" class="sg-seg-btn is-active" data-d="desc" aria-pressed="true">높은순</button><button type="button" class="sg-seg-btn" data-d="asc" aria-pressed="false">낮은순</button></div>
           <div class="sg-seg" id="skill" role="group"><span class="sg-ind" aria-hidden="true"></span><button type="button" class="sg-seg-btn is-active" data-s="" aria-pressed="true">전체</button><button type="button" class="sg-seg-btn" data-s="저학년" aria-pressed="false">저학년</button><button type="button" class="sg-seg-btn" data-s="고학년" aria-pressed="false">고학년</button></div>
           <button id="fbtn" class="tg-btn" type="button" aria-expanded="false" aria-controls="fpanel">
@@ -182,7 +182,7 @@ DATA.forEach(d => { d.d = +((d.b - d.a) / (d.lb - d.la)).toFixed(2); d.r = d.b ?
 /* 강화 우선도 — 1레벨당 상승률 구간 (분포: 중간값 4.2~4.7% · 상위 25% 5.6~6.7%, 2026-12-21) */
 const PRI = [[6, 'p1', '최우선'], [4.5, 'p2', '권장'], [3.5, 'p3', '보통'], [-1, 'p4', '후순위']];
 const priOf = d => PRI.find(([min]) => d.r >= min && (d.r > 0 || min < 0));
-const st = { k: 'dmg', m: 'd', d: 'desc', s: '', q: '', best: false };
+const st = { k: 'dmg', m: 'r', d: 'desc', s: '', q: '', best: false };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = v => (Math.round(v * 100) / 100).toLocaleString('ko-KR');
 document.querySelectorAll('#kind button').forEach(b => b.querySelector('.c').textContent = DATA.filter(d => d.k === b.dataset.k).length);
@@ -267,7 +267,7 @@ if ('IntersectionObserver' in window) {
 document.querySelector('.main-title').addEventListener('click', () => {
   CATS.forEach(c => FSEL[c.key].clear());
   st.q = ''; document.getElementById('q').value = ''; st.best = false; document.getElementById('best').checked = false;
-  for (const [id, v] of [['kind', 'dmg'], ['metric', 'd'], ['dir', 'desc'], ['skill', '']]) document.querySelector(`#${id} button[data-${{kind:'k',metric:'m',dir:'d',skill:'s'}[id]}="${v}"]`).click();
+  for (const [id, v] of [['kind', 'dmg'], ['metric', 'r'], ['dir', 'desc'], ['skill', '']]) document.querySelector(`#${id} button[data-${{kind:'k',metric:'m',dir:'d',skill:'s'}[id]}="${v}"]`).click();
   syncFilters();
 });
 document.getElementById('frows').addEventListener('click', e => {

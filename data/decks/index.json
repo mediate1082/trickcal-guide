@@ -2,6 +2,8 @@
   "decks": [
     "pvp/pvp_main",
     "pvp/pvp_counter",
+    "pvp/pvp_draft_crepe",
+    "pvp/pvp_draft_madness",
     "deepsea_boss/ds_boss_hand",
     "deepsea_boss/ds_boss_momo",
     "deepsea_boss/ds_boss_ui",

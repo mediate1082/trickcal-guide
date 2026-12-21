@@ -1,0 +1,26 @@
+{
+  "deck_key": "pvp_draft_madness",
+  "sec_key": "pvp",
+  "deck_name": "6광기 + 크레페 (시안)",
+  "deck_sub": "크레페(맛들림)가 상대 에르핀(왕도)을 묶어 주면서 광기덱이 다시 실전픽이 됐습니다. 에르핀(왕도) 없이 성격 버프와 리뉴아 고학년 · 티그(영웅) 딜로 밀어붙입니다.",
+  "high_auto": true,
+  "equip": false,
+  "board_bg": "Arena_Stone",
+  "personality": "",
+  "free_label": "",
+  "authority": "",
+  "preset": "",
+  "members": [
+    {"col": "중열", "row": "중", "chara_name": "크레페(맛들림)", "aside": "필수", "note": "상대 에르핀(왕도) 봉인. "},
+    {"col": "중열", "row": "상", "chara_name": "리뉴아", "aside": "권장", "note": "주력 딜러, 어사이드 ★2의 미사일로 상대 에르핀(왕도) 고학년도 늦춤"},
+    {"col": "후열", "row": "상", "chara_name": "티그(영웅)", "aside": "권장", "note": "광기 성격 버프, 리뉴아 고학년 타이밍에 같이 몰아치는 딜러"},
+    {"col": "전열", "row": "중", "chara_name": "실비아", "aside": "필수", "note": "고학년 쿨감 요원 및 유지력 강화"},
+    {"col": "후열", "row": "중", "chara_name": "폴랑", "aside": "필수", "note": "후열 무적 및 파티 최대 체력 버프로 유지력 강화"},
+    {"col": "중열", "row": "하", "chara_name": "로니", "aside": "필수", "note": "에르핀(왕도) 및 평타 딜러 저격 가능"}
+  ],
+  "swaps": [
+    {"chara_name": "롤렛", "note": "아군 고학년 쿨감 요원, 변수 창출 특화"},
+    {"chara_name": "비비(신성)", "note": "공명이라 성격 버프를 해치지 않는 딜러 카드"},
+    {"chara_name": "스키아", "note": "티그(영웅)이 없을 경우 대체용 후열 딜러"}
+  ]
+}

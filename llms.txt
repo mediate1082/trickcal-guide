@@ -3,8 +3,8 @@
 > 트릭컬 리바이브(모바일 게임) 사도별 스킬 · 어사이드 · 부가 효과와 스킬 강화 추천을 정리한 비영리 팬 사이트 「트릭컬 사도 가이드」의 데이터입니다.
 
 - 사이트: https://mediate1082.github.io/trickcal-guide/
-- 데이터 버전: v2.36.4
-- 생성일: 2026-12-17
+- 데이터 버전: v2.36.9
+- 생성일: 2026-12-21
 - 사도 수: 140
 
 ## 인용
@@ -115,7 +115,7 @@
 - [앨리스](https://mediate1082.github.io/trickcal-guide/apostle/alice.html): 광기 · 딜러 · 중열 · ★3 · 티어 메타 부적합
 - [유미미](https://mediate1082.github.io/trickcal-guide/apostle/yumimi.html): 광기 · 딜러 · 후열 · ★1 · 티어 태생 1성
 - [이프리트](https://mediate1082.github.io/trickcal-guide/apostle/ifrit.html): 광기 · 딜러 · 전열 · ★2 · 티어 메타 부적합
-- [크레페(맛들림)](https://mediate1082.github.io/trickcal-guide/apostle/crepe-tasteful.html): 광기 · 서포터 · 중열 · ★3 · 티어 연구 중
+- [크레페(맛들림)](https://mediate1082.github.io/trickcal-guide/apostle/crepe-tasteful.html): 광기 · 서포터 · 중열 · ★3 · 티어 메타픽
 - [클로에](https://mediate1082.github.io/trickcal-guide/apostle/chloe.html): 광기 · 탱커 · 전열 · ★3 · 티어 성격덱
 - [티그(영웅)](https://mediate1082.github.io/trickcal-guide/apostle/tig-hero.html): 광기 · 딜러 · 전체열 · ★3 · 티어 성격덱
 - [폴랑](https://mediate1082.github.io/trickcal-guide/apostle/polan.html): 광기 · 서포터 · 후열 · ★3 · 티어 성격덱

@@ -45,6 +45,13 @@
         btn.innerHTML = '<img class="ico" src="' + ICO + 'Speaker.webp?v=' + ver + '" alt="">' +
             '<img class="tg-news-dot" src="' + ICO + 'RedDot1.webp?v=' + ver + '" alt="">';
         stack.appendChild(btn);
+        /* 특설 페이지 진입 알약 — 스킬 레벨 최대치 확장(2026-12-21). 메가폰 위에 선다.
+           ⚠ 철이 지나면 이 몇 줄과 base.css 의 .tg-fab-pill 만 걷어 내면 된다 */
+        const pill = document.createElement('a');
+        pill.className = 'tg-fab-pill';
+        pill.href = 'skill-growth.html';
+        pill.innerHTML = '<img src="' + ICO + 'Graduate_Skill_Icon.webp?v=' + ver + '" alt=""><span>스킬 강화 우선도</span>';
+        stack.appendChild(pill);
         document.body.appendChild(stack);
 
         dim = document.createElement('div');

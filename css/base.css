@@ -892,6 +892,14 @@ body:has(.tm-body) .tg-header-inner { max-width: 1300px; }
 .tg-news-btn:hover { background: var(--accent-green-strong); transform: translateY(-3px); }
 .tg-news-btn:focus-visible { outline: 3px solid var(--accent-green); outline-offset: 3px; }
 .tg-news-btn[aria-expanded="true"] { background: var(--accent-green-strong); }
+/* 특설 페이지 알약 — 스킬 강화 우선도 (news.js 가 메가폰 위에 붙인다, 2026-12-21) */
+.tg-fab-pill { align-self: flex-end; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 15px 0 7px;
+    border-radius: 999px; background: #2D331D; color: #F4F8E6; text-decoration: none; white-space: nowrap;
+    font-family: 'OneMobilePop', sans-serif; font-size: .82rem; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    transition: transform .2s, background-color .2s; }
+.tg-fab-pill img { width: 28px; height: 28px; object-fit: contain; }
+.tg-fab-pill:hover { background: var(--accent-green-strong); color: #2D3812; transform: translateY(-3px); }
+.tg-fab-pill:focus-visible { outline: 3px solid var(--accent-green); outline-offset: 3px; }
 .tg-news-dot { position: absolute; top: -3px; right: -3px; width: 20px; height: 20px; pointer-events: none;
     filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
 .tg-news-btn:not(.has-new) .tg-news-dot { display: none; }
@@ -992,6 +1000,8 @@ body:has(.tm-body) .tg-header-inner { max-width: 1300px; }
     .tg-fab-stack #top-btn { font-size: .8rem; }
     .tg-fab-stack #top-btn div { font-size: .58rem !important; }
     .tg-news-btn img.ico { width: 23px; height: 23px; }
+    .tg-fab-pill { height: 36px; padding: 0 12px 0 6px; font-size: .74rem; }
+    .tg-fab-pill img { width: 24px; height: 24px; }
     .tg-news-dot { width: 17px; height: 17px; }
     .tg-news-dim { display: block; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,.38); }
     .tg-news-dim[hidden] { display: none; }

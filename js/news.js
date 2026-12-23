@@ -4,7 +4,8 @@
 //
 // - 소식은 **손으로 고른 것만** 적는다 (시즌 공략 · 신규 사도 · 티어 반영 · 운용 정보 · 보이는 새 기능).
 //   커밋마다 적는 게 아니다 — 방문자가 "뭐가 새로 생겼나" 를 알 만한 것만
-// - 빨간 점 — 가장 최근 소식 날짜가 `tgNewsSeen`(마지막으로 패널을 연 때 본 가장 최근 날짜)보다 뒤면 켠다
+// - 빨간 점 — `tgNewsSeen`(마지막으로 패널을 연 때의 가장 최근 날짜 + 그날 본 제목들)에 없는 소식이 있으면 켠다.
+//   날짜만 보면 같은 날 두 번째로 올린 소식에 점이 안 켜진다. 예전 값(날짜만)은 그날 것을 다 본 것으로 친다
 // - TOP 버튼(`#top-btn`)을 묶음 안으로 옮겨 메가폰과 같이 따라다니게 한다. 켜고 끄는 건 각 페이지 스크립트 그대로다
 (function () {
     const KIND = { apostle: '신규 사도', tier: '티어 반영', season: '시즌 공략', usage: '운용 정보', feature: '새 기능' };
@@ -16,7 +17,13 @@
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     /* ⚠ 링크·그림 주소는 사이트 안 상대 경로만 받는다 (`javascript:` · 바깥 주소 차단) */
     const safe = u => (u = String(u || '').trim()) && !/^[a-z][a-z0-9+.-]*:|^\/\//i.test(u) ? u : '';
-    const seen = () => { try { return localStorage.getItem(SEEN_KEY) || ''; } catch (e) { return ''; } };
+    const seen = () => {
+        let s = '';
+        try { s = localStorage.getItem(SEEN_KEY) || ''; } catch (e) {}
+        const [date, ...titles] = s.split('\n');
+        return { date, titles };
+    };
+    const isNew = (n, s) => n.date > s.date || (n.date === s.date && s.titles.length > 0 && !s.titles.includes(n.title));
 
     let SHOW = [], stack, btn, panel, dim, list, fadeEdge = () => {};
 
@@ -108,7 +115,7 @@
                 '<div><div class="tg-news-meta">' +
                     '<span class="tg-news-kind">' + esc(KIND[n.kind] || n.kind) + '</span>' +
                     '<span class="tg-news-date">' + esc(ago(n.date)) + '</span>' +
-                    (n.date > s ? '<span class="tg-news-new" aria-label="새 소식"></span>' : '') +
+                    (isNew(n, s) ? '<span class="tg-news-new" aria-label="새 소식"></span>' : '') +
                 '</div><p class="tg-news-title">' + esc(n.title) + '</p>' +
                 (n.sub ? '<p class="tg-news-sub">' + esc(n.sub) + '</p>' : '') + '</div>' +
                 (href ? '<span class="tg-news-go" aria-hidden="true">›</span>' : '<span></span>');
@@ -116,14 +123,14 @@
             return '<li class="tg-news-item" data-k="' + esc(n.kind) + '">' +
                 (href ? '<a href="' + esc(href) + '">' + body + '</a>' : '<div class="tg-news-static">' + body + '</div>') + '</li>';
         }).join('');
-        btn.classList.toggle('has-new', SHOW[0].date > s);
+        btn.classList.toggle('has-new', SHOW.some(n => isNew(n, s)));
     }
 
     function open() {
         finishClose();                    // 닫히는 중에 다시 누르면 그 자리에서 끊고 연다
         render();                         // NEW 표시는 연 그 순간 기준으로 그린다
         panel.hidden = false; dim.hidden = false; btn.setAttribute('aria-expanded', 'true');
-        try { localStorage.setItem(SEEN_KEY, SHOW[0].date); } catch (e) {}
+        try { localStorage.setItem(SEEN_KEY, [SHOW[0].date, ...SHOW.filter(n => n.date === SHOW[0].date).map(n => n.title)].join('\n')); } catch (e) {}
         btn.classList.remove('has-new');  // 점은 열자마자 끈다 (목록 안 NEW 는 이번엔 남긴다)
         list.scrollTop = 0; fadeEdge();
         (panel.querySelector('.tg-news-list a') || panel.querySelector('.x')).focus({ preventScroll: true });

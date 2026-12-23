@@ -56,6 +56,18 @@ function _tmInit() {
     });
 }
 
+// ── 나가기 전 경고 ────────────────────────────────────────────────────────────
+// 표는 어디에도 저장되지 않아 새로고침 · 탭 이동이면 사라진다. 기준(처음 상태 또는 마지막 PNG 저장)과
+// 다를 때만 브라우저가 묻게 한다 — 문구는 브라우저가 정한다 (우리가 못 바꾼다).
+let _savedSnap = null;
+const _tmSnap = () => JSON.stringify(_tiers.map(t => [t.name, t.color, t.chars]));
+const _tmMarkSaved = () => { _savedSnap = _tmSnap(); };
+window.addEventListener('beforeunload', e => {
+    if (_savedSnap === null || _tmSnap() === _savedSnap) return;
+    e.preventDefault();
+    e.returnValue = '';   // 옛 브라우저용
+});
+
 // ── Star HTML (standalone — no dependency on main.js) ─────────────────────────
 function _tmStarHTML(rarity) {
     const n = parseInt(rarity);
@@ -175,7 +187,8 @@ function _ghostTarget(zone, clientX, clientY) {
 
 window._tmDragStart = function (e) {
     _dragging = e.currentTarget.dataset.name;
-    setTimeout(() => e.currentTarget.classList.add('tm-dragging'), 0);
+    const card = e.currentTarget;   // ⚠ 이벤트가 끝나면 currentTarget 은 null 이 된다
+    setTimeout(() => card.classList.add('tm-dragging'), 0);
     e.dataTransfer.effectAllowed = 'move';
     _tmClosePopupEl();
     document.body.classList.add('tm-is-dragging');
@@ -633,6 +646,7 @@ window._tmExport = async function () {
     a.download = '트릭컬_티어표.png';
     a.href = canvas.toDataURL('image/png');
     a.click();
+    _tmMarkSaved();
 };
 
 function _rrect(ctx, x, y, w, h, r) {
@@ -752,12 +766,14 @@ document.addEventListener('click', e => {
 // 하위 페이지(tiermaker.html): DB 로드 완료 이벤트를 받아 자동 초기화
 window.addEventListener('tm-db-loaded', function () {
     _tmInit();
+    _tmMarkSaved();
     _tmRender();
 }, { once: true });
 
 window._tmReset = function () {
     if (!confirm('기본값으로 되돌릴까요?\n현재 티어 배치가 초기화됩니다.')) return;
     _tmInit();
+    _tmMarkSaved();
     _tmRender();
 };
 

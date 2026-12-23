@@ -1015,7 +1015,8 @@ const MODS = {
 };
 const CSS_ORDER = ['recommend', 'crash2', 'spell', 'frontier'];
 const MOD = {};          // 이름 → 불러온 모듈
-const modLoading = {};   // 이름 → Promise
+const modLoading = {};   // 이름 → Promise (실패하면 지워서 다시 받을 수 있게 한다)
+const modTry = {};       // 이름 → 실패한 횟수. 주소를 바꿔 다시 받는다 — 실패한 import 를 기억해 두는 브라우저가 있다
 const modCss = {};       // CSS 이름 → Promise (spell 과 frontier 가 frontier.css 를 같이 쓴다)
 function loadCss(name) {
     if (modCss[name]) return modCss[name];
@@ -1046,13 +1047,17 @@ function loadMod(name) {
     if (!modLoading[name]) {
         const m = MODS[name];
         modLoading[name] = Promise.all([
-            import(`./${m.js}?v=${window.APP_VERSION || ''}`),
+            import(`./${m.js}?v=${window.APP_VERSION || ''}${modTry[name] ? '&retry=' + modTry[name] : ''}`),
             ...m.css.map(loadCss),
         ]).then(([mod]) => {
             if (MOD_SETUP[name]) mod.setup(MOD_SETUP[name]());
             if (name === 'frontier') ({ buildFrontier, frontierFrom, buildAuthority, authorityButton, authorityPlain } = mod);
             MOD[name] = mod;
             return mod;
+        }).catch(e => {
+            delete modLoading[name];
+            modTry[name] = (modTry[name] || 0) + 1;
+            throw e;
         });
     }
     return modLoading[name];
@@ -1795,8 +1800,17 @@ function activateTab(key, secKey) {
        ⚠ 받는 사이 다른 탭으로 옮겼으면 그만둔다 (그 탭이 이미 제 일을 했다).
        다 받아 둔 뒤로는 `loadMods` 가 null 이라 예전처럼 **동기로** 간다 */
     const wait = active && active._build ? loadMods(active._mods || []) : null;
+    active?.querySelector('.rc-mod-fail')?.remove();
     if (wait) {
-        wait.then(() => { if (!active.hidden) activateTab(key, secKey); });
+        wait.then(() => { if (!active.hidden) activateTab(key, secKey); }, e => {
+            console.error('시즌 콘텐츠 불러오기 실패:', e);
+            if (active.hidden || active.querySelector('.rc-mod-fail')) return;
+            const w = document.createElement('div');
+            w.className = 'rc-warn rc-mod-fail';
+            w.innerHTML = '이 탭의 내용을 불러오지 못했어요. <button type="button" class="tg-retry">다시 시도</button>';
+            w.querySelector('button').onclick = () => activateTab(key, secKey);
+            active.prepend(w);
+        });
         return;
     }
     if (active) {
@@ -2232,12 +2246,14 @@ function render(secDefs, recs, dbMap, chipDefs, deckDefs, swapRows, memberRows,
 
     const keys = [...groups.keys()];
     /* 해시는 `#탭` 또는 `#탭/분류` */
-    const read = () => decodeURIComponent(location.hash.slice(1)).split('/');
+    /* 잘린 주소(`%EC%9` 처럼 끊긴 것)는 decodeURIComponent 가 오류를 던진다 — 해시가 없는 것으로 본다 */
+    const safeDecode = s => { try { return decodeURIComponent(s); } catch (e) { return ''; } };
+    const read = () => safeDecode(location.hash.slice(1)).split('/');
     const [wantTab, wantSec] = read();
     /* 해시가 있으면 그 탭(공유 링크), 없으면 마지막으로 본 탭, 그것도 없으면 홈 */
     let last = '';
     try { last = localStorage.getItem('rcLastHash') || ''; } catch (e) {}
-    const [lastTab, lastSec] = decodeURIComponent(last.slice(1)).split('/');
+    const [lastTab, lastSec] = safeDecode(last.slice(1)).split('/');
     const valid = k => k === HOME || keys.includes(k);
     if (valid(wantTab)) activateTab(wantTab, wantSec);
     else if (valid(lastTab)) activateTab(lastTab, lastSec);
@@ -2279,7 +2295,7 @@ function wireDetailModal(ctx) {
 (async function init() {
     const v = window.APP_VERSION || '';
     const cfg = { header: true, skipEmptyLines: true, transformHeader: h => h.trim() };
-    const get = f => fetch(`./data/${f}?v=${v}`).then(r => r.text());
+    const get = f => fetch(`./data/${f}?v=${v}`).then(r => { if (r.ok) return r.text(); throw new Error(`${f} ${r.status}`); });
     try {
         /* ⚠ CSV 는 **한 번에** 요청한다 (CLAUDE.md 「다음 페이지 미리 받기」) */
         /* 이 페이지 표 + 상세 모달 표(`DETAIL_FILES`, detail-data.js — 모달이 새 표를 읽으면 거기만 고친다) */
@@ -2383,6 +2399,12 @@ function wireDetailModal(ctx) {
         const frontierRows = { p: P(frPatT), g: P(frGimT), s: P(frStT), all: allStateDB };
         render(P(secT), P(rec), dbMap, P(chipT), DK.decks, DK.swaps, DK.members,
                P(bossT), bossSkillRows, ruleRows, shardRows, noteRows, frontierRows);
+        if (DK.failed.length) {
+            const w = document.createElement('div');
+            w.className = 'rc-warn';
+            w.textContent = `추천 덱 ${DK.failed.length}개를 불러오지 못했어요. 새로고침하면 다시 받아요.`;
+            document.getElementById('rc-body').prepend(w);
+        }
     } catch (e) {
         document.getElementById('rc-body').innerHTML =
             `<div class="rc-warn">데이터를 불러오지 못했습니다: ${esc(e.message)}</div>`;

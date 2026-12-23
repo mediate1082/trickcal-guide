@@ -111,7 +111,12 @@ async function loadExternalData() {
     try {
         const v = window.APP_VERSION || '';
         /* ⚠ 한 번에 요청한다 — 모달 표(`DETAIL_FILES`, detail-data.js) + 이 페이지만 쓰는 별명 표 */
-        const get = f => fetch(`./data/${f}.csv?v=${v}`).then(r => r.ok ? r.text() : (DETAIL_OPTIONAL.has(f) ? '' : r.text()));
+        /* ⚠ 꼭 있어야 하는 표가 서버 오류면 멈춘다 — 오류 페이지를 CSV 로 읽으면 그 표만 조용히 빈다 */
+        const get = f => fetch(`./data/${f}.csv?v=${v}`).then(r => {
+            if (r.ok) return r.text();
+            if (DETAIL_OPTIONAL.has(f)) return '';
+            throw new Error(`${f}.csv ${r.status}`);
+        });
         const opt = (f, p) => DETAIL_OPTIONAL.has(f) ? p.catch(() => '') : p;
         const [texts, aliasT] = await Promise.all([
             Promise.all(DETAIL_FILES.map(f => opt(f, get(f)))),
@@ -213,7 +218,16 @@ async function loadExternalData() {
         // 주소 해시로 바로 열기 — 새 소식(news.js)의 바로가기가 쓴다
         openFromHash();
         window.addEventListener('hashchange', openFromHash);
-    } catch (e) { console.error("로드 실패:", e); }
+    } catch (e) {
+        console.error("로드 실패:", e);
+        /* 카드가 하나도 안 그려졌을 때만 알린다 — 그린 뒤의 오류로 화면을 덮지 않게 */
+        const msg = document.getElementById('loading-text');
+        if (msg && !document.querySelector('#main-grid .char-card')) {
+            msg.classList.remove('hidden');
+            msg.innerHTML = '데이터를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.<br>' +
+                '<button type="button" class="tg-retry" onclick="location.reload()">다시 시도</button>';
+        }
+    }
 }
 
 /* ── 표시 필터 (티어 / 성격 / 역할 / 배치 / 공격 타입 / 종족 / 엘다인 / 성급) ──────────────
@@ -822,7 +836,7 @@ function handleSortFilter() {
         return isAscending ? res : -res;
     });
 
-    window.currentDisplayedList = filtered;
+    window.currentDisplayedList = filtered;   // 묶어서 그리는 정렬은 아래에서 화면 순서로 다시 넣는다
 
     const grid = document.getElementById('main-grid');
     grid.innerHTML = "";
@@ -852,6 +866,8 @@ function handleSortFilter() {
             return na - nb;
         });
         if (!isAscending) keys.reverse();
+        /* ←/→ 순서 = 화면 순서. 배치순(전열 → 중열 → 후열)은 가나다순과 묶음 차례가 다르다 */
+        window.currentDisplayedList = keys.flatMap(k => groups[k]);
         keys.forEach(k => {
             const t = document.createElement('div');
             t.className = 'group-title';
@@ -1294,8 +1310,10 @@ function closeModal(id) {
 /* 주소 해시로 바로 열기 (2026-12-05, 새 소식의 바로가기)
    `index.html#머피` → 그 사도 상세 모달 · `index.html#효과/고유 디버프` → 부가 효과 필터를 그 하나로
    ⚠ 처리한 뒤 해시를 지운다 — 남겨 두면 같은 링크를 다시 눌러도 hashchange 가 안 나고, 새로고침할 때마다 다시 열린다 */
+/* 잘린 주소(`%EC%9` 처럼 끊긴 것)는 decodeURIComponent 가 오류를 던진다 — 해시가 없는 것으로 본다 */
+const safeDecode = s => { try { return decodeURIComponent(s); } catch (e) { return ''; } };
 function openFromHash() {
-    const h = decodeURIComponent(location.hash.slice(1)).trim();
+    const h = safeDecode(location.hash.slice(1)).trim();
     if (!h) return;
     history.replaceState(null, '', location.pathname + location.search);
     const [a, b] = h.split('/');
@@ -1416,6 +1434,7 @@ window.addEventListener('mouseup', (e) => {
     const filterModal = document.getElementById('modal-filter');
     const asideModal = document.getElementById('modal-aside-filter');
     const infoModal = document.getElementById('modal-info');
+    const attrModal = document.getElementById('modal-attr-filter');
 
     if (detailModal && !detailModal.classList.contains('hidden')) {
         e.preventDefault();
@@ -1423,6 +1442,9 @@ window.addEventListener('mouseup', (e) => {
     } else if (filterModal && !filterModal.classList.contains('hidden')) {
         e.preventDefault();
         closeFilterModal();
+    } else if (attrModal && !attrModal.classList.contains('hidden')) {
+        e.preventDefault();
+        window.closeAttrFilter?.();
     } else if (asideModal && !asideModal.classList.contains('hidden')) {
         e.preventDefault();
         if (typeof window.closeAsideFilter === 'function') window.closeAsideFilter();

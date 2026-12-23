@@ -22,7 +22,8 @@ try {
     const uiReq = import('./ui.js?v=' + v);
     const { DETAIL_FILES, DETAIL_OPTIONAL, buildDetailCtx } = await import('./detail-data.js?v=' + v);
     const reqs = DETAIL_FILES.map(f => fetch(`./data/${f}.csv?v=${v}`)
-        .then(r => r.ok ? r.text() : '').catch(e => { if (DETAIL_OPTIONAL.has(f)) return ''; throw e; }));
+        .then(r => { if (r.ok) return r.text(); throw new Error(`${f}.csv ${r.status}`); })
+        .catch(e => { if (DETAIL_OPTIONAL.has(f)) return ''; throw e; }));
 
     const ui = await uiReq;
     const texts = await Promise.all(reqs);

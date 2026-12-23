@@ -21,7 +21,7 @@ const COLS = {
 const str = v => Array.isArray(v) ? v.join(',') : (v == null ? '' : String(v));
 
 let _cache = null;
-/* → { decks, members, swaps, spells, shards } — 각각 예전 CSV 를 Papa(header) 로 읽은 것과 같은 행 배열
+/* → { decks, members, swaps, spells, shards, failed(못 받은 덱 경로) } — 앞 다섯은 각각 예전 CSV 를 Papa(header) 로 읽은 것과 같은 행 배열
    `data` — data 폴더 주소. 사이트 페이지는 그대로(`./data/`), tools/ 아래 시안 페이지는 `../../data/` */
 export function loadDeckTables(ver = window.APP_VERSION || '', data = './data/') {
     if (_cache) return _cache;
@@ -30,10 +30,13 @@ export function loadDeckTables(ver = window.APP_VERSION || '', data = './data/')
         return r.json();
     });
     _cache = get('index.json')
-        .then(idx => Promise.all(idx.decks.map(p => get(`${p}.json`))))
+        /* 덱 하나를 못 받아도 나머지는 보인다 — 한 번 더 받아 보고, 그래도 안 되면 빼고 `failed` 에 적는다 */
+        .then(idx => Promise.all(idx.decks.map(p => get(`${p}.json`).catch(() => get(`${p}.json`))
+            .catch(e => { console.warn('덱을 불러오지 못함:', e.message); return { failed: p }; }))))
         .then(list => {
-            const out = { decks: [], members: [], swaps: [], spells: [], shards: [] };
+            const out = { decks: [], members: [], swaps: [], spells: [], shards: [], failed: [] };
             for (const d of list) {
+                if (d.failed) { out.failed.push(d.failed); continue; }
                 const row = {};
                 HEAD.forEach(h => { row[h] = BOOL.has(h) ? (d[h] ? 'O' : '') : str(d[h]); });
                 out.decks.push(row);

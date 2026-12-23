@@ -1022,3 +1022,9 @@ body:has(.tm-body) .tg-header-inner { max-width: 1300px; }
 @keyframes tg-news-sheet-out { to { transform: translateY(100%); } }
 @keyframes tg-news-dim-in { from { opacity: 0; } }
 @keyframes tg-news-dim-out { to { opacity: 0; } }
+
+/* 불러오기 실패 안내의 「다시 시도」 (스킬 가이드 첫 화면 · 사도 추천 시즌 탭) */
+.tg-retry {
+    margin: 10px 4px 0; padding: 6px 14px; border: 0; border-radius: 999px;
+    background: #4F6128; color: #fff; font: inherit; font-size: 0.85rem; cursor: pointer;
+}

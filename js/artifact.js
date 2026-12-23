@@ -41,7 +41,8 @@ const READY = Promise.all(['artifact_DB.csv', 'Artifact_Stats.csv', 'Artifact_Ef
     if (!PAGE) return;
     buildFilters(); render();
     /* artifact.html#이름 으로 들어오면 그 모달을 연다 */
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* 잘린 주소 — 목록만 보여 준다 */ }
     if (h) openModal(h);
 }).catch(err => { if (PAGE) $('ar-grid').innerHTML = `<p class="ar-empty">데이터를 불러오지 못했어요 (${esc(err.message)})</p>`; });
 

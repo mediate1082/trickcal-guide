@@ -952,6 +952,8 @@ function buildDeck(deck, dbMap, missing, flat, swapRows, memberRows) {
             erow.appendChild(g);
         });
         erow.classList.toggle('is-lines', byLine);
+        /* 어사이드 뱃지가 하나도 없는 덱 — 뱃지 자리가 휑하지 않게 초상화가 채운다 (CSS). 하나라도 있으면 줄을 맞추려고 그대로 둔다 */
+        erow.classList.toggle('no-badge', !erow.querySelector('.rc-badge'));
         if (erow.children.length) box.querySelector('.is-equip').hidden = false;
 
         /* 아티팩트 칸에 `{태그}` 가 있으면 그 태그들의 아티팩트를 아래 칸에 펼친다 (`ui.js` 의 `deckTagBoxes`).

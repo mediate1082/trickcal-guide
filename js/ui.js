@@ -1,5 +1,5 @@
 /* 부가 효과 수치(계수 · 지속 · 쿨) — 스킬 가이드 · 사도 추천 · 검수 페이지 공용 규칙. ?v= 를 달려고 동적으로 싣는다 */
-const { effectNumbers, EFFECT_LV, attachStat } = await import('./effect-values.js?v=' + (window.APP_VERSION || ''));
+const { effectNumbers, EFFECT_LV, attachStat, maxSkillLv } = await import('./effect-values.js?v=' + (window.APP_VERSION || ''));
 let currentSkillMode = 'PvE'; // PvE로 고정
 let currentApostle = null;
 let currentDataContext = null;
@@ -900,7 +900,7 @@ const CONTENT_GRID = [
     { label: '대충돌 2.0', full: '차원 대충돌 2.0', icon: '차원 대충돌_셰이디', cells: [{ sec: 'crash2_shady_s10', boss: '냥만 타워', img: 'boss/CommonIcon_MonsterWorldBoss_NT00' }, { sec: 'crash2_shady', boss: '흑화 영춘', img: 'boss/CommonIcon_MonsterWorldBoss_YC00_Mad' }] },
     { label: '심해', full: '심해 대격돌', icon: '심해 대격돌', cells: [{ sec: 'deepsea', boss: '해역', img: 'content/심해 대격돌' }, { sec: 'deepsea_boss', boss: '고래', img: 'boss/고래' }] },
     { label: '줘팸터', full: '줘팸터', icon: '줘팸터', cells: [{ sec: 'pvp' }] },
-    { label: '프론티어', full: '엘리아스 프론티어', icon: '엘리아스 프론티어', cells: [{ sec: 'frontier', boss: '초죽음', img: 'boss/초죽음' }] },
+    { label: '프론티어', full: '엘리아스 프론티어', icon: '엘리아스 프론티어', cells: [{ sec: 'frontier_r41', boss: '흑뉴아', img: 'boss/공허한 집행자 리뉴아' }, { sec: 'frontier', boss: '초죽음', img: 'boss/초죽음' }] },
 ];
 const CG_MARK = { 2: ['r2', '필수'], 1: ['r1', '추천'], 0: ['r0', '조건부 추천'], [-1]: ['no', '비추천'] };
 function contentGrade(name, sec, D) {
@@ -1346,8 +1346,7 @@ export function openDetailModal(char, dataContext) {
     const buildTab2 = () => {
     let lowDetail = "";
     if (lowSkillData) {
-        let maxL = 1;
-        for (let i = 1; i <= 13; i++) { if (lowSkillData[`Lv.${i}`]) maxL = i; }
+        const maxL = maxSkillLv(lowSkillData) || 1;
         lowDetail = `
             <div class="tg-skill-desc" data-src="low_skill_DB.csv|${char.name}|low_skill_desc">${renderDesc(lowSkillData.low_skill_desc, currentDataContext)}</div>
             <div id="low-skill-stat-text" class="tg-skill-stat-box" data-src="low_skill_DB.csv|${char.name}|low_skill_stat_template">${parseSkillLevelText(lowSkillData.low_skill_stat_template, lowSkillData['Lv.1'])}</div>
@@ -1359,8 +1358,7 @@ export function openDetailModal(char, dataContext) {
     }
     let highDetail = "";
     if (skillData) {
-        let maxH = 1;
-        for (let i = 1; i <= 13; i++) { if (skillData[`Lv.${i}(PvE)`]) maxH = i; }
+        const maxH = maxSkillLv(skillData, '(PvE)') || 1;
         highDetail = `
             <div id="high-cooldown-text" class="tg-skill-cooldown"><img class="tg-skill-cooldown-icon" src="./assets/icons/common_icons/재사용 대기시간.webp" alt="">재사용 대기시간 <b>${skillData['high_cooldown(PvE)']}초</b></div>
             <div class="tg-skill-desc" data-src="high_skill_DB.csv|${char.name}|high_skill_desc">${renderDesc(skillData['high_skill_desc'], currentDataContext)}</div>

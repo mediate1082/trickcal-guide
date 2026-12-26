@@ -1142,6 +1142,9 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
     margin: 2px 0 8px; padding: 0 6px; box-sizing: border-box;
 }
 .rc-equip-row .rc-equip .rc-badge { font-size: .62rem; }
+/* 어사이드를 안 적은 덱 — A2 뱃지 줄만큼 초상화를 늘려 이름 아래가 비지 않게 한다. 카드 높이(슬롯 세 칸)는 그대로다 */
+.rc-equip-row.no-badge .rc-equip .card-top { aspect-ratio: auto; height: calc(var(--eq-slot) * 3 + var(--eq-gap) * 2 + 20px - 30px); }
+.rc-equip-row.no-badge .rc-equip .char-name { margin-bottom: 7px; }
 
 /* ── 슬롯 — 오른쪽 세로 한 줄. 위에서 아래로 1 · 2 · 3 (데이터에 적은 순서 그대로) ──
    바탕은 **이름 칸과 같은 색**이고 둘을 가르는 건 세로선 하나다.

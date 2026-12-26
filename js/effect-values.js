@@ -63,8 +63,16 @@ export function templateSlots(tpl) {
     }).filter(Boolean);
 }
 
+/** 그 행에 값이 있는 가장 높은 스킬 레벨. 레벨 수는 **표의 `Lv.N` 열**에서 읽는다 — 최대치가 늘면 열만 더하면 된다.
+ *  ⚠ 뒤쪽 빈 칸을 생략한 행은 PapaParse 가 그 열을 아예 안 준다. 그래서 열이 끊기는 데까지만 본다 */
+export function maxSkillLv(row, suffix = '') {
+    let top = 0;
+    for (let i = 1; row && `Lv.${i}${suffix}` in row; i++) if (String(row[`Lv.${i}${suffix}`] ?? '').trim()) top = i;
+    return top;
+}
+
 /** 애착 아티팩트 스킬 수치 → `라벨 : 값` 줄 배열 (2026-11-24, 사용자 결정 — 스킬 슬라이더를 따라간다)
- *  - 저학년·고학년 애착은 `stat_template` 이 자리표이고 값은 `Lv.1`~`Lv.13` 칸 (저학년 표와 같은 꼴). 출처는 트릭컬 노트
+ *  - 저학년·고학년 애착은 `stat_template` 이 자리표이고 값은 `Lv.N` 칸 (저학년 표와 같은 꼴). 출처는 트릭컬 노트
  *  - 일반 공격 애착은 레벨이 없다 — 값이 박힌 그대로 (`Lv.1` 칸이 비어 있다). `fixed: true`
  *  - 그 레벨 칸이 없으면 **그 아래 가장 가까운 레벨** (레비는 Lv.10 까지다)
  *  - `pvp` 면 `pvp_diff` 의 같은 라벨 줄로 갈아 끼운다 (제이드 `SP 회복 : 0%`)
@@ -72,7 +80,7 @@ export function templateSlots(tpl) {
 export function attachStat(row, lv = 1, pvp = false) {
     const tpl = String(row?.stat_template || '');
     let use = 0;
-    for (let i = 1; i <= Math.min(13, +lv || 1); i++) if (String(row?.['Lv.' + i] || '').trim()) use = i;
+    for (let i = 1; i <= Math.min(maxSkillLv(row), +lv || 1); i++) if (String(row?.['Lv.' + i] || '').trim()) use = i;
     const v = use ? vals(row['Lv.' + use]) : [];
     const lab = l => (l.includes(':') ? l.slice(0, l.indexOf(':')) : l).trim();
     const diff = pvp ? new Map(String(row?.pvp_diff || '').split(NL).filter(l => l.trim()).map(l => [lab(l), l.trim()])) : new Map();

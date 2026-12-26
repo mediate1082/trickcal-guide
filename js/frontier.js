@@ -115,10 +115,10 @@ export function buildFrontier(D, opt = {}) {
     root.innerHTML = `
         <div class="fp-head">
             <h3 class="fp-title">${esc(D.boss.name)}</h3>
-            <div class="fp-tabs" role="tablist" aria-label="페이즈">
+            ${D.patterns.some(p => p.phase === 2) ? `<div class="fp-tabs" role="tablist" aria-label="페이즈">
                 <button type="button" class="fp-tab" role="tab" data-phase="1" aria-selected="true">1페이즈</button>
                 <button type="button" class="fp-tab" role="tab" data-phase="2" aria-selected="false">2페이즈</button>
-            </div>
+            </div>` : ''}
             <div class="fp-viewsw" role="group" aria-label="보기 방식">
                 <button type="button" class="fp-view-btn" data-view="grid">그리드</button>
                 <button type="button" class="fp-view-btn" data-view="list">1열</button>
@@ -189,39 +189,43 @@ export function buildFrontier(D, opt = {}) {
         return s;
     }
 
-    const chip = (k, v) => `<span class="fp-chip" data-k="${k}" data-tooltip="${TIP[k]}">${ICON[k]}<b>${v}</b></span>`;
+    const chip = (k, v, tip = TIP[k]) => `<span class="fp-chip" data-k="${k}" data-tooltip="${tip}">${ICON[k]}<b>${v}</b></span>`;
     const effChip = (e, path) => {
         const t = e.match(/\[\[(.+?)\]\]/)?.[1], st = t && states.get(t);
         return `<span class="fp-eff">${st?.icon ? `<img src="${esc(st.icon)}" alt="">` : ''}${ed(path)}</span>`;
     };
-    /* 대처 글의 ((용어)) — 사도가 거는 효과. 사이트가 `opt.ccPicker` 를 주면 그 효과를 가진 사도를 묶어 보여 준다
+    /* 대처 글 · 상태 카드 글의 ((용어)) — 사도가 거는 효과. 사이트가 `opt.ccPicker` 를 주면 그 효과를 가진 사도를 묶어 보여 준다
        (편집기는 사도 표가 없어 안 준다 — 버튼도 안 생긴다) */
     const ccTerms = s => [...new Set([...String(s || '').matchAll(/\(\((.+?)\)\)/g)].map(m => m[1].trim()))];
-    const ccBtn = p => {
-        const t = ccTerms(p.counter);
+    const ccBtn = text => {
+        const t = ccTerms(text);
         if (!t.length || !opt.ccPicker || EDIT()) return '';
         return `<button type="button" class="fp-cc-btn" data-cc="${esc(t.join('|'))}">${
             ICON.target}<span>${esc(t.join(' · '))} 사도 보기</span></button>`;
     };
     const counterBox = (p, P) => {
-        if (p.counter || EDIT()) return `<div class="fp-counter">${D.labels.counterHead || EDIT() ? ed('labels.counterHead', 'strong') : ''}${ed(P + '.counter')}${ccBtn(p)}</div>`;
+        if (p.counter || EDIT()) return `<div class="fp-counter">${D.labels.counterHead || EDIT() ? ed('labels.counterHead', 'strong') : ''}${ed(P + '.counter')}${ccBtn(p.counter)}</div>`;
         return p.spec ? '' : `<div class="fp-counter is-empty">${ed('labels.empty')}</div>`;   // 일반 패턴은 대처 칸 없이
     };
 
     function card(p) {
         const c = document.createElement('article');
         c.className = 'fp-card';
-        c.appendChild(stage(p));
+        /* 영상이 아직 없는 패턴(`media` 빈 칸)은 글만 — 꼬리표는 이름 위로 옮긴다 */
+        if (p.media) c.appendChild(stage(p)); else c.classList.add('no-media');
+        const kd = KIND[p.kind] || KIND.skill;
         const idx = D.patterns.indexOf(p), P = `patterns.${idx}`;
         const chips = [];
         if (p.first != null) chips.push(chip('first', p.first === 0 ? '개전 즉시' : `${p.first}초에 첫 사용`));
-        if (p.cycle) chips.push(chip('cycle', `${p.cycle}초마다`));
+        /* 주기 — 숫자면 「N초마다」, 글이면 발동 조건 그대로 (`평타 5번마다`). 편집기에서는 글만 고친다 */
+        if (typeof p.cycle === 'number') { if (p.cycle) chips.push(chip('cycle', `${p.cycle}초마다`)); }
+        else if (p.cycle || EDIT()) chips.push(chip('cycle', ed(P + '.cycle'), '발동 조건'));
         if (p.target || EDIT()) chips.push(chip('target', ed(P + '.target')));
         const effs = (p.eff || []).map((e, j) => effChip(e, `${P}.eff.${j}`)).join('')
             + (EDIT() ? `<button type="button" class="fp-ed-add" data-add="${P}.eff">+ 효과</button>` : '');
         const body = document.createElement('div');
         body.className = 'fp-body';
-        body.innerHTML = `${ed(P + '.name', 'h4', 'fp-name')}
+        body.innerHTML = `${p.media ? '' : `<span class="fp-kind" style="--c:${kd.c}">${kd.label}</span>`}${ed(P + '.name', 'h4', 'fp-name')}
             <div class="fp-chips">${chips.join('')}</div>
             ${p.note || EDIT() ? ed(P + '.note', 'p', 'fp-desc') : ''}
             <dl class="fp-rows">
@@ -291,28 +295,31 @@ export function buildFrontier(D, opt = {}) {
                 <div class="fp-state-head">${S?.icon ? `<img src="${esc(S.icon)}" alt="">` : ''}
                     <h4>${esc(st.name)}</h4><span class="fp-state-who" data-who="${esc(st.who)}">${esc(st.who)}</span></div>
                 ${S?.desc ? `<p class="fp-state-desc">${fmt(S.desc)}</p>` : ''}
-                ${ls.map((_, j) => ed(`${P}.lines.${j}`, 'p')).join('')}</div>`;
+                ${ls.map((_, j) => ed(`${P}.lines.${j}`, 'p')).join('')}${off ? '' : ccBtn(ls.join(' '))}</div>`;
         };
-        const step = (n, fin) => `<div class="fp-step${fin ? ' is-final' : ''}" data-n="${n}"><strong>꽃 ${n}</strong><ul>${
+        const step = (n, fin) => `<div class="fp-step${fin ? ' is-final' : ''}" data-n="${n}"><strong>${G.tree.unit ? `${esc(G.tree.unit)} ${n}개 파괴` : `꽃 ${n}`}</strong><ul>${
             (G.tree.steps[n - 1] || []).map((_, j) => ed(`gimmick.tree.steps.${n - 1}.${j}`, 'li')).join('')}</ul></div>`;
         const haltMedia = G.groggy.media?.[ph];
         g.innerHTML = `
             <div class="fp-gim-card">
-                <div class="fp-tree-head">${treeUI()}
-                    <div>${ed('gimmick.tree.title', 'h4')}${ed('gimmick.tree.desc', 'p')}</div></div>
+                ${G.tree.unit ? (h => G.tree.media ? `<div class="fp-gim-media"><div class="fp-stage" data-tree-v></div><div>${h}</div></div>` : h)(
+                    `${ed('gimmick.tree.title', 'h4')}${ed('gimmick.tree.desc', 'p')}`) : `<div class="fp-tree-head">${treeUI()}
+                    <div>${ed('gimmick.tree.title', 'h4')}${ed('gimmick.tree.desc', 'p')}</div></div>`}
                 <div class="fp-steps">${step(1)}${step(2)}${step(3, true)}</div>
             </div>
-            <div class="fp-gim-card fp-gim-media">${haltMedia ? '<div class="fp-stage" data-v></div>' : ''}
+            <div class="fp-gim-card${haltMedia ? ' fp-gim-media' : ''}">${haltMedia ? '<div class="fp-stage" data-v></div>' : ''}
                 <div><h4>${ed('gimmick.groggy.title')} ${G.groggy.badge || EDIT() ? ed('gimmick.groggy.badge', 'small', 'fp-gim-sub') : ''}</h4>
                 ${lines('gimmick.groggy.lines', G.groggy.lines)}</div></div>
             ${G.states?.length ? `${G.statesNote || EDIT() ? ed('gimmick.statesNote', 'p', 'fp-states-note') : ''}
                 <div class="fp-states">${G.states.map(stateCard).join('')}</div>` : ''}`;
         runTree(g);
-        const hs = g.querySelector('[data-v]');
-        if (hs) {
-            const v = videoEl(haltMedia); hs.appendChild(v);
-            hs.appendChild(zoomBtn(() => v.dataset.src, () => esc(G.groggy.title)));
-        }
+        const mount = (el, media, title) => {
+            if (!el) return;
+            const v = videoEl(media); el.appendChild(v);
+            el.appendChild(zoomBtn(() => v.dataset.src, () => esc(title)));
+        };
+        mount(g.querySelector('[data-tree-v]'), G.tree.media, G.tree.title);
+        mount(g.querySelector('[data-v]'), haltMedia, G.groggy.title);
         return g;
     }
 
@@ -353,15 +360,15 @@ export function buildFrontier(D, opt = {}) {
     }
     panel.addEventListener('click', e => {
         const b = e.target.closest('.fp-fold'); if (b) setFold(b.getAttribute('aria-expanded') !== 'true');
-        /* 사도 보기 — 버튼이든 대처 글 속 하늘색 칩이든. 칩이면 그 효과 묶음으로 바로 내려간다 */
+        /* 사도 보기 — 버튼이든 대처 · 상태 카드 글 속 하늘색 칩이든. 칩이면 그 효과 묶음으로 바로 내려간다 */
         if (!opt.ccPicker || EDIT()) return;
-        const box = e.target.closest('.fp-counter'); if (!box) return;
+        const box = e.target.closest('.fp-counter, .fp-state'); if (!box) return;
         const btn = box.querySelector('.fp-cc-btn'); if (!btn) return;
         const chip = e.target.closest('em.cc');
         if (!chip && !e.target.closest('.fp-cc-btn')) return;
         opt.ccPicker(btn.dataset.cc.split('|'), chip ? chip.textContent.trim() : null, btn);
     });
-    root.querySelector('.fp-tabs').addEventListener('click', e => {
+    root.querySelector('.fp-tabs')?.addEventListener('click', e => {
         const b = e.target.closest('.fp-tab'); if (!b || b.getAttribute('aria-selected') === 'true') return;
         root.querySelectorAll('.fp-tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
         restOpen = false; show(b.dataset.phase);
@@ -450,7 +457,7 @@ export function frontierFrom(secKey, pRows, gRows, sRows, allStates, base = '') 
         const p = { phase: +T(r.phase), kind: T(r.kind), name: T(r.name), media: T(r.media) };
         if (T(r.fx)) p.fx = T(r.fx);
         if (T(r.first) !== '') p.first = +T(r.first);
-        if (T(r.cycle) !== '') p.cycle = +T(r.cycle);
+        if (T(r.cycle) !== '') p.cycle = /^\d+$/.test(T(r.cycle)) ? +T(r.cycle) : T(r.cycle);
         ['target', 'note', 'dmg', 'counter'].forEach(k => { if (T(r[k])) p[k] = T(r[k]); });
         const eff = T(r.eff).split(/\s*\|\s*/).filter(Boolean);
         if (eff.length) p.eff = eff;
@@ -462,7 +469,7 @@ export function frontierFrom(secKey, pRows, gRows, sRows, allStates, base = '') 
         switch (T(r.kind)) {
             case 'boss': D.boss = { name: T(r.name), badge: T(r.badge) }; break;
             case 'label': D.labels[T(r.name)] = T(r.text); break;
-            case 'tree': G.tree.title = T(r.name); G.tree.desc = T(r.text); break;
+            case 'tree': G.tree.title = T(r.name); G.tree.desc = T(r.text); if (T(r.badge)) G.tree.unit = T(r.badge); if (T(r.media)) G.tree.media = T(r.media); break;
             case 'step': (G.tree.steps[(parseInt(r.order) || 1) - 1] ??= []).push(T(r.text)); break;
             case 'halt': G.groggy.title = T(r.name); G.groggy.badge = T(r.badge); if (T(r.text)) G.groggy.lines.push(T(r.text)); break;
             case 'halt_media': G.groggy.media[T(r.phase)] = T(r.media); break;

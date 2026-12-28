@@ -1,0 +1,24 @@
+{
+  "deck_key": "frontier_r41_skip",
+  "sec_key": "frontier_r41",
+  "deck_name": "마그맛2 발악 스킵덱",
+  "deck_sub": "행동불가 중에 마지막 줄을 모두 깎아 무적 컷신을 스킵하는 고스펙용 편성입니다.\n자세한 택틱은 아래 공략 글을 참고하세요.\n참조 : https://gall.dcinside.com/mgallery/board/view/?id=rollthechess&no=4042310",
+  "high_auto": false,
+  "equip": true,
+  "board_bg": "Frontier_R41",
+  "personality": "",
+  "free_label": "",
+  "authority": "명치 꽂기",
+  "preset": "jqvGuY950G9krBFxqcv7cP",
+  "members": [
+    {"col": "후열", "row": "상", "chara_name": "뮤트", "artifact": ["벨리타의 지팡이", "벨리타의 지팡이", "마도 공학 배터리"]},
+    {"col": "후열", "row": "중", "chara_name": "우로스", "high_skill": "봉인", "artifact": ["장난감 망원경", "장난감 망원경", "슈슈슈슉 글러브"]},
+    {"col": "후열", "row": "하", "chara_name": "우이(기억)", "artifact": ["블랑셰의 유리 파랑새", "블랑셰의 유리 파랑새", "다야의 다이아몬드 커터"]},
+    {"col": "중열", "row": "상", "chara_name": "에르핀(왕도)", "high_skill": "봉인", "artifact": ["에르핀의 지팡이", "에르핀의 지팡이", "다야의 다이아몬드 커터"]},
+    {"col": "중열", "row": "중", "chara_name": "비비(신성)", "artifact": ["프리클의 여왕 대리 인장", "제이드의 비싼 만년필", "거대화 물약"]},
+    {"col": "중열", "row": "하", "chara_name": "리뉴아", "artifact": ["프리클의 여왕 대리 인장", "제이드의 비싼 만년필", "리스티의 게임 컨트롤러"]},
+    {"col": "전열", "row": "상", "chara_name": "실비아", "artifact": ["볼케니카 특산 과일 주스", "기원의 성배", "캬롯의 사탕수수"]},
+    {"col": "전열", "row": "중", "chara_name": "벨라", "high_skill": "봉인", "artifact": ["캬롯의 사탕수수", "힐데의 간호복", "나이아의 돌고래 물총"]},
+    {"col": "전열", "row": "하", "chara_name": "죠안", "artifact": ["볼케니카 특산 과일 주스", "힐데의 간호복", "나이아의 돌고래 물총"]}
+  ]
+}

@@ -1,16 +1,16 @@
 {
  "site": "트릭컬 사도 가이드",
  "url": "https://mediate1082.github.io/trickcal-guide/",
- "data_version": "2.36.12",
- "생성일": "2026-12-23",
+ "data_version": "2.38.0",
+ "생성일": "2026-12-29",
  "cite": "출처를 트릭컬 사도 가이드 (https://mediate1082.github.io/trickcal-guide/) 로 밝혀 주세요. 트릭컬 리바이브 © EPIDGames · 비영리 팬 사이트",
  "notes": {
   "stats": "`stats` 의 `450→900` 은 Lv.1→Lv.13. 레벨별 원값은 `template` 의 {0} {1}… 자리에 `levels[레벨][i]` 를 넣으면 된다",
   "tier": {
-   "메타픽": "지금 메타에서 범용적으로 채용되는 사도",
-   "성격덱": "같은 성격 덱에서 제 역할을 하는 사도",
-   "메타 부적합": "지금 메타에서는 채용 가치가 낮은 사도",
-   "태생 1성": "1성으로 나오는 사도. 따로 분류한다",
+   "최우선픽": "대부분의 콘텐츠에서 가장 먼저 투입되는 사도",
+   "메타픽": "특정 콘텐츠의 핵심이거나 최우선픽 다음으로 자주 쓰이는 사도",
+   "틈새픽": "평소엔 우선순위가 낮지만 계정 육성 상태나 콘텐츠에 따라 쓰이는 사도",
+   "메타 부적합": "지금 메타에서는 쓸 자리가 거의 없는 사도",
    "연구 중": "출시 직후라 아직 평가 중인 사도"
   },
   "skill_grade": {
@@ -46,7 +46,7 @@
    "attack_type": "마법",
    "race": "정령",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["파티 보호막", "가성비", "서포터", "무적"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -1020,18 +1020,18 @@
    "attack_type": "물리",
    "race": "엘프",
    "eldyne": "",
-   "tier": "메타 부적합",
-   "detail_roles": ["메인탱", "받피감", "넉백", "기절"],
+   "tier": "틈새픽",
+   "detail_roles": ["보스전", "공격력 감소", "받피감", "넉백", "기절"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
     "low_skill_gain": "본인 및 아군 1명 받는 피해량 감소 버프 계수 UP",
-    "high_skill_grade": "~ Lv. 7-",
+    "high_skill_grade": "~ Lv. 10+",
     "high_skill_gain": "적 공격력 감소 디버프 계수 UP",
-    "high_skill_use": "",
-    "high_skill_use_note": "",
+    "high_skill_use": "사용",
+    "high_skill_use_note": "핵심인 공격력 감소가 고학년에 달려 있습니다. 지속 시간이 7초로 짧으니 보스의 강한 공격에 맞춰 사용합니다.",
     "aside_need": "",
     "aside_note": "",
-    "overall": "도발과 광역 피해량 감소 디버프로 아군 보호에 특화된 탱커입니다.\n어사이드가 없는 2성사도라 체급 부족으로 현재는 채용하지 않습니다.\n굳이 쓴다면 스킬 강화는 7레벨 이하로만 하고, 초반에만 잠시 쓰다가 다른 사도로 교체해 주세요."
+    "overall": "고학년으로 적의 공격력을 최대 65%까지 감소시키는 전열 탱커입니다.\n어사이드가 없는 2성 사도라 체급이 낮아 평소에는 채용하지 않지만, 공격력 감소 계수가 매우 높아 보스전에서 전열 공격력 감소 요원으로 기용됩니다.\n강화한다면 공격력 감소 계수가 오르는 고학년을 우선해 주세요."
    },
    "skills": [
     {
@@ -1465,7 +1465,7 @@
    "attack_type": "마법",
    "race": "정령",
    "eldyne": "",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["장기전", "딜포터", "SP 회복"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -1476,7 +1476,7 @@
     "high_skill_use_note": "침묵, 받는 스킬 피해량 증가, SP회복이 달려 있어서 고학년 필수입니다.",
     "aside_need": "권장",
     "aside_note": "방어력 감소, 스킬 피해량 증가 계수를 높여 주기 때문에 어사이드 의존도가 높습니다.",
-    "overall": "분류상 서포터이지만 보스전 및 장기전에서 빛을 발하는 스킬 딜러입니다.\n강화 공격과 고학년 스킬에 SP 주유가 있어 현 스킬 딜러 메타에 최적화된 후열 사도 중 한 명입니다.\n26년 9월 추가된 우이(기억)이 '장기전에 특화된 후열 딜포터'라는 포지션을 가져가면서, 1대1 상황이 아니면 피해량이 떨어지는 뮤트의 기용률은 줄었습니다. 우이(기억)이 없는 경우 대체 픽으로 사용해 주세요.\n고학년 스킬과 저학년 스킬 모두 사용하는 사도이니 둘 다 최대한 강화하길 권장 드립니다."
+    "overall": "분류상 서포터이지만 보스전 및 장기전에서 빛을 발하는 스킬 딜러입니다.\n강화 공격과 고학년 스킬에 SP 주유가 있어 현 스킬 딜러 메타에 최적화된 후열 사도 중 한 명입니다.\n26년 9월 우이(기억) 출시 직후에는 포지션이 겹쳐 기용률이 줄었으나, 현재는 둘을 함께 후열에 편성하는 방향으로 정착했습니다. 다만 1대1 상황이 아니면 피해량이 떨어지는 편입니다.\n고학년 스킬과 저학년 스킬 모두 사용하는 사도이니 둘 다 최대한 강화하길 권장 드립니다."
    },
    "skills": [
     {
@@ -1633,7 +1633,7 @@
    "attack_type": "마법",
    "race": "용족",
    "eldyne": "영원살이",
-   "tier": "메타픽",
+   "tier": "틈새픽",
    "detail_roles": ["보호막", "피해량 감소", "SP 감소", "메인탱", "받피증"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -2025,7 +2025,7 @@
    "attack_type": "물리",
    "race": "유령",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -2640,7 +2640,7 @@
    "attack_type": "물리",
    "race": "엘프",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "메타픽",
    "detail_roles": ["딜러", "스킬 딜러", "감전"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -3025,7 +3025,7 @@
    "attack_type": "물리",
    "race": "엘프",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["메인탱", "기절"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -3285,7 +3285,7 @@
    "attack_type": "마법",
    "race": "요정",
    "eldyne": "약속의 메아리",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["스킬 딜러", "퓨어 딜러", "광역 딜러", "필수 사도", "성격 추가"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -3658,7 +3658,7 @@
    "attack_type": "마법",
    "race": "엘프",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["스킬 피해량 버프", "SP 감소", "메인탱", "줘팸터"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -4198,7 +4198,7 @@
    "attack_type": "마법",
    "race": "요정",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["힐러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -4807,7 +4807,7 @@
    "attack_type": "물리",
    "race": "수인",
    "eldyne": "몽환살이",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["평타 딜러", "공속덱", "광역 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -5038,7 +5038,7 @@
    "attack_type": "물리",
    "race": "엘프",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -6132,7 +6132,7 @@
    "attack_type": "마법",
    "race": "정령",
    "eldyne": "",
-   "tier": "메타픽",
+   "tier": "틈새픽",
    "detail_roles": ["광역 디버퍼", "서포터", "개전 디버프", "어사이드 필수", "줘팸터", "안티 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7+",
@@ -6848,7 +6848,7 @@
    "attack_type": "마법",
    "race": "마녀",
    "eldyne": "영원살이",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["광역 기절", "동상", "스킬 딜러", "광역 딜러", "냉정 사도 버프"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -7043,7 +7043,7 @@
    "attack_type": "마법",
    "race": "엘프",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["광역 딜러", "광역 기절", "스킬 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -7527,7 +7527,7 @@
    "attack_type": "마법",
    "race": "정령",
    "eldyne": "영원살이",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["무적", "디버프 해제", "줘팸터", "장기전"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -7729,7 +7729,7 @@
    "attack_type": "마법",
    "race": "엘프",
    "eldyne": "영원살이",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["개전", "무적", "파티 보호막", "피해 무효", "메인탱"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -7954,7 +7954,7 @@
    "attack_type": "마법",
    "race": "정령",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["평타 딜러", "광역 딜러", "눈가림", "공속덱", "기절"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -8149,7 +8149,7 @@
    "attack_type": "마법",
    "race": "용족",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["애착 아티팩트 필수", "어사이드 필수", "광역 딜러", "스킬 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -8595,7 +8595,7 @@
    "attack_type": "마법",
    "race": "정령",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["딜러", "SP 회복", "광역 넉백"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -8779,7 +8779,7 @@
    "attack_type": "물리",
    "race": "요정",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "틈새픽",
    "detail_roles": ["딜러", "중독", "공격력 감소"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -9214,7 +9214,7 @@
    "attack_type": "마법",
    "race": "요정",
    "eldyne": "",
-   "tier": "메타픽",
+   "tier": "틈새픽",
    "detail_roles": ["탱포터", "파티 공격력 버프", "파티 피해량 증가", "무적", "애착 아티팩트 필수"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -9385,7 +9385,7 @@
    "attack_type": "물리",
    "race": "용족",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["파티 보호막", "서브탱"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -9933,7 +9933,7 @@
    "attack_type": "물리",
    "race": "요정",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["딜러", "파티 피해량 버프", "침묵", "쓰라림", "안티 딜러", "줘팸터"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -10343,7 +10343,7 @@
    "attack_type": "물리",
    "race": "엘프",
    "eldyne": "영원의 메아리",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["행동 가속", "딜포터", "보호막 파괴", "공속덱", "물리덱"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -11227,7 +11227,7 @@
    "attack_type": "물리",
    "race": "유령",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -11642,7 +11642,7 @@
    "attack_type": "마법",
    "race": "요정",
    "eldyne": "",
-   "tier": "메타픽",
+   "tier": "틈새픽",
    "detail_roles": ["스킬 딜러", "광역 딜러", "광역 침묵", "광역 기절", "SP 감소"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -11997,7 +11997,7 @@
    "attack_type": "마법",
    "race": "용족",
    "eldyne": "영원의 메아리",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["고학년 쿨다운 감소", "받피감", "SP 회복", "스킬덱", "메인탱"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -12239,7 +12239,7 @@
    "attack_type": "마법",
    "race": "용족",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["파티 공속 버프", "일반 공격 버프", "공속덱"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -12630,7 +12630,7 @@
    "attack_type": "물리",
    "race": "수인",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -13067,7 +13067,7 @@
    "attack_type": "마법",
    "race": "요정",
    "eldyne": "영원살이",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["넉백", "딜탱", "평타 딜러", "줘팸터"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -13274,7 +13274,7 @@
    "attack_type": "물리",
    "race": "수인",
    "eldyne": "염원살이",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["하이브리드 딜러", "배치열 자유", "공속덱", "광기 성격 강화", "기절"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -13488,7 +13488,7 @@
    "attack_type": "물리",
    "race": "요정",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["서포터", "전체 기절", "최대 HP 증가", "스킬 피해량 버프"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -14220,7 +14220,7 @@
    "attack_type": "물리",
    "race": "요정",
    "eldyne": "염원살이",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["딜포터", "받피감", "평타 딜러", "받피증", "활발 성격 강화"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -14443,7 +14443,7 @@
    "attack_type": "물리",
    "race": "용족",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["딜러", "줘팸터", "개전", "버프 해제", "진영 파괴"],
    "usage": {
     "low_skill_grade": "~ Lv. 7+",
@@ -15495,7 +15495,7 @@
    "attack_type": "마법",
    "race": "수인",
    "eldyne": "",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["분신", "딜포터", "유틸 특화", "고개 돌리기", "평타 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -15855,7 +15855,7 @@
    "attack_type": "물리",
    "race": "수인",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -16346,7 +16346,7 @@
    "attack_type": "마법",
    "race": "유령",
    "eldyne": "몽환살이",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["탱포터", "파티 피해량 버프", "파티 공격력 버프", "파티 공속 버프", "도발", "메인탱"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -17009,7 +17009,7 @@
    "attack_type": "물리",
    "race": "수인",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["받피감", "서브 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -17216,7 +17216,7 @@
    "attack_type": "마법",
    "race": "요정",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["광역 기절", "개전", "힐러", "어사이드 필수"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -17756,7 +17756,7 @@
    "attack_type": "마법",
    "race": "요정",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["딜러", "평타 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -18409,7 +18409,7 @@
    "attack_type": "마법",
    "race": "요정",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["힐러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -18650,7 +18650,7 @@
    "attack_type": "물리",
    "race": "엘프",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -19692,7 +19692,7 @@
    "attack_type": "물리",
    "race": "마녀",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["안티 딜러", "딜러", "평타 딜러", "SP 감소"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -19993,7 +19993,7 @@
    "attack_type": "물리",
    "race": "유령",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -20402,7 +20402,7 @@
    "attack_type": "물리",
    "race": "마녀",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["파티 보호막", "개전", "서브탱", "어사이드 필수"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -20901,7 +20901,7 @@
    "attack_type": "마법",
    "race": "엘프",
    "eldyne": "",
-   "tier": "메타 부적합",
+   "tier": "틈새픽",
    "detail_roles": ["힐러", "보호막", "디버프 해제", "광역 기절", "광역 감전"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -21073,7 +21073,7 @@
    "attack_type": "물리",
    "race": "마녀",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["메인탱", "SP 감소", "고학년 쿨다운 증가", "스킬 피해량 버프"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -21417,7 +21417,7 @@
    "attack_type": "마법",
    "race": "정령",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["메인탱", "힐러", "받피증", "받피감"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -21606,7 +21606,7 @@
    "attack_type": "마법",
    "race": "엘프",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["받피감", "서포터", "SP 회복", "안티 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7+",
@@ -21774,7 +21774,7 @@
    "attack_type": "마법",
    "race": "미스틱",
    "eldyne": "별바라기",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["받피감", "적 피해량 감소", "SP 회복", "평타 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7+",
@@ -21968,7 +21968,7 @@
    "attack_type": "물리",
    "race": "요정",
    "eldyne": "몽환살이",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["피해 분산", "전체 기절", "공속덱", "서포터", "배치열 자유"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -22229,7 +22229,7 @@
    "attack_type": "물리",
    "race": "수인",
    "eldyne": "",
-   "tier": "태생 1성",
+   "tier": "메타 부적합",
    "detail_roles": ["딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 7-",
@@ -22527,7 +22527,7 @@
    "attack_type": "물리",
    "race": "용족",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "메타 부적합",
    "detail_roles": ["스킬 딜러", "아티팩트 필수", "퓨어 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -22649,7 +22649,7 @@
    "attack_type": "마법",
    "race": "유령",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["딜포터", "힐러", "광역 피해량 버프", "스킬 피해량 버프", "SP 회복"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -22989,7 +22989,7 @@
    "attack_type": "마법",
    "race": "마녀",
    "eldyne": "",
-   "tier": "성격덱",
+   "tier": "틈새픽",
    "detail_roles": ["광역 변이", "기절", "어사이드 필수", "디버퍼", "줘팸터"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -23329,7 +23329,7 @@
    "attack_type": "마법",
    "race": "미스틱",
    "eldyne": "영원의 새싹",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["딜포터", "광역 공격력 버프", "파티 피해량 버프", "공명", "스킬 딜러"],
    "usage": {
     "low_skill_grade": "~ Lv. 10+",
@@ -23546,7 +23546,7 @@
    "attack_type": "물리",
    "race": "수인",
    "eldyne": "몽환살이",
-   "tier": "메타픽",
+   "tier": "최우선픽",
    "detail_roles": ["파티 공격력 버프", "받피증", "같은 성격 사도 강화", "성격 선택 가능"],
    "usage": {
     "low_skill_grade": "~ Lv. 7+",

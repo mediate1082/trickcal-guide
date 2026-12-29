@@ -60,10 +60,10 @@
 .ap-chip.is-role { background: rgba(143, 185, 62, .13); border-color: transparent; color: #55702A; }
 [data-theme="dark"] .ap-chip.is-role { background: rgba(143, 185, 62, .2); color: #B9DD63; }
 .ap-chip.is-tier { color: #fff; border-color: transparent; background: var(--tier-default); }
+.ap-chip.is-tier[data-tier="최우선픽"] { background: var(--tier-top); color: var(--tier-top-ink); }
 .ap-chip.is-tier[data-tier="메타픽"] { background: var(--tier-meta); }
-.ap-chip.is-tier[data-tier="성격덱"] { background: var(--tier-pers); }
+.ap-chip.is-tier[data-tier="틈새픽"] { background: var(--tier-niche); }
 .ap-chip.is-tier[data-tier="메타 부적합"] { background: var(--tier-unfit); }
-.ap-chip.is-tier[data-tier="태생 1성"] { background: var(--tier-1star); color: #2f3b33; }
 .ap-chip.is-pill { margin-left: 8px; font-size: .72rem; padding: 2px 9px; }
 .ap-chip.is-pick { background: var(--debuff-pale); border-color: var(--debuff-soft); color: var(--debuff-text); margin-left: 6px; }
 .ap-chip.is-dim { margin-left: 6px; opacity: .8; }

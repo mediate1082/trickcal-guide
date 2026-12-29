@@ -1,9 +1,10 @@
 (function () {
 
 const TM_TIER_MAP = {
-    '[1]메타픽':      '메타픽',
-    '[2]성격덱':      '성격덱',
-    '[3]메타 부적합': '메타 부적합',
+    '[1]최우선픽':    '최우선픽',
+    '[2]메타픽':      '메타픽',
+    '[3]틈새픽':      '틈새픽',
+    '[4]메타 부적합': '메타 부적합',
 };
 
 const TM_SWATCH = [
@@ -41,15 +42,17 @@ let _addFilter  = '';
 // ── Init ──────────────────────────────────────────────────────────────────────
 function _tmInit() {
     _tiers = [
-        { id: 't1', name: '메타픽',      color: '#E91E63', chars: [] },
-        { id: 't2', name: '성격덱',      color: '#2980B9', chars: [] },
-        { id: 't3', name: '메타 부적합', color: '#7F8C8D', chars: [] },
+        { id: 't1', name: '최우선픽',    color: '#FFBF1F', chars: [] },
+        { id: 't2', name: '메타픽',      color: '#E91E63', chars: [] },
+        { id: 't3', name: '틈새픽',      color: '#2980B9', chars: [] },
+        { id: 't4', name: '메타 부적합', color: '#7F8C8D', chars: [] },
     ];
     _pool = [];
     const chars = window._tmDB || [];
     chars.forEach(char => {
-        if (parseInt(char.star) <= 2) { _pool.push(char.name); return; }
         const tierName = TM_TIER_MAP[char.tier];
+        // 1·2성은 쓰이는 사도(틈새픽 이상)만 표에 올리고 나머지는 미배치로 둔다
+        if (parseInt(char.star) <= 2 && tierName === '메타 부적합') { _pool.push(char.name); return; }
         const tier = tierName && _tiers.find(t => t.name === tierName);
         if (tier) tier.chars.push(char.name);
         else _pool.push(char.name);
@@ -115,6 +118,12 @@ function _tmCard(char) {
 }
 
 // ── Render ────────────────────────────────────────────────────────────────────
+/* 이름표 글자색 — 밝은 색 위에서는 흰 글자가 안 읽힌다 (화면 · PNG 같이 쓴다) */
+function _tmInk(hex) {
+    const n = parseInt(String(hex).slice(1), 16);
+    const [r, g, b] = [n >> 16, n >> 8 & 255, n & 255].map(v => (v / 255) ** 2.2);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5 ? '#3D2800' : '#ffffff';
+}
 function _tmRender() {
     const chars = window._tmDB || [];
     const getChar = name => chars.find(c => c.name === name);
@@ -122,7 +131,7 @@ function _tmRender() {
 
     document.getElementById('tm-board').innerHTML = _tiers.map((t, i) => `
         <div class="tm-row">
-            <div class="tm-lbl" style="background:${t.color}" onclick="window._tmStartRename('${t.id}')">
+            <div class="tm-lbl" style="background:${t.color};color:${_tmInk(t.color)}${_tmInk(t.color) === '#ffffff' ? '' : ';text-shadow:none'}" onclick="window._tmStartRename('${t.id}')">
                 <div class="tm-lbl-content">
                     <span id="tm-ls-${t.id}">${_tmEsc(t.name)}</span>
                     <span class="tm-lbl-edit-hint">✎</span>
@@ -503,7 +512,7 @@ window._tmExport = async function () {
         ctx.fillStyle = tier.color;
         _rrect(ctx, PAD / 2, baseY, LABEL_W - PAD, th - PAD, 10);
         ctx.fill();
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = _tmInk(tier.color);
         ctx.font = "bold 17px 'OneMobilePop', sans-serif";
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';

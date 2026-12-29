@@ -1128,7 +1128,7 @@ body:has(.rc-main) .tg-header-inner { max-width: min(1800px, 100% - 24px); }
 .rc-equip-row .rc-equip .eldyne-card .card-top::after {
     left: 0; right: auto;
     border-width: 31.7cqw 31.7cqw 0 0;
-    border-color: #F5C518 transparent transparent transparent;
+    border-color: var(--eldyne-corner) transparent transparent transparent;
 }
 .rc-equip-row .rc-equip .eldyne-corner-icon { right: auto; left: 3.3cqw; }
 

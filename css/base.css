@@ -78,11 +78,13 @@
     --grade-7p-text: #B45309;
     --grade-7m-text: #B91C1C;
     --grade-x-text:  #64748B;
+    --tier-top:     #FFBF1F;
+    --tier-top-ink: #3D2800;   /* 금색 위 글자 — 흰 글자는 안 읽힌다 */
     --tier-meta:    #E91E63;
-    --tier-pers:    #2980B9;
+    --tier-niche:   #2980B9;
     --tier-unfit:   #7F8C8D;
-    --tier-1star:   #BCD3C7;
     --tier-default: #e67e22;
+    --eldyne-corner: #2E2450;  /* 엘다인 카드 모서리 — 금색이면 최우선픽 색과 겹쳐 티어 표시로 읽힌다 */
     --inset-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
     /* 본문 최대 폭 — 헤더·네비·칩·카드 그리드·추천 페이지가 모두 이 값을 쓴다.
        카드 6칸을 유지하려면 1160px 이상이어야 한다. */

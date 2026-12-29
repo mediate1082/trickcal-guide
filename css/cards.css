@@ -82,7 +82,7 @@
     top: 0; right: 0;
     border-style: solid;
     border-width: 0 38px 38px 0;
-    border-color: transparent #F5C518 transparent transparent;
+    border-color: transparent var(--eldyne-corner) transparent transparent;
     z-index: 6;
 }
 .char-img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -121,11 +121,11 @@
     letter-spacing: 0.06em;
 }
 /* 티어순 정렬 시 티어별 컬러 */
+.group-title[data-tier="최우선픽"]   { background: #fff4d6; border-color: #FFBF1F; color: #6b4a00; }
 .group-title[data-tier="메타픽"]     { background: #fde8f0; border-color: #E91E63; color: #9a0f3d; }
-.group-title[data-tier="성격덱"]     { background: #e3eff9; border-color: #2980B9; color: #1a4a7e; }
+.group-title[data-tier="틈새픽"]     { background: #e3eff9; border-color: #2980B9; color: #1a4a7e; }
 .group-title[data-tier="연구 중"]    { background: #fef0e3; border-color: #E67E22; color: #8a4510; }
 .group-title[data-tier="메타 부적합"] { background: #f0f1f2; border-color: #7F8C8D; color: #3d4a4b; }
-.group-title[data-tier="태생 1성"]   { background: #eef4f2; border-color: #BCD3C7; color: #3a5c52; }
 
 /* 성격순 정렬 시 성격별 컬러 */
 .group-title[data-personality="순수"] { background: #E8F9EE; border-color: #93F4A7; color: #1a7a3d; }
@@ -163,11 +163,11 @@
     background: color-mix(in srgb, var(--gt-accent) 16%, var(--modal-card-bg));
     color: color-mix(in srgb, var(--gt-accent) 70%, #FFFFFF);
 }
+[data-theme="dark"] .group-title[data-tier="최우선픽"]    { --gt-accent: #FFBF1F; }
 [data-theme="dark"] .group-title[data-tier="메타픽"]      { --gt-accent: #E91E63; }
-[data-theme="dark"] .group-title[data-tier="성격덱"]      { --gt-accent: #2980B9; }
+[data-theme="dark"] .group-title[data-tier="틈새픽"]      { --gt-accent: #2980B9; }
 [data-theme="dark"] .group-title[data-tier="연구 중"]     { --gt-accent: #E67E22; }
 [data-theme="dark"] .group-title[data-tier="메타 부적합"]  { --gt-accent: #7F8C8D; }
-[data-theme="dark"] .group-title[data-tier="태생 1성"]    { --gt-accent: #BCD3C7; }
 [data-theme="dark"] .group-title[data-personality="순수"] { --gt-accent: #66C17C; }
 [data-theme="dark"] .group-title[data-personality="냉정"] { --gt-accent: #85BAEC; }
 [data-theme="dark"] .group-title[data-personality="광기"] { --gt-accent: #EE839D; }

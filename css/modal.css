@@ -341,10 +341,10 @@ html:not([data-theme="dark"]) .tg-segmented-btn:not(.is-active):not(:hover) { co
     border: none;
     box-shadow: 0 1px 3px color-mix(in srgb, var(--tier-color) 35%, transparent);
 }
+.tg-detail-tier[data-tier*="최우선픽"]    { --tier-color: var(--tier-top); color: var(--tier-top-ink); }
 .tg-detail-tier[data-tier*="메타픽"]      { --tier-color: var(--tier-meta); }
-.tg-detail-tier[data-tier*="성격덱"]      { --tier-color: var(--tier-pers); }
+.tg-detail-tier[data-tier*="틈새픽"]      { --tier-color: var(--tier-niche); }
 .tg-detail-tier[data-tier*="메타 부적합"] { --tier-color: var(--tier-unfit); }
-.tg-detail-tier[data-tier*="태생 1성"]    { --tier-color: var(--tier-1star); }
 .tg-detail-eldyne {
     --eldyne-color: #C28A1C;
     display: inline-flex; align-items: center; gap: 4px;

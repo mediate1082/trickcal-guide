@@ -3,7 +3,7 @@
 > 트릭컬 리바이브(모바일 게임) 사도별 스킬 · 어사이드 · 부가 효과와 스킬 강화 추천을 정리한 비영리 팬 사이트 「트릭컬 사도 가이드」의 데이터입니다.
 
 - 사이트: https://mediate1082.github.io/trickcal-guide/
-- 데이터 버전: v2.38.0
+- 데이터 버전: v2.38.1
 - 생성일: 2026-12-29
 - 사도 수: 140
 
@@ -30,6 +30,7 @@
 - **어사이드 ★1~3**: 사도마다 있는 추가 성장 단계. 별이 오를수록 효과가 붙고, ★3 은 모든 사도에게 능력치(전역 능력치)를 준다. 조건의 `A2 이상` 은 "어사이드 ★2 이상일 때" 라는 뜻
 - **엘다인**: 일반 사도와 따로 분류되는 특별한 사도 계열(영원살이 · 몽환살이 등)
 - **티어**: `최우선픽` 대부분의 콘텐츠에서 가장 먼저 투입되는 사도 / `메타픽` 특정 콘텐츠의 핵심이거나 최우선픽 다음으로 자주 쓰이는 사도 / `틈새픽` 평소엔 우선순위가 낮지만 계정 육성 상태나 콘텐츠에 따라 쓰이는 사도 / `메타 부적합` 지금 메타에서는 쓸 자리가 거의 없는 사도 / `연구 중` 출시 직후라 아직 평가 중인 사도
+- **대체 사도 찾기**: 어떤 사도가 없을 때는 같은 배치와 역할에서 티어가 높은 사도부터 본다. 물리/마법은 그다음이고, 성격은 맞으면 좋은 정도다
 - **스킬 강화 추천**: `~ Lv. 10+` 최대까지 올릴 핵심 스킬 / `~ Lv. 7+` 상급 마시멜로를 쓰지 않는 선(Lv.7)까지만 올려도 충분 / `~ Lv. 7-` 올려도 체감이 적어 가장 나중에 올릴 스킬.
   ⚠ 사도끼리의 우선순위가 아니다 — "그 사도를 쓴다면 어느 스킬에 재화를 넣을지" 다
 - **고학년 운용**: `사용` 고학년 스킬을 쓴다 / `조건부` 상황에 따라 쓴다 / `봉인` 고학년 스킬을 쓰지 않고 묶어 두는 편이 낫다 / `무관` 쓰든 안 쓰든 상관없다 (PvE 기준. 줘팸터(PvP)에서는 고학년이 자동 발동)
@@ -39,143 +40,143 @@
 
 ## 사도
 
-- [가비아](https://mediate1082.github.io/trickcal-guide/apostle/gabia.html): 순수 · 서포터 · 중열 · ★2 · 티어 틈새픽
-- [나이아](https://mediate1082.github.io/trickcal-guide/apostle/naia.html): 순수 · 서포터 · 중열 · ★3 · 티어 메타 부적합
-- [다야](https://mediate1082.github.io/trickcal-guide/apostle/daya.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [델리아](https://mediate1082.github.io/trickcal-guide/apostle/delia.html): 순수 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [라이카](https://mediate1082.github.io/trickcal-guide/apostle/laika.html): 순수 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [란](https://mediate1082.github.io/trickcal-guide/apostle/ran.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [로네](https://mediate1082.github.io/trickcal-guide/apostle/rohne.html): 순수 · 탱커 · 전열 · ★2 · 티어 틈새픽
-- [마고](https://mediate1082.github.io/trickcal-guide/apostle/mago.html): 순수 · 서포터 · 중열 · ★2 · 티어 메타 부적합
-- [마요(멋짐)](https://mediate1082.github.io/trickcal-guide/apostle/mayo-cool.html): 순수 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [뮤트](https://mediate1082.github.io/trickcal-guide/apostle/mute.html): 순수 · 서포터 · 후열 · ★3 · 티어 최우선픽
-- [비비](https://mediate1082.github.io/trickcal-guide/apostle/vivi.html): 순수 · 탱커 · 전열 · ★3 · 티어 틈새픽
-- [빅우드](https://mediate1082.github.io/trickcal-guide/apostle/bigwood.html): 순수 · 탱커 · 전열 · ★2 · 티어 메타 부적합
-- [사리](https://mediate1082.github.io/trickcal-guide/apostle/sari.html): 순수 · 딜러 · 중열 · ★1 · 티어 메타 부적합
-- [셰럼](https://mediate1082.github.io/trickcal-guide/apostle/sherum.html): 순수 · 탱커 · 전열 · ★3 · 티어 메타 부적합
-- [스패럿](https://mediate1082.github.io/trickcal-guide/apostle/sparrot.html): 순수 · 서포터 · 후열 · ★3 · 티어 메타픽
-- [스피키](https://mediate1082.github.io/trickcal-guide/apostle/speaki.html): 순수 · 서포터 · 후열 · ★2 · 티어 메타 부적합
-- [아이리스](https://mediate1082.github.io/trickcal-guide/apostle/iris.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타픽
-- [아일라](https://mediate1082.github.io/trickcal-guide/apostle/ayla.html): 순수 · 서포터 · 중열 · ★3 · 티어 메타픽
-- [알레트](https://mediate1082.github.io/trickcal-guide/apostle/allet.html): 순수 · 탱커 · 전열 · ★1 · 티어 메타 부적합
-- [에르핀](https://mediate1082.github.io/trickcal-guide/apostle/erpin.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [에르핀(왕도)](https://mediate1082.github.io/trickcal-guide/apostle/erpin-royale.html): 순수 · 딜러 · 중열 · ★3 · 티어 최우선픽
-- [오팔](https://mediate1082.github.io/trickcal-guide/apostle/opal.html): 순수 · 서포터 · 중열 · ★3 · 티어 메타 부적합
-- [이드(재활)](https://mediate1082.github.io/trickcal-guide/apostle/ed-rehab.html): 순수 · 탱커 · 전열 · ★3 · 티어 틈새픽
-- [캐시](https://mediate1082.github.io/trickcal-guide/apostle/kathy.html): 순수 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [캬롯](https://mediate1082.github.io/trickcal-guide/apostle/kyarot.html): 순수 · 서포터 · 후열 · ★3 · 티어 메타 부적합
-- [큐이](https://mediate1082.github.io/trickcal-guide/apostle/kyuri.html): 순수 · 서포터 · 중열 · ★1 · 티어 메타 부적합
-- [헤일리](https://mediate1082.github.io/trickcal-guide/apostle/haley.html): 순수 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [그윈](https://mediate1082.github.io/trickcal-guide/apostle/guin.html): 냉정 · 서포터 · 전열 · ★3 · 티어 메타 부적합
-- [니콜](https://mediate1082.github.io/trickcal-guide/apostle/nicole.html): 냉정 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [디아나(왕년)](https://mediate1082.github.io/trickcal-guide/apostle/diana-yester.html): 냉정 · 딜러 · 전열 · ★3 · 티어 틈새픽
-- [레이지](https://mediate1082.github.io/trickcal-guide/apostle/lazy.html): 냉정 · 딜러 · 후열 · ★1 · 티어 메타 부적합
-- [레테](https://mediate1082.github.io/trickcal-guide/apostle/lethe.html): 냉정 · 탱커 · 전열 · ★2 · 티어 메타 부적합
-- [리코타](https://mediate1082.github.io/trickcal-guide/apostle/ricota.html): 냉정 · 탱커 · 전열 · ★3 · 티어 메타픽
-- [멜루나](https://mediate1082.github.io/trickcal-guide/apostle/meluna.html): 냉정 · 서포터 · 후열 · ★3 · 티어 메타 부적합
-- [바롱](https://mediate1082.github.io/trickcal-guide/apostle/barong.html): 냉정 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [베니(베니)](https://mediate1082.github.io/trickcal-guide/apostle/beni-beni.html): 냉정 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [벨벳](https://mediate1082.github.io/trickcal-guide/apostle/velvet.html): 냉정 · 탱커 · 전열 · ★3 · 티어 메타 부적합
-- [시저](https://mediate1082.github.io/trickcal-guide/apostle/scizor.html): 냉정 · 서포터 · 중열 · ★3 · 티어 틈새픽
-- [실라](https://mediate1082.github.io/trickcal-guide/apostle/sylla.html): 냉정 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [아라그니아](https://mediate1082.github.io/trickcal-guide/apostle/aragnia.html): 냉정 · 서포터 · 중열 · ★3 · 티어 메타픽
-- [아멜리아](https://mediate1082.github.io/trickcal-guide/apostle/amelia.html): 냉정 · 서포터 · 후열 · ★3 · 티어 메타 부적합
-- [아야](https://mediate1082.github.io/trickcal-guide/apostle/aya.html): 냉정 · 딜러 · 중열 · ★3 · 티어 틈새픽
-- [아이시아](https://mediate1082.github.io/trickcal-guide/apostle/eisia.html): 냉정 · 딜러 · 후열 · ★3 · 티어 틈새픽
-- [에스피](https://mediate1082.github.io/trickcal-guide/apostle/espi.html): 냉정 · 서포터 · 후열 · ★2 · 티어 메타 부적합
-- [엘레나](https://mediate1082.github.io/trickcal-guide/apostle/elena.html): 냉정 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [우이(기억)](https://mediate1082.github.io/trickcal-guide/apostle/ui-memory.html): 냉정 · 서포터 · 후열 · ★3 · 티어 최우선픽
-- [이드](https://mediate1082.github.io/trickcal-guide/apostle/ed.html): 냉정 · 탱커 · 전열 · ★3 · 티어 틈새픽
-- [잉클](https://mediate1082.github.io/trickcal-guide/apostle/inkle.html): 냉정 · 딜러 · 후열 · ★3 · 티어 틈새픽
-- [제이드](https://mediate1082.github.io/trickcal-guide/apostle/jade.html): 냉정 · 딜러 · 중열 · ★3 · 티어 틈새픽
-- [칸타](https://mediate1082.github.io/trickcal-guide/apostle/canta.html): 냉정 · 딜러 · 중열 · ★2 · 티어 메타 부적합
-- [코미(수영복)](https://mediate1082.github.io/trickcal-guide/apostle/kommy-swim.html): 냉정 · 서포터 · 중열 · ★3 · 티어 메타 부적합
-- [코페](https://mediate1082.github.io/trickcal-guide/apostle/coffe.html): 냉정 · 딜러 · 중열 · ★3 · 티어 틈새픽
-- [파트라](https://mediate1082.github.io/trickcal-guide/apostle/patula.html): 냉정 · 딜러 · 전열 · ★1 · 티어 틈새픽
-- [프리클](https://mediate1082.github.io/trickcal-guide/apostle/fricle.html): 냉정 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [피코라](https://mediate1082.github.io/trickcal-guide/apostle/picora.html): 냉정 · 서포터 · 후열 · ★3 · 티어 메타 부적합
-- [네르](https://mediate1082.github.io/trickcal-guide/apostle/ner.html): 광기 · 서포터 · 전열 · ★3 · 티어 틈새픽
-- [네티](https://mediate1082.github.io/trickcal-guide/apostle/neti.html): 광기 · 탱커 · 전열 · ★3 · 티어 틈새픽
-- [다야(퓨어샤인)](https://mediate1082.github.io/trickcal-guide/apostle/daya-pureshine.html): 광기 · 서포터 · 중열 · ★3 · 티어 메타 부적합
-- [디아나](https://mediate1082.github.io/trickcal-guide/apostle/diana.html): 광기 · 서포터 · 중열 · ★3 · 티어 메타 부적합
-- [로니](https://mediate1082.github.io/trickcal-guide/apostle/ronnie.html): 광기 · 딜러 · 중열 · ★3 · 티어 틈새픽
-- [롤렛](https://mediate1082.github.io/trickcal-guide/apostle/rollett.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타픽
-- [리뉴아](https://mediate1082.github.io/trickcal-guide/apostle/renewa.html): 광기 · 딜러 · 중열 · ★3 · 티어 최우선픽
-- [리츠](https://mediate1082.github.io/trickcal-guide/apostle/leets.html): 광기 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [림(혼돈)](https://mediate1082.github.io/trickcal-guide/apostle/rim-chaos.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [마에스트로 2호](https://mediate1082.github.io/trickcal-guide/apostle/maestromk2.html): 광기 · 탱커 · 전열 · ★2 · 티어 메타 부적합
-- [마요](https://mediate1082.github.io/trickcal-guide/apostle/mayo.html): 광기 · 딜러 · 후열 · ★2 · 티어 메타 부적합
-- [메죵](https://mediate1082.github.io/trickcal-guide/apostle/maison.html): 광기 · 딜러 · 후열 · ★1 · 티어 메타 부적합
-- [벨리타](https://mediate1082.github.io/trickcal-guide/apostle/belita.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [셰이디](https://mediate1082.github.io/trickcal-guide/apostle/shady.html): 광기 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [스키아](https://mediate1082.github.io/trickcal-guide/apostle/skea.html): 광기 · 딜러 · 후열 · ★3 · 티어 틈새픽
-- [시스트](https://mediate1082.github.io/trickcal-guide/apostle/sist.html): 광기 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [실비아](https://mediate1082.github.io/trickcal-guide/apostle/silvia.html): 광기 · 탱커 · 전열 · ★3 · 티어 최우선픽
-- [아네트](https://mediate1082.github.io/trickcal-guide/apostle/arnet.html): 광기 · 서포터 · 중열 · ★3 · 티어 틈새픽
-- [앨리스](https://mediate1082.github.io/trickcal-guide/apostle/alice.html): 광기 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [유미미](https://mediate1082.github.io/trickcal-guide/apostle/yumimi.html): 광기 · 딜러 · 후열 · ★1 · 티어 메타 부적합
-- [이프리트](https://mediate1082.github.io/trickcal-guide/apostle/ifrit.html): 광기 · 딜러 · 전열 · ★2 · 티어 메타 부적합
-- [크레페(맛들림)](https://mediate1082.github.io/trickcal-guide/apostle/crepe-tasteful.html): 광기 · 서포터 · 중열 · ★3 · 티어 메타픽
-- [클로에](https://mediate1082.github.io/trickcal-guide/apostle/chloe.html): 광기 · 탱커 · 전열 · ★3 · 티어 틈새픽
-- [티그(영웅)](https://mediate1082.github.io/trickcal-guide/apostle/tig-hero.html): 광기 · 딜러 · 전체열 · ★3 · 티어 틈새픽
-- [폴랑](https://mediate1082.github.io/trickcal-guide/apostle/polan.html): 광기 · 서포터 · 후열 · ★3 · 티어 틈새픽
-- [피라](https://mediate1082.github.io/trickcal-guide/apostle/pira.html): 광기 · 서포터 · 후열 · ★3 · 티어 메타 부적합
-- [하이디](https://mediate1082.github.io/trickcal-guide/apostle/heidi.html): 광기 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [헤일리(멀쩡)](https://mediate1082.github.io/trickcal-guide/apostle/haley-sane.html): 광기 · 탱커 · 전열 · ★3 · 티어 메타 부적합
-- [네르(빡침)](https://mediate1082.github.io/trickcal-guide/apostle/ner-rage.html): 활발 · 딜러 · 후열 · ★3 · 티어 틈새픽
-- [두두](https://mediate1082.github.io/trickcal-guide/apostle/dudu.html): 활발 · 서포터 · 전열 · ★3 · 티어 틈새픽
-- [레비(졸업)](https://mediate1082.github.io/trickcal-guide/apostle/levi-graduate.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타픽
-- [루드](https://mediate1082.github.io/trickcal-guide/apostle/rude.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타 부적합
-- [루포](https://mediate1082.github.io/trickcal-guide/apostle/rufo.html): 활발 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [마리](https://mediate1082.github.io/trickcal-guide/apostle/marie.html): 활발 · 딜러 · 중열 · ★2 · 티어 메타 부적합
-- [마카샤](https://mediate1082.github.io/trickcal-guide/apostle/makasha.html): 활발 · 서포터 · 중열 · ★3 · 티어 메타 부적합
-- [모모](https://mediate1082.github.io/trickcal-guide/apostle/momo.html): 활발 · 딜러 · 후열 · ★3 · 티어 최우선픽
-- [미로](https://mediate1082.github.io/trickcal-guide/apostle/miro.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타 부적합
-- [밍스](https://mediate1082.github.io/trickcal-guide/apostle/mynx.html): 활발 · 딜러 · 전열 · ★1 · 티어 메타 부적합
-- [바나](https://mediate1082.github.io/trickcal-guide/apostle/bana.html): 활발 · 서포터 · 후열 · ★2 · 티어 메타 부적합
-- [버터](https://mediate1082.github.io/trickcal-guide/apostle/butter.html): 활발 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [베니](https://mediate1082.github.io/trickcal-guide/apostle/beni.html): 활발 · 딜러 · 전열 · ★2 · 티어 메타 부적합
-- [벨라](https://mediate1082.github.io/trickcal-guide/apostle/vela.html): 활발 · 탱커 · 전열 · ★3 · 티어 최우선픽
-- [셀리네](https://mediate1082.github.io/trickcal-guide/apostle/selline.html): 활발 · 탱커 · 전열 · ★3 · 티어 메타 부적합
-- [셰이디(역전)](https://mediate1082.github.io/trickcal-guide/apostle/shady-twisted.html): 활발 · 서포터 · 후열 · ★3 · 티어 메타 부적합
-- [슈로](https://mediate1082.github.io/trickcal-guide/apostle/suro.html): 활발 · 서포터 · 전열 · ★3 · 티어 틈새픽
-- [슈팡](https://mediate1082.github.io/trickcal-guide/apostle/shoupan.html): 활발 · 서포터 · 후열 · ★3 · 티어 틈새픽
-- [스피키(메이드)](https://mediate1082.github.io/trickcal-guide/apostle/speaki-maid.html): 활발 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [아르코](https://mediate1082.github.io/trickcal-guide/apostle/arco.html): 활발 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [에슈르(마도)](https://mediate1082.github.io/trickcal-guide/apostle/ashur-magi.html): 활발 · 딜러 · 중열 · ★3 · 티어 틈새픽
-- [에피카](https://mediate1082.github.io/trickcal-guide/apostle/epica.html): 활발 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [우이](https://mediate1082.github.io/trickcal-guide/apostle/ui.html): 활발 · 서포터 · 중열 · ★3 · 티어 메타픽
-- [쥬비](https://mediate1082.github.io/trickcal-guide/apostle/jubee.html): 활발 · 딜러 · 중열 · ★2 · 티어 메타 부적합
-- [카렌](https://mediate1082.github.io/trickcal-guide/apostle/carren.html): 활발 · 서포터 · 후열 · ★1 · 티어 메타 부적합
-- [칸나](https://mediate1082.github.io/trickcal-guide/apostle/canna.html): 활발 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [타이다](https://mediate1082.github.io/trickcal-guide/apostle/taida.html): 활발 · 딜러 · 후열 · ★1 · 티어 메타 부적합
-- [티그](https://mediate1082.github.io/trickcal-guide/apostle/tig.html): 활발 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [레비](https://mediate1082.github.io/trickcal-guide/apostle/levi.html): 우울 · 딜러 · 중열 · ★2 · 티어 메타 부적합
-- [로네(시장)](https://mediate1082.github.io/trickcal-guide/apostle/rohne-mayor.html): 우울 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [리스티](https://mediate1082.github.io/trickcal-guide/apostle/risty.html): 우울 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [리온](https://mediate1082.github.io/trickcal-guide/apostle/lion.html): 우울 · 탱커 · 전열 · ★3 · 티어 메타 부적합
-- [림](https://mediate1082.github.io/trickcal-guide/apostle/rim.html): 우울 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [머피](https://mediate1082.github.io/trickcal-guide/apostle/murphy.html): 우울 · 딜러 · 후열 · ★3 · 티어 틈새픽
-- [바리에](https://mediate1082.github.io/trickcal-guide/apostle/barie.html): 우울 · 서포터 · 후열 · ★2 · 티어 메타 부적합
-- [베루](https://mediate1082.github.io/trickcal-guide/apostle/veroo.html): 우울 · 딜러 · 중열 · ★1 · 티어 메타 부적합
-- [블랑셰](https://mediate1082.github.io/trickcal-guide/apostle/blanchet.html): 우울 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [샤샤](https://mediate1082.github.io/trickcal-guide/apostle/shasha.html): 우울 · 딜러 · 중열 · ★3 · 티어 메타 부적합
-- [스노키](https://mediate1082.github.io/trickcal-guide/apostle/snorky.html): 우울 · 탱커 · 전열 · ★3 · 티어 틈새픽
-- [시온 더 다크불릿](https://mediate1082.github.io/trickcal-guide/apostle/xxionx.html): 우울 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [실피르](https://mediate1082.github.io/trickcal-guide/apostle/silphir.html): 우울 · 딜러 · 중열 · ★2 · 티어 메타 부적합
-- [아멜리아(R41)](https://mediate1082.github.io/trickcal-guide/apostle/amelia-r41.html): 우울 · 서포터 · 후열 · ★3 · 티어 틈새픽
-- [아사나](https://mediate1082.github.io/trickcal-guide/apostle/asana.html): 우울 · 탱커 · 전열 · ★3 · 티어 틈새픽
-- [에슈르](https://mediate1082.github.io/trickcal-guide/apostle/ashur.html): 우울 · 딜러 · 후열 · ★3 · 티어 메타 부적합
-- [오로라](https://mediate1082.github.io/trickcal-guide/apostle/aurora.html): 우울 · 탱커 · 전열 · ★3 · 티어 틈새픽
-- [오르](https://mediate1082.github.io/trickcal-guide/apostle/orr.html): 우울 · 서포터 · 후열 · ★3 · 티어 틈새픽
-- [요미](https://mediate1082.github.io/trickcal-guide/apostle/yomi.html): 우울 · 딜러 · 중열 · ★3 · 티어 틈새픽
-- [죠안](https://mediate1082.github.io/trickcal-guide/apostle/joanne.html): 우울 · 서포터 · 전체열 · ★3 · 티어 최우선픽
-- [쵸피](https://mediate1082.github.io/trickcal-guide/apostle/chopi.html): 우울 · 딜러 · 중열 · ★1 · 티어 메타 부적합
-- [코미](https://mediate1082.github.io/trickcal-guide/apostle/kommy.html): 우울 · 탱커 · 전열 · ★3 · 티어 메타 부적합
-- [키디언](https://mediate1082.github.io/trickcal-guide/apostle/kidian.html): 우울 · 딜러 · 전열 · ★3 · 티어 메타 부적합
-- [키샤](https://mediate1082.github.io/trickcal-guide/apostle/kishya.html): 우울 · 서포터 · 중열 · ★3 · 티어 틈새픽
-- [페스타](https://mediate1082.github.io/trickcal-guide/apostle/festa.html): 우울 · 서포터 · 전열 · ★2 · 티어 메타 부적합
-- [포셔](https://mediate1082.github.io/trickcal-guide/apostle/posher.html): 우울 · 서포터 · 후열 · ★3 · 티어 틈새픽
-- [힐데](https://mediate1082.github.io/trickcal-guide/apostle/hilde.html): 우울 · 서포터 · 중열 · ★3 · 티어 메타 부적합
-- [비비(신성)](https://mediate1082.github.io/trickcal-guide/apostle/vivi-divine.html): 공명 · 딜러 · 중열 · ★3 · 티어 최우선픽
-- [우로스](https://mediate1082.github.io/trickcal-guide/apostle/uros.html): 공명 · 서포터 · 후열 · ★3 · 티어 최우선픽
+- [가비아](https://mediate1082.github.io/trickcal-guide/apostle/gabia.html): 순수 · 서포터 · 중열 · 마법 · ★2 · 티어 틈새픽
+- [나이아](https://mediate1082.github.io/trickcal-guide/apostle/naia.html): 순수 · 서포터 · 중열 · 마법 · ★3 · 티어 메타 부적합
+- [다야](https://mediate1082.github.io/trickcal-guide/apostle/daya.html): 순수 · 딜러 · 후열 · 마법 · ★3 · 티어 메타 부적합
+- [델리아](https://mediate1082.github.io/trickcal-guide/apostle/delia.html): 순수 · 딜러 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [라이카](https://mediate1082.github.io/trickcal-guide/apostle/laika.html): 순수 · 딜러 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [란](https://mediate1082.github.io/trickcal-guide/apostle/ran.html): 순수 · 딜러 · 후열 · 마법 · ★3 · 티어 메타 부적합 · 별명 란아가
+- [로네](https://mediate1082.github.io/trickcal-guide/apostle/rohne.html): 순수 · 탱커 · 전열 · 물리 · ★2 · 티어 틈새픽
+- [마고](https://mediate1082.github.io/trickcal-guide/apostle/mago.html): 순수 · 서포터 · 중열 · 마법 · ★2 · 티어 메타 부적합
+- [마요(멋짐)](https://mediate1082.github.io/trickcal-guide/apostle/mayo-cool.html): 순수 · 딜러 · 중열 · 물리 · ★3 · 티어 메타 부적합 · 별명 마멋, 멋마요
+- [뮤트](https://mediate1082.github.io/trickcal-guide/apostle/mute.html): 순수 · 서포터 · 후열 · 마법 · ★3 · 티어 최우선픽
+- [비비](https://mediate1082.github.io/trickcal-guide/apostle/vivi.html): 순수 · 탱커 · 전열 · 마법 · ★3 · 티어 틈새픽
+- [빅우드](https://mediate1082.github.io/trickcal-guide/apostle/bigwood.html): 순수 · 탱커 · 전열 · 물리 · ★2 · 티어 메타 부적합
+- [사리](https://mediate1082.github.io/trickcal-guide/apostle/sari.html): 순수 · 딜러 · 중열 · 물리 · ★1 · 티어 메타 부적합
+- [셰럼](https://mediate1082.github.io/trickcal-guide/apostle/sherum.html): 순수 · 탱커 · 전열 · 마법 · ★3 · 티어 메타 부적합
+- [스패럿](https://mediate1082.github.io/trickcal-guide/apostle/sparrot.html): 순수 · 서포터 · 후열 · 물리 · ★3 · 티어 메타픽 · 별명 앵무
+- [스피키](https://mediate1082.github.io/trickcal-guide/apostle/speaki.html): 순수 · 서포터 · 후열 · 마법 · ★2 · 티어 메타 부적합
+- [아이리스](https://mediate1082.github.io/trickcal-guide/apostle/iris.html): 순수 · 딜러 · 후열 · 물리 · ★3 · 티어 메타픽
+- [아일라](https://mediate1082.github.io/trickcal-guide/apostle/ayla.html): 순수 · 서포터 · 중열 · 마법 · ★3 · 티어 메타픽
+- [알레트](https://mediate1082.github.io/trickcal-guide/apostle/allet.html): 순수 · 탱커 · 전열 · 물리 · ★1 · 티어 메타 부적합
+- [에르핀](https://mediate1082.github.io/trickcal-guide/apostle/erpin.html): 순수 · 딜러 · 후열 · 마법 · ★3 · 티어 메타 부적합
+- [에르핀(왕도)](https://mediate1082.github.io/trickcal-guide/apostle/erpin-royale.html): 순수 · 딜러 · 중열 · 마법 · ★3 · 티어 최우선픽 · 별명 왕르핀
+- [오팔](https://mediate1082.github.io/trickcal-guide/apostle/opal.html): 순수 · 서포터 · 중열 · 물리 · ★3 · 티어 메타 부적합
+- [이드(재활)](https://mediate1082.github.io/trickcal-guide/apostle/ed-rehab.html): 순수 · 탱커 · 전열 · 마법 · ★3 · 티어 틈새픽 · 별명 재이드
+- [캐시](https://mediate1082.github.io/trickcal-guide/apostle/kathy.html): 순수 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합
+- [캬롯](https://mediate1082.github.io/trickcal-guide/apostle/kyarot.html): 순수 · 서포터 · 후열 · 마법 · ★3 · 티어 메타 부적합
+- [큐이](https://mediate1082.github.io/trickcal-guide/apostle/kyuri.html): 순수 · 서포터 · 중열 · 마법 · ★1 · 티어 메타 부적합
+- [헤일리](https://mediate1082.github.io/trickcal-guide/apostle/haley.html): 순수 · 딜러 · 중열 · 물리 · ★3 · 티어 메타 부적합
+- [그윈](https://mediate1082.github.io/trickcal-guide/apostle/guin.html): 냉정 · 서포터 · 전열 · 마법 · ★3 · 티어 메타 부적합
+- [니콜](https://mediate1082.github.io/trickcal-guide/apostle/nicole.html): 냉정 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합
+- [디아나(왕년)](https://mediate1082.github.io/trickcal-guide/apostle/diana-yester.html): 냉정 · 딜러 · 전열 · 물리 · ★3 · 티어 틈새픽 · 별명 왕디
+- [레이지](https://mediate1082.github.io/trickcal-guide/apostle/lazy.html): 냉정 · 딜러 · 후열 · 물리 · ★1 · 티어 메타 부적합
+- [레테](https://mediate1082.github.io/trickcal-guide/apostle/lethe.html): 냉정 · 탱커 · 전열 · 물리 · ★2 · 티어 메타 부적합
+- [리코타](https://mediate1082.github.io/trickcal-guide/apostle/ricota.html): 냉정 · 탱커 · 전열 · 물리 · ★3 · 티어 메타픽 · 별명 리황
+- [멜루나](https://mediate1082.github.io/trickcal-guide/apostle/meluna.html): 냉정 · 서포터 · 후열 · 마법 · ★3 · 티어 메타 부적합
+- [바롱](https://mediate1082.github.io/trickcal-guide/apostle/barong.html): 냉정 · 딜러 · 전열 · 마법 · ★3 · 티어 메타 부적합 · 별명 재미의왕
+- [베니(베니)](https://mediate1082.github.io/trickcal-guide/apostle/beni-beni.html): 냉정 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합 · 별명 뻬니
+- [벨벳](https://mediate1082.github.io/trickcal-guide/apostle/velvet.html): 냉정 · 탱커 · 전열 · 물리 · ★3 · 티어 메타 부적합 · 별명 얼탱
+- [시저](https://mediate1082.github.io/trickcal-guide/apostle/scizor.html): 냉정 · 서포터 · 중열 · 마법 · ★3 · 티어 틈새픽
+- [실라](https://mediate1082.github.io/trickcal-guide/apostle/sylla.html): 냉정 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합
+- [아라그니아](https://mediate1082.github.io/trickcal-guide/apostle/aragnia.html): 냉정 · 서포터 · 중열 · 마법 · ★3 · 티어 메타픽
+- [아멜리아](https://mediate1082.github.io/trickcal-guide/apostle/amelia.html): 냉정 · 서포터 · 후열 · 물리 · ★3 · 티어 메타 부적합
+- [아야](https://mediate1082.github.io/trickcal-guide/apostle/aya.html): 냉정 · 딜러 · 중열 · 마법 · ★3 · 티어 틈새픽
+- [아이시아](https://mediate1082.github.io/trickcal-guide/apostle/eisia.html): 냉정 · 딜러 · 후열 · 마법 · ★3 · 티어 틈새픽 · 별명 회장님
+- [에스피](https://mediate1082.github.io/trickcal-guide/apostle/espi.html): 냉정 · 서포터 · 후열 · 마법 · ★2 · 티어 메타 부적합
+- [엘레나](https://mediate1082.github.io/trickcal-guide/apostle/elena.html): 냉정 · 딜러 · 중열 · 물리 · ★3 · 티어 메타 부적합 · 별명 시장님
+- [우이(기억)](https://mediate1082.github.io/trickcal-guide/apostle/ui-memory.html): 냉정 · 서포터 · 후열 · 마법 · ★3 · 티어 최우선픽 · 별명 우기, 우억, 냉우이
+- [이드](https://mediate1082.github.io/trickcal-guide/apostle/ed.html): 냉정 · 탱커 · 전열 · 마법 · ★3 · 티어 틈새픽
+- [잉클](https://mediate1082.github.io/trickcal-guide/apostle/inkle.html): 냉정 · 딜러 · 후열 · 마법 · ★3 · 티어 틈새픽 · 별명 잉잉
+- [제이드](https://mediate1082.github.io/trickcal-guide/apostle/jade.html): 냉정 · 딜러 · 중열 · 마법 · ★3 · 티어 틈새픽
+- [칸타](https://mediate1082.github.io/trickcal-guide/apostle/canta.html): 냉정 · 딜러 · 중열 · 물리 · ★2 · 티어 메타 부적합
+- [코미(수영복)](https://mediate1082.github.io/trickcal-guide/apostle/kommy-swim.html): 냉정 · 서포터 · 중열 · 마법 · ★3 · 티어 메타 부적합 · 별명 수코미
+- [코페](https://mediate1082.github.io/trickcal-guide/apostle/coffe.html): 냉정 · 딜러 · 중열 · 마법 · ★3 · 티어 틈새픽
+- [파트라](https://mediate1082.github.io/trickcal-guide/apostle/patula.html): 냉정 · 딜러 · 전열 · 물리 · ★1 · 티어 틈새픽
+- [프리클](https://mediate1082.github.io/trickcal-guide/apostle/fricle.html): 냉정 · 딜러 · 중열 · 마법 · ★3 · 티어 메타 부적합 · 별명 뿌링클
+- [피코라](https://mediate1082.github.io/trickcal-guide/apostle/picora.html): 냉정 · 서포터 · 후열 · 마법 · ★3 · 티어 메타 부적합
+- [네르](https://mediate1082.github.io/trickcal-guide/apostle/ner.html): 광기 · 서포터 · 전열 · 마법 · ★3 · 티어 틈새픽
+- [네티](https://mediate1082.github.io/trickcal-guide/apostle/neti.html): 광기 · 탱커 · 전열 · 물리 · ★3 · 티어 틈새픽
+- [다야(퓨어샤인)](https://mediate1082.github.io/trickcal-guide/apostle/daya-pureshine.html): 광기 · 서포터 · 중열 · 마법 · ★3 · 티어 메타 부적합 · 별명 퓨다야, 퓨어샤인
+- [디아나](https://mediate1082.github.io/trickcal-guide/apostle/diana.html): 광기 · 서포터 · 중열 · 마법 · ★3 · 티어 메타 부적합
+- [로니](https://mediate1082.github.io/trickcal-guide/apostle/ronnie.html): 광기 · 딜러 · 중열 · 물리 · ★3 · 티어 틈새픽
+- [롤렛](https://mediate1082.github.io/trickcal-guide/apostle/rollett.html): 광기 · 딜러 · 후열 · 마법 · ★3 · 티어 메타픽
+- [리뉴아](https://mediate1082.github.io/trickcal-guide/apostle/renewa.html): 광기 · 딜러 · 중열 · 물리 · ★3 · 티어 최우선픽 · 별명 좍, 슝좍, 슝좍이, 리슝좍
+- [리츠](https://mediate1082.github.io/trickcal-guide/apostle/leets.html): 광기 · 딜러 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [림(혼돈)](https://mediate1082.github.io/trickcal-guide/apostle/rim-chaos.html): 광기 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합 · 별명 광림, 혼림
+- [마에스트로 2호](https://mediate1082.github.io/trickcal-guide/apostle/maestromk2.html): 광기 · 탱커 · 전열 · 물리 · ★2 · 티어 메타 부적합
+- [마요](https://mediate1082.github.io/trickcal-guide/apostle/mayo.html): 광기 · 딜러 · 후열 · 물리 · ★2 · 티어 메타 부적합
+- [메죵](https://mediate1082.github.io/trickcal-guide/apostle/maison.html): 광기 · 딜러 · 후열 · 물리 · ★1 · 티어 메타 부적합
+- [벨리타](https://mediate1082.github.io/trickcal-guide/apostle/belita.html): 광기 · 딜러 · 후열 · 마법 · ★3 · 티어 메타 부적합
+- [셰이디](https://mediate1082.github.io/trickcal-guide/apostle/shady.html): 광기 · 딜러 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [스키아](https://mediate1082.github.io/trickcal-guide/apostle/skea.html): 광기 · 딜러 · 후열 · 마법 · ★3 · 티어 틈새픽
+- [시스트](https://mediate1082.github.io/trickcal-guide/apostle/sist.html): 광기 · 딜러 · 중열 · 물리 · ★3 · 티어 메타 부적합
+- [실비아](https://mediate1082.github.io/trickcal-guide/apostle/silvia.html): 광기 · 탱커 · 전열 · 마법 · ★3 · 티어 최우선픽 · 별명 은석, 개볼빙
+- [아네트](https://mediate1082.github.io/trickcal-guide/apostle/arnet.html): 광기 · 서포터 · 중열 · 마법 · ★3 · 티어 틈새픽
+- [앨리스](https://mediate1082.github.io/trickcal-guide/apostle/alice.html): 광기 · 딜러 · 중열 · 마법 · ★3 · 티어 메타 부적합
+- [유미미](https://mediate1082.github.io/trickcal-guide/apostle/yumimi.html): 광기 · 딜러 · 후열 · 물리 · ★1 · 티어 메타 부적합
+- [이프리트](https://mediate1082.github.io/trickcal-guide/apostle/ifrit.html): 광기 · 딜러 · 전열 · 마법 · ★2 · 티어 메타 부적합
+- [크레페(맛들림)](https://mediate1082.github.io/trickcal-guide/apostle/crepe-tasteful.html): 광기 · 서포터 · 중열 · 물리 · ★3 · 티어 메타픽 · 별명 크레페
+- [클로에](https://mediate1082.github.io/trickcal-guide/apostle/chloe.html): 광기 · 탱커 · 전열 · 마법 · ★3 · 티어 틈새픽 · 별명 클황, 건치
+- [티그(영웅)](https://mediate1082.github.io/trickcal-guide/apostle/tig-hero.html): 광기 · 딜러 · 전체열 · 물리 · ★3 · 티어 틈새픽 · 별명 영티
+- [폴랑](https://mediate1082.github.io/trickcal-guide/apostle/polan.html): 광기 · 서포터 · 후열 · 물리 · ★3 · 티어 틈새픽
+- [피라](https://mediate1082.github.io/trickcal-guide/apostle/pira.html): 광기 · 서포터 · 후열 · 물리 · ★3 · 티어 메타 부적합
+- [하이디](https://mediate1082.github.io/trickcal-guide/apostle/heidi.html): 광기 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합 · 별명 개씨궁
+- [헤일리(멀쩡)](https://mediate1082.github.io/trickcal-guide/apostle/haley-sane.html): 광기 · 탱커 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [네르(빡침)](https://mediate1082.github.io/trickcal-guide/apostle/ner-rage.html): 활발 · 딜러 · 후열 · 물리 · ★3 · 티어 틈새픽 · 별명 네빡, 빡르, 활네르
+- [두두](https://mediate1082.github.io/trickcal-guide/apostle/dudu.html): 활발 · 서포터 · 전열 · 물리 · ★3 · 티어 틈새픽 · 별명 뜌
+- [레비(졸업)](https://mediate1082.github.io/trickcal-guide/apostle/levi-graduate.html): 활발 · 탱커 · 전열 · 물리 · ★3 · 티어 메타픽 · 별명 레졸
+- [루드](https://mediate1082.github.io/trickcal-guide/apostle/rude.html): 활발 · 탱커 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [루포](https://mediate1082.github.io/trickcal-guide/apostle/rufo.html): 활발 · 딜러 · 중열 · 물리 · ★3 · 티어 메타 부적합
+- [마리](https://mediate1082.github.io/trickcal-guide/apostle/marie.html): 활발 · 딜러 · 중열 · 물리 · ★2 · 티어 메타 부적합 · 별명 황금손
+- [마카샤](https://mediate1082.github.io/trickcal-guide/apostle/makasha.html): 활발 · 서포터 · 중열 · 마법 · ★3 · 티어 메타 부적합
+- [모모](https://mediate1082.github.io/trickcal-guide/apostle/momo.html): 활발 · 딜러 · 후열 · 마법 · ★3 · 티어 최우선픽 · 별명 모황
+- [미로](https://mediate1082.github.io/trickcal-guide/apostle/miro.html): 활발 · 탱커 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [밍스](https://mediate1082.github.io/trickcal-guide/apostle/mynx.html): 활발 · 딜러 · 전열 · 물리 · ★1 · 티어 메타 부적합
+- [바나](https://mediate1082.github.io/trickcal-guide/apostle/bana.html): 활발 · 서포터 · 후열 · 물리 · ★2 · 티어 메타 부적합
+- [버터](https://mediate1082.github.io/trickcal-guide/apostle/butter.html): 활발 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합
+- [베니](https://mediate1082.github.io/trickcal-guide/apostle/beni.html): 활발 · 딜러 · 전열 · 물리 · ★2 · 티어 메타 부적합
+- [벨라](https://mediate1082.github.io/trickcal-guide/apostle/vela.html): 활발 · 탱커 · 전열 · 마법 · ★3 · 티어 최우선픽
+- [셀리네](https://mediate1082.github.io/trickcal-guide/apostle/selline.html): 활발 · 탱커 · 전열 · 마법 · ★3 · 티어 메타 부적합
+- [셰이디(역전)](https://mediate1082.github.io/trickcal-guide/apostle/shady-twisted.html): 활발 · 서포터 · 후열 · 물리 · ★3 · 티어 메타 부적합 · 별명 활이디, 역셰
+- [슈로](https://mediate1082.github.io/trickcal-guide/apostle/suro.html): 활발 · 서포터 · 전열 · 물리 · ★3 · 티어 틈새픽
+- [슈팡](https://mediate1082.github.io/trickcal-guide/apostle/shoupan.html): 활발 · 서포터 · 후열 · 마법 · ★3 · 티어 틈새픽
+- [스피키(메이드)](https://mediate1082.github.io/trickcal-guide/apostle/speaki-maid.html): 활발 · 딜러 · 후열 · 마법 · ★3 · 티어 메타 부적합 · 별명 메피키
+- [아르코](https://mediate1082.github.io/trickcal-guide/apostle/arco.html): 활발 · 딜러 · 중열 · 물리 · ★3 · 티어 메타 부적합
+- [에슈르(마도)](https://mediate1082.github.io/trickcal-guide/apostle/ashur-magi.html): 활발 · 딜러 · 중열 · 마법 · ★3 · 티어 틈새픽 · 별명 대슈르, 마슈르
+- [에피카](https://mediate1082.github.io/trickcal-guide/apostle/epica.html): 활발 · 딜러 · 중열 · 물리 · ★3 · 티어 메타 부적합
+- [우이](https://mediate1082.github.io/trickcal-guide/apostle/ui.html): 활발 · 서포터 · 중열 · 마법 · ★3 · 티어 메타픽
+- [쥬비](https://mediate1082.github.io/trickcal-guide/apostle/jubee.html): 활발 · 딜러 · 중열 · 물리 · ★2 · 티어 메타 부적합
+- [카렌](https://mediate1082.github.io/trickcal-guide/apostle/carren.html): 활발 · 서포터 · 후열 · 마법 · ★1 · 티어 메타 부적합
+- [칸나](https://mediate1082.github.io/trickcal-guide/apostle/canna.html): 활발 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합
+- [타이다](https://mediate1082.github.io/trickcal-guide/apostle/taida.html): 활발 · 딜러 · 후열 · 물리 · ★1 · 티어 메타 부적합
+- [티그](https://mediate1082.github.io/trickcal-guide/apostle/tig.html): 활발 · 딜러 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [레비](https://mediate1082.github.io/trickcal-guide/apostle/levi.html): 우울 · 딜러 · 중열 · 물리 · ★2 · 티어 메타 부적합
+- [로네(시장)](https://mediate1082.github.io/trickcal-guide/apostle/rohne-mayor.html): 우울 · 딜러 · 중열 · 물리 · ★3 · 티어 메타 부적합 · 별명 로장, 시로네
+- [리스티](https://mediate1082.github.io/trickcal-guide/apostle/risty.html): 우울 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합
+- [리온](https://mediate1082.github.io/trickcal-guide/apostle/lion.html): 우울 · 탱커 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [림](https://mediate1082.github.io/trickcal-guide/apostle/rim.html): 우울 · 딜러 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [머피](https://mediate1082.github.io/trickcal-guide/apostle/murphy.html): 우울 · 딜러 · 후열 · 물리 · ★3 · 티어 틈새픽
+- [바리에](https://mediate1082.github.io/trickcal-guide/apostle/barie.html): 우울 · 서포터 · 후열 · 마법 · ★2 · 티어 메타 부적합
+- [베루](https://mediate1082.github.io/trickcal-guide/apostle/veroo.html): 우울 · 딜러 · 중열 · 물리 · ★1 · 티어 메타 부적합
+- [블랑셰](https://mediate1082.github.io/trickcal-guide/apostle/blanchet.html): 우울 · 딜러 · 중열 · 마법 · ★3 · 티어 메타 부적합
+- [샤샤](https://mediate1082.github.io/trickcal-guide/apostle/shasha.html): 우울 · 딜러 · 중열 · 마법 · ★3 · 티어 메타 부적합
+- [스노키](https://mediate1082.github.io/trickcal-guide/apostle/snorky.html): 우울 · 탱커 · 전열 · 물리 · ★3 · 티어 틈새픽
+- [시온 더 다크불릿](https://mediate1082.github.io/trickcal-guide/apostle/xxionx.html): 우울 · 딜러 · 후열 · 물리 · ★3 · 티어 메타 부적합 · 별명 시다불, 시온
+- [실피르](https://mediate1082.github.io/trickcal-guide/apostle/silphir.html): 우울 · 딜러 · 중열 · 물리 · ★2 · 티어 메타 부적합
+- [아멜리아(R41)](https://mediate1082.github.io/trickcal-guide/apostle/amelia-r41.html): 우울 · 서포터 · 후열 · 마법 · ★3 · 티어 틈새픽 · 별명 사멜리아
+- [아사나](https://mediate1082.github.io/trickcal-guide/apostle/asana.html): 우울 · 탱커 · 전열 · 물리 · ★3 · 티어 틈새픽
+- [에슈르](https://mediate1082.github.io/trickcal-guide/apostle/ashur.html): 우울 · 딜러 · 후열 · 마법 · ★3 · 티어 메타 부적합
+- [오로라](https://mediate1082.github.io/trickcal-guide/apostle/aurora.html): 우울 · 탱커 · 전열 · 마법 · ★3 · 티어 틈새픽 · 별명 오로롱
+- [오르](https://mediate1082.github.io/trickcal-guide/apostle/orr.html): 우울 · 서포터 · 후열 · 마법 · ★3 · 티어 틈새픽
+- [요미](https://mediate1082.github.io/trickcal-guide/apostle/yomi.html): 우울 · 딜러 · 중열 · 마법 · ★3 · 티어 틈새픽
+- [죠안](https://mediate1082.github.io/trickcal-guide/apostle/joanne.html): 우울 · 서포터 · 전체열 · 물리 · ★3 · 티어 최우선픽 · 별명 마이볼
+- [쵸피](https://mediate1082.github.io/trickcal-guide/apostle/chopi.html): 우울 · 딜러 · 중열 · 물리 · ★1 · 티어 메타 부적합
+- [코미](https://mediate1082.github.io/trickcal-guide/apostle/kommy.html): 우울 · 탱커 · 전열 · 물리 · ★3 · 티어 메타 부적합
+- [키디언](https://mediate1082.github.io/trickcal-guide/apostle/kidian.html): 우울 · 딜러 · 전열 · 물리 · ★3 · 티어 메타 부적합 · 별명 아가용
+- [키샤](https://mediate1082.github.io/trickcal-guide/apostle/kishya.html): 우울 · 서포터 · 중열 · 마법 · ★3 · 티어 틈새픽
+- [페스타](https://mediate1082.github.io/trickcal-guide/apostle/festa.html): 우울 · 서포터 · 전열 · 물리 · ★2 · 티어 메타 부적합
+- [포셔](https://mediate1082.github.io/trickcal-guide/apostle/posher.html): 우울 · 서포터 · 후열 · 마법 · ★3 · 티어 틈새픽
+- [힐데](https://mediate1082.github.io/trickcal-guide/apostle/hilde.html): 우울 · 서포터 · 중열 · 마법 · ★3 · 티어 메타 부적합
+- [비비(신성)](https://mediate1082.github.io/trickcal-guide/apostle/vivi-divine.html): 공명 · 딜러 · 중열 · 마법 · ★3 · 티어 최우선픽 · 별명 신비
+- [우로스](https://mediate1082.github.io/trickcal-guide/apostle/uros.html): 공명 · 서포터 · 후열 · 물리 · ★3 · 티어 최우선픽 · 별명 우로롱

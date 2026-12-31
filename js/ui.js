@@ -1302,7 +1302,7 @@ export function openDetailModal(char, dataContext) {
     // [Tab 2 준비]
     const makeTicks = (max) => Array.from({length: max}, (_, i) => {
         const lv = i + 1;
-        return `<div class="tg-lv-tick${(lv === 7 || lv === 10) ? ' is-major' : ''}"></div>`;
+        return `<div class="tg-lv-tick${(lv === 7 || lv === 10 || (lv === 13 && max > 13)) ? ' is-major' : ''}"></div>`;
     }).join('');
 
     /* 애착 아티팩트 스킬 칸 — 그 스킬 카드 안, 수치 상자 아래 (2026-11-24, 시안 tools/attach-skill-trial/ B안)

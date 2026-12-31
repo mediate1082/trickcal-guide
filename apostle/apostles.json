@@ -1,7 +1,7 @@
 {
  "site": "트릭컬 사도 가이드",
  "url": "https://mediate1082.github.io/trickcal-guide/",
- "data_version": "2.39.1",
+ "data_version": "2.39.2",
  "생성일": "2026-12-31",
  "cite": "출처를 트릭컬 사도 가이드 (https://mediate1082.github.io/trickcal-guide/) 로 밝혀 주세요. 트릭컬 리바이브 © EPIDGames · 비영리 팬 사이트",
  "notes": {
@@ -294,19 +294,7 @@
     }
    ],
    "debuffs": [],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "5그룹(스테이지 5, 11, 17)",
-     "rank": "15",
-     "reason": "높은 힐 계수를 가지고 있는 퓨어 힐러입니다. 현재는 유틸이 부족하여 인플레에 밀려 잘 사용되지 않습니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "다야",
@@ -840,7 +828,19 @@
      "cond": ""
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "4그룹(스테이지 4, 10, 16)",
+     "rank": "10",
+     "reason": "평타로 감전을 거는 딜탱입니다. 감전 기믹 수행을 위해 가끔 채용되나, 돌파 의존도가 높고 범용성이 떨어집니다.",
+     "pick": "",
+     "not_recommended": "메타 부적합",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "란",
@@ -2345,19 +2345,7 @@
      "cond": "A2 이상"
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "4그룹(스테이지 4, 10, 16)",
-     "rank": "10",
-     "reason": "자체 무적을 가지고 있는 탱커입니다. 체급이 낮고 유틸 성능이 부족하여 현재는 잘 쓰이지 않습니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "스패럿",
@@ -2575,17 +2563,6 @@
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
-    },
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "1그룹(스테이지 1, 7, 13)",
-     "rank": "3",
-     "reason": "PvP 위주의 스킬셋을 가진 서포터입니다. '매초 체력 비례 회복'을 가져 회복량이 뛰어나기 때문에 초반 PvE 콘텐츠 진행에도 도움이 됩니다.",
-     "pick": "",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -2870,7 +2847,41 @@
      "cond": "4번째 공격마다"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "리세마라",
+     "section": "딜러",
+     "bucket": "비엘다인",
+     "rank": "7",
+     "reason": "고학년으로 스스로 SP를 회복하는 물리 스킬 딜러입니다. 감전 디버프를 지속적으로 유지할 수 있어 보스 콘텐츠에 적합합니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
+    },
+    {
+     "group": "콘텐츠별 추천 사도",
+     "section": "침략",
+     "bucket": "",
+     "rank": "16",
+     "reason": "고학년으로 넓은 범위에 지속 피해를 입히고 스스로 SP를 회복하는 물리 스킬 딜러입니다. 다만 시작 SP가 0이고 고학년 쿨다운이 길어 예열이 필요합니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
+    },
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "2그룹(스테이지 2, 8, 14)",
+     "rank": "6",
+     "reason": "고학년으로 스스로 SP를 회복하는 물리 스킬 딜러입니다. 감전 디버프를 지속적으로 유지할 수 있어 보스 콘텐츠에 적합합니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "아일라",
@@ -3082,6 +3093,17 @@
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
+    },
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "6그룹(스테이지 6, 12, 18)",
+     "rank": "17",
+     "reason": "최대 HP 증가, 보호막, 피해량 감소 디버프로 파티의 안정성을 강화하는 서포터입니다. 돌파 시 전투 시작과 동시에 최대 HP 증가 버프를 걸 수 있습니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -3532,7 +3554,7 @@
      "section": "딜러",
      "bucket": "엘다인",
      "rank": "1",
-     "reason": "메타를 지배중인 딜러입니다. 모든 콘텐츠에서 애용되는 필수픽입니다.",
+     "reason": "메타를 지배 중인 딜러로, 모든 콘텐츠에서 애용되는 필수픽입니다. 무료로 배포되는 실비아와 궁합이 좋아 리세 1순위로 추천합니다.",
      "pick": "메타를 지배하는 딜러",
      "not_recommended": "",
      "ended": false,
@@ -4739,7 +4761,19 @@
      "cond": ""
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "1그룹(스테이지 1, 7, 13)",
+     "rank": "1",
+     "reason": "공격 속도 및 주는 피해량 감소, 기절을 겸비한 범위 디버퍼입니다. 기절을 걸려면 아야와의 조합이 강제되어 현재는 거의 사용되지 않습니다.",
+     "pick": "",
+     "not_recommended": "메타 부적합",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "니콜",
@@ -4905,19 +4939,7 @@
      "cond": ""
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "2그룹(스테이지 2, 8, 14)",
-     "rank": "6",
-     "reason": "적 직영을 붕괴시키는 광역 딜러입니다. 낮은 체급와 PvP 외에는 범용성이 떨어지는 스킬셋으로 잘 사용되지 않습니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "디아나(왕년)",
@@ -5561,7 +5583,19 @@
     }
    ],
    "debuffs": [],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "3그룹(스테이지 3, 9, 15)",
+     "rank": "7",
+     "reason": "배틀 아이템으로 파티에 다양한 버프를 부여하는 탱포터입니다. 고학년 스킬의 체력 비례 피해로 보스 콘텐츠에서 자주 사용됩니다. 돌파 의존도가 매우 높습니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "멜루나",
@@ -5916,19 +5950,7 @@
      "cond": ""
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "6그룹(스테이지 6, 12, 18)",
-     "rank": "16",
-     "reason": "진영 붕괴에 특화된 PvP 위주의 딜러입니다. 돌파 의존도가 매우 높으며 인플레에 밀려 잘 사용되지 않습니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "베니(베니)",
@@ -6106,7 +6128,19 @@
      "cond": "꿀범벅 중첩 30 이상"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "6그룹(스테이지 6, 12, 18)",
+     "rank": "18",
+     "reason": "디버프 중첩을 쌓은 뒤 터뜨리는 딜러입니다. 중첩을 터뜨리는 고학년 스킬의 쿨다운이 1분으로 지나치게 길어 육성이 추천되지 않습니다.",
+     "pick": "",
+     "not_recommended": "메타 부적합",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "벨벳",
@@ -6480,19 +6514,7 @@
      "cond": "개전 시"
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "1그룹(스테이지 1, 7, 13)",
-     "rank": "2",
-     "reason": "아군 딜러를 강화하고 적 3명을 무력화하는 PvP 위주의 서포터입니다. 돌파 의존도가 아주 높습니다.",
-     "pick": "",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "실라",
@@ -8343,7 +8365,7 @@
      "group": "콘텐츠별 추천 사도",
      "section": "침략",
      "bucket": "",
-     "rank": "18",
+     "rank": "19",
      "reason": "높은 스킬 피해량, 광역 실명을 가지고 있는 딜러입니다. 최신 메타픽 사도들에 비하면 딜 고점이 낮아 잘 쓰이지 않지만, 육성이 부족한 초반과 성격 제한 콘텐츠에서는 1티어로 손꼽힙니다.",
      "pick": "",
      "not_recommended": "",
@@ -9008,6 +9030,17 @@
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
+    },
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "4그룹(스테이지 4, 10, 16)",
+     "rank": "11",
+     "reason": "중첩을 쌓아 고학년 스킬을 강화하는 스킬 딜러입니다. 에르핀(왕도)와 자리가 겹쳐 전투에서의 활용처는 제한되나, 모험회에서 재료 파밍용으로 유용합니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -9444,19 +9477,7 @@
      "cond": "아군이 도발 시전"
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "4그룹(스테이지 4, 10, 16)",
-     "rank": "12",
-     "reason": "조건부 광역 힐링이 가능한 퓨어 힐러입니다. 돌파 의존도가 높고 인플레에 밀려 현재는 잘 사용되지 않습니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "네르",
@@ -9633,7 +9654,19 @@
     }
    ],
    "debuffs": [],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "5그룹(스테이지 5, 11, 17)",
+     "rank": "13",
+     "reason": "전열에서 공격력 증가 버프를 부여하는 버퍼입니다. 보스 콘텐츠에서 종종 사용되나 실전 투입까지 요구 육성 허들이 높고, 죠안이 리워크로 비슷한 역할을 할 수 있게 되었습니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "네티",
@@ -10387,19 +10420,7 @@
      "cond": "A2 이상"
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "6그룹(스테이지 6, 12, 18)",
-     "rank": "17",
-     "reason": "적 딜러 저격에 특화된 PvP 위주의 딜러입니다. 성능이 나쁘지는 않으나 컨셉상 범용성이 떨어지는 편입니다.",
-     "pick": "",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "롤렛",
@@ -11056,19 +11077,7 @@
      "cond": ""
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "2그룹(스테이지 2, 8, 14)",
-     "rank": "4",
-     "reason": "인플레에 밀려 잘 사용되지 않는 전열 딜탱입니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "림(혼돈)",
@@ -12134,17 +12143,6 @@
    ],
    "recommended_in": [
     {
-     "group": "리세마라",
-     "section": "딜러",
-     "bucket": "비엘다인",
-     "rank": "7",
-     "reason": "범위 침묵. 기절, SP 감소를 모두 소유한 광역 제어 전문 딜러입니다. 상위권에서도 기믹 파훼와 스킬 봉인을 위해 자주 쓰이며, 초반 침략 돌파용으로도 추천됩니다.",
-     "pick": "",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_dealer"
-    },
-    {
      "group": "콘텐츠별 추천 사도",
      "section": "침략",
      "bucket": "",
@@ -12154,17 +12152,6 @@
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
-    },
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "3그룹(스테이지 3, 9, 15)",
-     "rank": "9",
-     "reason": "범위 침묵. 기절, SP 감소를 모두 소유한 광역 제어 전문 딜러입니다. 상위권에서도 기믹 파훼와 스킬 봉인을 위해 자주 쓰이며, 초반 침략 돌파용으로도 추천됩니다.",
-     "pick": "범용성 높은 광역 딜러",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -12538,10 +12525,10 @@
      "group": "리세마라",
      "section": "탱커",
      "bucket": "엘다인",
-     "rank": "1",
-     "reason": "스킬 쿨다운 감소와 SP 주유를 모두 보유하여 현 스킬 딜러 메타에 가장 적합한 탱커입니다.",
-     "pick": "스킬 딜러 메타의 핵심 탱커",
-     "not_recommended": "",
+     "rank": "3",
+     "reason": "스킬 쿨다운 감소와 SP 주유를 모두 보유하여 현 스킬 딜러 메타에 가장 적합한 탱커입니다. 출석 이벤트 1일차에 확정으로 받을 수 있으므로 리세로 노릴 필요가 없습니다.",
+     "pick": "",
+     "not_recommended": "1일차 무료 배포",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_tank"
     },
@@ -13413,7 +13400,30 @@
      "cond": ""
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "리세마라",
+     "section": "서포터",
+     "bucket": "비엘다인",
+     "rank": "7",
+     "reason": "광역 받는 피해량 감소, 적 버프 해제, 아군 디버프 해제를 고루 갖춘 PvP 위주의 서포터입니다. 돌파 시 에르핀(왕도)를 카운터할 수 있어 돌파 의존도가 매우 높습니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_support"
+    },
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "3그룹(스테이지 3, 9, 15)",
+     "rank": "8",
+     "reason": "광역 받는 피해량 감소, 적 버프 해제, 아군 디버프 해제를 고루 갖춘 PvP 위주의 서포터입니다. 돌파 시 에르핀(왕도)를 카운터할 수 있어 돌파 의존도가 매우 높습니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "클로에",
@@ -14410,7 +14420,19 @@
      "cond": "저학년 발동 중"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "1그룹(스테이지 1, 7, 13)",
+     "rank": "3",
+     "reason": "기본 공격 강화에 집중된 평타 딜러입니다. 광역 피해가 없고 자리 경쟁이 치열한 후열이라 잘 사용되지 않습니다.",
+     "pick": "",
+     "not_recommended": "메타 부적합",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "헤일리(멀쩡)",
@@ -15043,7 +15065,19 @@
      "cond": "6회 피격 마다"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "6그룹(스테이지 6, 12, 18)",
+     "rank": "16",
+     "reason": "적의 SP를 큰 폭으로 감소시키는 스킬 딜러 카운터 사도입니다. 돌파 시 전투 시작과 동시에 광역 기절과 넉백을 걸 수 있어 PvP에서 종종 사용됩니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "레비(졸업)",
@@ -15256,7 +15290,7 @@
      "group": "리세마라",
      "section": "탱커",
      "bucket": "비엘다인",
-     "rank": "3",
+     "rank": "4",
      "reason": "PvP 메타에 가장 적합한 탱커입니다. 초반 침략 진행에서 서브 탱커로 쓰기에도 괜찮습니다.",
      "pick": "",
      "not_recommended": "",
@@ -15267,7 +15301,7 @@
      "group": "콘텐츠별 추천 사도",
      "section": "침략",
      "bucket": "",
-     "rank": "17",
+     "rank": "18",
      "reason": "강화공격으로 '공격력이 가장 높은 아군'을 강화하는 컨셉을 가진 PvP용 탱커입니다. 에르핀(왕도)를 지원하는데 최적화된 스킬셋을 가지고 있습니다. 기본적으로는 PvP가 본무대지만, 후반까지 활용할 수 있는 픽이기 때문에 초반 침략 돌파시에도 사용하셔도 좋습니다.",
      "pick": "",
      "not_recommended": "",
@@ -15911,7 +15945,19 @@
      "cond": "A2 이상"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "5그룹(스테이지 5, 11, 17)",
+     "rank": "14",
+     "reason": "적에게 고정 피해를 입히는 특수 효과를 가진 사도입니다. 디버프와 다수전에 취약하고 딜 능력이 부족하여 잘 사용되지 않습니다.",
+     "pick": "",
+     "not_recommended": "메타 부적합",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "모모",
@@ -16087,17 +16133,6 @@
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
-    },
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "5그룹(스테이지 5, 11, 17)",
-     "rank": "14",
-     "reason": "분신 매커니즘을 가진 딜러로, 트릭컬 전투 시스템 상 높은 딜 포텐셜을 가지고 있습니다. 분신의 용도도 다양하여 전열의 피해분산, 적의 특정 패턴 파훼를 위해 자주 쓰입니다.",
-     "pick": "특유의 분신 스킬셋으로 뛰어난 활용도",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -16276,12 +16311,23 @@
      "group": "콘텐츠별 추천 사도",
      "section": "침략",
      "bucket": "",
-     "rank": "20",
+     "rank": "21",
      "reason": "적 후방에 분신을 소환하여 어그로를 분산하는 탱커입니다. 유틸이 크게 부족하기 때문에 고점은 낮지만 초반 침략 돌파용으로는 적절한 사도입니다.",
      "pick": "",
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
+    },
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "2그룹(스테이지 2, 8, 14)",
+     "rank": "5",
+     "reason": "적 후방에 분신을 소환하여 어그로를 분산하는 탱커입니다. 유틸이 크게 부족하기 때문에 고점은 낮지만 초반 침략 돌파용으로는 적절한 사도입니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -17046,7 +17092,7 @@
      "group": "리세마라",
      "section": "탱커",
      "bucket": "엘다인",
-     "rank": "2",
+     "rank": "1",
      "reason": "파티 대상으로 강력한 버프를 부여하는 탱포터입니다. 좋은 사도인 것은 맞으나 배포가 자주 있는 편이고, 돌파 의존도가 높아서 리세에서 1순위로 챙길 필요는 없습니다.",
      "pick": "",
      "not_recommended": "",
@@ -17265,19 +17311,7 @@
      "cond": ""
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "3그룹(스테이지 3, 9, 15)",
-     "rank": "7",
-     "reason": "도발과 기절을 가지고 있는 탱커입니다. 아군 버프가 부족하여 체급이 낮아서 현재는 잘 쓰이지 않습니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "셰이디(역전)",
@@ -18048,7 +18082,19 @@
      "cond": "랜덤"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "3그룹(스테이지 3, 9, 15)",
+     "rank": "9",
+     "reason": "무작위 효과를 가진 로또형 스킬 딜러입니다. 고학년 계수는 높으나 랜덤성이 짙어 잘 사용되지 않습니다.",
+     "pick": "",
+     "not_recommended": "메타 부적합",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "아르코",
@@ -18391,23 +18437,12 @@
      "group": "콘텐츠별 추천 사도",
      "section": "침략",
      "bucket": "",
-     "rank": "19",
+     "rank": "20",
      "reason": "분신을 소환하여 평타를 강화하는 컨셉의 평타 딜러입니다. 단 모모와 달리 분신은 자체적인 체력이 없고 어그로가 끌리지 않아 단순 이펙트에 가깝습니다. SP 주유에 역시너지를 받아 실비아와의 조합이 까다로워서 상위권에서 잘 쓰진 않지만, 초반 침략 돌파용으로 활용하기에는 좋습니다.",
      "pick": "",
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
-    },
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "4그룹(스테이지 4, 10, 16)",
-     "rank": "11",
-     "reason": "높은 피해량을 가지고 있는 평타 중심의 딜러입니다. 단 에르핀(왕도)에 밀리며 스킬과 SP 주유 위주의 덱에서는 역시너지가 활용이 어렵습니다.",
-     "pick": "",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -19417,19 +19452,7 @@
     }
    ],
    "debuffs": [],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "1그룹(스테이지 1, 7, 13)",
-     "rank": "1",
-     "reason": "평타 기반의 전열 딜러입니다. 낮은 체급과 유틸 부족으로 현재는 잘 쓰이지 않습니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "레비",
@@ -19700,17 +19723,6 @@
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
-    },
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "3그룹(스테이지 3, 9, 15)",
-     "rank": "8",
-     "reason": "아군 물리 딜러에게 버프를 제공하는 딜포터입니다. 현재는 인플레에 밀려 잘 쓰이지 않습니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -19872,7 +19884,19 @@
      "cond": "애착 아티팩트"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "4그룹(스테이지 4, 10, 16)",
+     "rank": "12",
+     "reason": "높은 스킬 회전율과 다인 기절을 가진 PvP 위주의 딜러입니다. 기절 외에는 유틸이 없어 현재는 잘 사용되지 않습니다.",
+     "pick": "",
+     "not_recommended": "메타 부적합",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "리온",
@@ -20418,7 +20442,19 @@
      "cond": "A2 이상+고학년 착지 시"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "5그룹(스테이지 5, 11, 17)",
+     "rank": "15",
+     "reason": "적의 스킬 딜러를 카운터하는 PvP 위주의 딜러입니다. 침략 등 잡몹이 많은 콘텐츠에서도 쓸 수 있으나, 후열 자리 경쟁이 치열하여 범용성은 떨어지는 편입니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "바리에",
@@ -20789,6 +20825,17 @@
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/adventure_club"
+    },
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "1그룹(스테이지 1, 7, 13)",
+     "rank": "2",
+     "reason": "광역 피해를 입히는 스킬 딜러입니다. 현재는 인플레에 밀려 전투 콘텐츠에서는 잘 채용되지 않고, 모험회에서 특정 재료 파밍을 위해 사용됩니다.",
+     "pick": "",
+     "not_recommended": "메타 부적합",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -21140,7 +21187,19 @@
      "cond": "애착 아티팩트"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "뉴비 선택 가이드",
+     "section": "클론 팩토리",
+     "bucket": "2그룹(스테이지 2, 8, 14)",
+     "rank": "4",
+     "reason": "돌파 시 전투 시작과 동시에 모든 아군에게 보호막을 부여하여 아군의 스킬 시전 시간을 벌어주는 탱커입니다. 돌파 의존도가 매우 높습니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
+    }
+   ]
   },
   {
    "name": "시온 더 다크불릿",
@@ -21657,7 +21716,19 @@
      "cond": "바깥쪽 행성 적중 시"
     }
    ],
-   "recommended_in": []
+   "recommended_in": [
+    {
+     "group": "리세마라",
+     "section": "탱커",
+     "bucket": "엘다인",
+     "rank": "2",
+     "reason": "현재 픽업 중이라 노리기 쉬운 탱포터입니다. 다만 물리 평타 딜러를 강화하는 컨셉이라 지금 메타에서는 활용처가 좁고, 아직 연구 중인 사도이므로 리세 목표보다는 덤으로 챙기시길 권장합니다.",
+     "pick": "",
+     "not_recommended": "",
+     "ended": false,
+     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#reroll/reroll_tank"
+    }
+   ]
   },
   {
    "name": "아멜리아(R41)",
@@ -22374,17 +22445,6 @@
      "not_recommended": "",
      "ended": false,
      "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#content/invasion"
-    },
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "5그룹(스테이지 5, 11, 17)",
-     "rank": "13",
-     "reason": "높은 계수 피해 감소 버프로 초반에 쓰기 좋은 탱커입니다.",
-     "pick": "",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
     }
    ]
   },
@@ -22751,7 +22811,7 @@
      "group": "콘텐츠별 추천 사도",
      "section": "침략",
      "bucket": "",
-     "rank": "16",
+     "rank": "17",
      "reason": "'광역 받는 피해 감소'와 '적 주는 피해 감소'를 제공하여 초반 진행을 편하게 해주는 딜폿입니다. 돌파를 하지 않으면 피해량이 낮고, 딜 고점이 낮아 내실이 쌓일수록 범용성이 떨어집니다.",
      "pick": "",
      "not_recommended": "",
@@ -23955,19 +24015,7 @@
      "cond": ""
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "6그룹(스테이지 6, 12, 18)",
-     "rank": "18",
-     "reason": "변이 디버프로 적을 봉인하는데 특화된 서포터입니다. 현재에도 PvP 조커픽으로 사용되는 편이나 범용성이 떨어지는 픽입니다.",
-     "pick": "",
-     "not_recommended": "",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "힐데",
@@ -24145,19 +24193,7 @@
      "cond": ""
     }
    ],
-   "recommended_in": [
-    {
-     "group": "뉴비 선택 가이드",
-     "section": "클론 팩토리",
-     "bucket": "2그룹(스테이지 2, 8, 14)",
-     "rank": "5",
-     "reason": "인플레에 밀려 잘 사용되지 않는 퓨어 힐러입니다.",
-     "pick": "",
-     "not_recommended": "메타 부적합",
-     "ended": false,
-     "url": "https://mediate1082.github.io/trickcal-guide/recommend.html#newbie/clone"
-    }
-   ]
+   "recommended_in": []
   },
   {
    "name": "비비(신성)",
@@ -24352,7 +24388,7 @@
      "section": "딜러",
      "bucket": "엘다인",
      "rank": "2",
-     "reason": "높은 계수의 공격력 버프를 가지고 있는 딜포터입니다. 성격을 선택하여 배치할 수 있는 '공명' 사도이기 때문에 조합을 짜기 쉽습니다.",
+     "reason": "높은 계수의 공격력 버프를 가지고 있는 딜포터입니다. 성격을 선택하여 배치할 수 있는 '공명' 사도이기 때문에 조합을 짜기 쉽습니다. 출석 이벤트 15일차 모집권에서도 등장하지만, 6명 중 1명이 무작위로 나오므로 확정은 아닙니다.",
      "pick": "범용성 높은 딜포터",
      "not_recommended": "",
      "ended": false,

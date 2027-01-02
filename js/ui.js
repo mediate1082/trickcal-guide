@@ -1203,8 +1203,11 @@ export function openDetailModal(char, dataContext) {
            조건을 `개전 시` 로 적는 건 부가 효과 필터의 '개전' 이 조건 글자로 거르기 때문이다 (main.js checkTagMatch 1차) */
         const ab = getMergedSafe(apostleBuffs?.aside_passive, apostleBuffs?.aside_cond, apostleBuffs?.aside_target);
         const waveFull = ab.names.some((n, i) => n === 'SP 전체 회복' && ab.targets[i] === '자신' && ab.conds[i].includes('개전'));
-        const asideHTML = waveFull ? `
-            <div class="tg-sp-time-sub is-aside">어사이드 ★2 이상이면 <b>전투 시작 시 즉시</b> 저학년 스킬을 사용합니다</div>` : '';
+        /* 저학년과 **같은 상태**를 개전 시 자신에게 거는 어사이드 (아르엘의 별님의 부름) — 스킬을 쓰는 게 아니라 효과만 얻는다 */
+        const lowBuffs = getMergedSafe(apostleBuffs?.low_buff).names;
+        const waveLow = ab.names.some((n, i) => lowBuffs.includes(n) && ab.targets[i] === '자신' && ab.conds[i].includes('개전'));
+        const asideHTML = waveFull || waveLow ? `
+            <div class="tg-sp-time-sub is-aside">어사이드 ★2 이상이면 <b>전투 시작 시 즉시</b> 저학년 스킬${waveFull ? '을 사용합니다' : ' 효과를 얻습니다'}</div>` : '';
 
         let supHTML = '';
         if (isSupporter) {
